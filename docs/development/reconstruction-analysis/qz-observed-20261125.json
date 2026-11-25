@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-25T10:22:30.544695+00:00",
+  "notebook": "jyf-h800",
+  "notebook_state": "RUNNING",
+  "jobs": {
+    "initial_ist": {
+      "job_id": "20261120-214605-6n1ujk",
+      "state": "exited -15"
+    },
+    "heldout": {
+      "job_id": "20261120-214648-mhrotw",
+      "state": "exited 0"
+    },
+    "ist_controller": {
+      "job_id": "20261120-222711-9fsh96",
+      "state": "exited 0"
+    }
+  },
+  "iST_status_rows": {
+    "verified": 25
+  },
+  "delivery_marker_counts": {
+    "hST": 28,
+    "sST": 63,
+    "iST": 25
+  }
+}

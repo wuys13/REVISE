@@ -30,3 +30,7 @@ source .venv/bin/activate
 - 启智 Notebook 为 `jyf-h800`。在项目根运行 `tools/revise-qz probe` 查看三个既有作业、iST 状态和三件套文件标记数。重启 VPS 后在 Orca 终端运行 `~/.local/bin/virtualembryo-unlock-qz` 恢复共用的加密配置。8443 通道由当前 Mac 隧道提供。
 - 正式运行使用启智项目根 `/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE`。11 月 17 日批次位于 `tier1_runs_20261117`，11 月 20 日 iST 批次位于 `tier1_ist_soft_20261120`。从指定样本的配置和收据确认工作目录、解释器、输入指纹及输出根。新运行使用独立输出路径，真实批次参考与参数沿用该任务授权。
 - 三件套文件标记证明路径和文件存在，重建通过以正式收据为准。Fig. 3 指标的定义与产数状态见 [设计记录](fig3_design_20261111.md) 和指标定义表。
+
+## 部署后启智只读验收
+
+2026-11-25 18:22 新加坡时间，[实时查询记录](qz-observed-20261125.json) 显示 `jyf-h800` 正在运行。iST 状态表有 25 条 verified，三件套标记为 iST 25、hST 28、sST 63。早期 iST 作业退出码为 -15，后续控制作业和留出作业均退出 0。此次查询只核对已存在的作业、状态表和文件标记。
