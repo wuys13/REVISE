@@ -1,0 +1,70 @@
+{
+  "task": "Re-evaluate GA TopK under the user-approved revised rules (immune-only references removed from candidates; E-MTAB tumour positives = same-patient CD235a- library) and record the rules in the HTML report",
+  "checked_at": "2026-11-04T23:54:04.955802+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "command": "python scripts/ga_revised_evaluation.py --source results/ga_pairing/20261026_reference_v2 --audit results/reference_annotation_audit/20261026_update/reference_audit.csv --evidence results/cnwtb_pairing_audit/20261018/public_evidence.json --out results/ga_pairing/20261104_revised_evaluation",
+  "code_sha256": {
+    "scripts/ga_revised_evaluation.py": "8295de1b0a2a6fb71d2a16b181c7643351b9306a06c5509c9ef553fb4310a15e",
+    "scripts/ga_reference_update_report.html": "2fbc8e66fc13ce0532f4cef03726348b3a04cdd60dc0e8577bd4ded06b8bf8d4",
+    "scripts/ga_reference_update.py": "95c29937944fa34d14a4d92d7d77bc1444d82986f2aa62def58c3377bc642240",
+    "scripts/ga_pairing.py": "27ca1023fe44129c6e2e232ac6b71c26a31c06ffab187283998f1116dfa40435"
+  },
+  "input_sha256": {
+    "A/pair_results.csv": "476e1c28ae389b706bdffeeda7e8f35b55b85c4aa59a998165e0775349e4e8ae",
+    "B/pair_results.csv": "854afe25ce3131ec8e39a375ceb0d0081f72780cee8f4a1a840ebbb01d09be26",
+    "C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "reference_audit.csv": "ed6d84a84c91c6d80ec8d0ab9bc3dd96627b1e6229292962e91a0e35e51f3e0e",
+    "public_evidence.json": "0012208f701f2b9860924333bceee707da560db7e7468d71c8cab785f48d59be"
+  },
+  "ga_rerun": false,
+  "output_entry": "results/ga_pairing/20261104_revised_evaluation/report.html",
+  "outputs": {
+    "report.html": "63531c5d481f5cd6cdcafeccdacf2cf8bd1704f893f966fba7a91a4c275ce0b3",
+    "report_data.json": "1e60f88420576c3837bc46089be245cd0d38e6895e0d8d1ed1f707693f184809",
+    "topk_before_after.csv": "81631b083e8014fa4a66805363d109f098e41c40cae63a2602684f48f77f2397",
+    "st_meta.csv": "74b4c29b3b8461f9752ea53d44c22c70614ff5f7dccea4c4e1d5741780153bfa",
+    "sc_meta.csv": "1cad953d3721698b211031abefdebd49f9782aa6808dcfe67a4d15d0af4c5de7"
+  },
+  "counts": {
+    "excluded_references": 20,
+    "excluded_pairs_per_variant": 340,
+    "candidate_pairs_per_variant": 503,
+    "evaluable_st": 19,
+    "positives_changed": [
+      "P17_T1",
+      "P19_T1",
+      "P24_T2"
+    ],
+    "not_evaluable_new": [
+      "P10_T1 (no CD235a- library)",
+      "P15_T1/T2, P16_T1/T2 (CD235a- library immune-only)"
+    ]
+  },
+  "chance_19st": {
+    "within": [
+      1.65,
+      4.95,
+      8.25
+    ],
+    "all": [
+      1.05,
+      3.16,
+      5.27
+    ]
+  },
+  "validation": [
+    "independent recomputation of revised TopK from frozen scores: 36/36 setting x metric x aggregation x view match",
+    "19 tests passed (test_ga_revised_evaluation, test_ga_fit_pilot, test_ga_pairing, test_ga_reference_update)",
+    "built-in browser: page loads without console errors; KPI counts for 18 median views match topk_summary; revision section, 20 excluded references, 11 target-change rows, 19 positive outlines, P17_T1 tooltip/ranking checked"
+  ],
+  "unchanged": "frozen results/ga_pairing/20261026_reference_v2 (report.html sha256 40915b56...) not modified; template change only affects new renders and is inert without revision data except relation labels",
+  "rule_evidence": [
+    "docs/development/ga-emtab-cross-library-pairing-receipt-20261104.json",
+    "docs/development/ga-emtab-cause-check-receipt-20261104.json",
+    "docs/development/ga-immune-only-excluded-receipt-20261104.json"
+  ]
+}

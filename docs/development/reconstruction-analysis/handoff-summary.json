@@ -1,0 +1,65 @@
+{
+  "historical_cutoff_sgt": "2026-11-21T21:35:00+08:00",
+  "datasetCounts": [
+    {
+      "tier": "第一梯队",
+      "mode": "hST",
+      "total": 28
+    },
+    {
+      "tier": "第一梯队",
+      "mode": "iST",
+      "total": 25
+    },
+    {
+      "tier": "第一梯队",
+      "mode": "sST",
+      "total": 63
+    },
+    {
+      "tier": "第二梯队",
+      "mode": "hST",
+      "total": 7
+    },
+    {
+      "tier": "第二梯队",
+      "mode": "sST",
+      "total": 361
+    }
+  ],
+  "iST_snapshot": {
+    "verified": 24,
+    "running": 1
+  },
+  "historical_delivery": {
+    "hST": {
+      "verified": 28,
+      "total": 28
+    },
+    "sST": {
+      "verified": 63,
+      "total": 63
+    }
+  },
+  "record_counts": {
+    "dataset_rows": 484,
+    "run_rows": 164,
+    "baseline_rows": 32,
+    "metric_rows": 49
+  },
+  "nov20_jobs": {
+    "reconstruction_job": "20261120-214605-6n1ujk",
+    "route_controller_job": "20261120-222711-9fsh96",
+    "heldout_job": "20261120-214648-mhrotw"
+  },
+  "source_sha256": {
+    "README.md": "d654b8e0c00411f856f24008ba42eb84777f47e7bfbfef35fcb89927bdd1a877",
+    "datasets.csv": "4860ae34415c580dba5445a70c1f9629772a80ccae54bafdf6101f494046036b",
+    "runs.csv": "702ef93f58aefe9fc7b2de4102395b9ae76e885b9a044541c7077ad233c96c0b",
+    "baselines.csv": "89ae635e1aa4705661345f9f58db6b8860ac4805ccbe47f151b13e30edb8cfe5",
+    "metrics.csv": "b5a6aa5f79dc687189cacbaafcf97177db991275faf9ef9e8c3ea1cde0d5677c",
+    "evidence/handoff_receipt.json": "e1904df3930326d7bc8e27e55aba4fa4e68d76676e8ad42d98264cb759002f0f",
+    "evidence/nov20/status_snapshot.json": "2e7da520f861e9dfa0f071966835342630d59cef01026cbb7cda83cd4f182e34",
+    "evidence/nov20/run_receipt.json": "fd2a822606627c01b8f67cf999beaa3c12bc68d840e11c975ba79ed798d8b58d"
+  }
+}

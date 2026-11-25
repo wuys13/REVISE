@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+project="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+python="$project/.venv/bin/python"
+if [[ "${1:-}" == probe ]]; then
+    exec "$HOME/.local/bin/veqz" "$python" "$project/tools/revise_qz_probe.py"
+fi
+exec "$HOME/.local/bin/veqz" "$python" "$project/tools/qz_verified_cli.py" \
+    --base-url https://qz-sais.ai4s.com.cn:8443 "$@"

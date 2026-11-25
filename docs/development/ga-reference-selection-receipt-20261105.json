@@ -1,0 +1,512 @@
+{
+  "task": "Make the pair-only method 2 + 3 (identity filter, then direct tumour-profile matching; no cohort statistic) the main result of the HTML page: KPI tiles, comparison table, ST x reference heatmap, per-ST picks and candidate ranking; GA is one comparison row with a link to the GA report; the data problems that method 2 + 3 does not solve stay listed. Added on 2026-11-06: a formula card with the calculation of the identity filter, of the Pearson score and of the GA uncertainty / Certainty used by the comparison row",
+  "checked_at": "2026-11-06T16:38:24.159299+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20, pandas 2.3.3)",
+  "command": "python scripts/ga_reference_selection.py --base results/ga_pairing/20261104_revised_evaluation --probe results/ga_pairing/20261104_metadata_label_audit --out results/ga_pairing/20261105_reference_selection",
+  "code_sha256": {
+    "scripts/ga_reference_selection.py": "b3bf475e29271715d7e36c9bdbac3f25fb90b5ec87cd1dd2ab7f4240e45860ae",
+    "scripts/ga_reference_selection_report.html": "2af820798f04a3b8b037861013575bdce93eeda24ceabe9855a7c6929d89b9e4",
+    "scripts/ga_reference_update.py": "95c29937944fa34d14a4d92d7d77bc1444d82986f2aa62def58c3377bc642240",
+    "tests/test_ga_reference_selection.py": "5353ce893d24eca1d8f4961aa77b3806cd8e9ff4237dcf105090c20f7976fe37"
+  },
+  "input_sha256": {
+    "results/ga_pairing/20261104_revised_evaluation/st_meta.csv": "74b4c29b3b8461f9752ea53d44c22c70614ff5f7dccea4c4e1d5741780153bfa",
+    "results/ga_pairing/20261104_revised_evaluation/sc_meta.csv": "1cad953d3721698b211031abefdebd49f9782aa6808dcfe67a4d15d0af4c5de7",
+    "results/ga_pairing/20261104_revised_evaluation/report_data.json": "1e60f88420576c3837bc46089be245cd0d38e6895e0d8d1ed1f707693f184809",
+    "results/ga_pairing/20261104_metadata_label_audit/probe/st (25 tumour ST)": {
+      "files": 25,
+      "sha256_of_sorted_name_and_sha256_lines": "86f37d7e7f64ce897800e000825bb1a509ae3f4a2a10ad6937e9abdf223c3df1"
+    },
+    "results/ga_pairing/20261104_metadata_label_audit/probe/sc": {
+      "files": 103,
+      "sha256_of_sorted_name_and_sha256_lines": "e3e4b9360573ddce5867172912f151313c909d7f246751b27c1319ca3384576b"
+    },
+    "results/ga_pairing/20261104_metadata_label_audit/source/sc": {
+      "files": 103,
+      "sha256_of_sorted_name_and_sha256_lines": "1c81d45e9fc9c519171a19d6196958f26117360a688bc81a23fbe6be7b6137c9"
+    }
+  },
+  "input_provenance": "probe/ and source/ are per-sample read sums collected on qz for the label audit (docs/development/ga-metadata-label-audit-receipt-20261104.json); this step ran locally only and did not use qz",
+  "ga_rerun": false,
+  "output_entry": "results/ga_pairing/20261105_reference_selection/report.html",
+  "outputs": {
+    "report.html": "9101397bae9612859f00a151a49cc65f65aff43004c35fca7ab7e659437dedf9",
+    "selection_by_st.csv": "e41285050b0898e91ba72f64c812f81a70fc935046bd28bf5753260cf94493e4",
+    "selection_pairs.csv": "7ab0467ad8189c386b2315fb7c651c38084d301b8780b683d85ec59d41d4899b"
+  },
+  "output_bytes": {
+    "report.html": 93850,
+    "selection_by_st.csv": 3356,
+    "selection_pairs.csv": 215747
+  },
+  "page": [
+    "status line and result sentence",
+    "KPI tiles: Top1 / Top3 / Top5 of method 2 + 3, ST with a same-patient candidate",
+    "comparison table: method 2 + 3; method 3 alone; method 2 + 3 with every reference as a candidate; GA (C, Certainty, median, same cohort)",
+    "rules (6) and scope (3)",
+    "formula card: method 2 identity filter, method 3 Pearson score, GA uncertainty and Certainty of the comparison row",
+    "heatmap of the Pearson score, 25 tumour ST x 75 references: same-patient reference framed, pick marked, excluded and non-candidate cells greyed; one colour scale for the whole map",
+    "per-ST table (25 rows) and the candidate ranking of a chosen ST",
+    "open data problems (10 rows) and the note on the 2 solved ones",
+    "files: 2 CSV and the GA report"
+  ],
+  "rule": {
+    "candidates": "same cohort, not immune-only, at least 50 cells labelled Malignant / Malignant cell by the upstream authors",
+    "sex": "male: 7 Y genes sum >= 20 reads, >= 5 CPM and > 10 x XIST; female: XIST >= 20 reads and > 10 x Y; otherwise unclear; opposite calls exclude the candidate",
+    "on_off_genes": {
+      "genes": [
+        "GSTM1",
+        "GSTT2B",
+        "UGT2B17",
+        "HLA-DRB5",
+        "ERAP2",
+        "HLA-DQA2",
+        "CHI3L2"
+      ],
+      "present_reads": 10,
+      "absent_reads": 1,
+      "expected_reads": 30
+    },
+    "score": "Pearson of log1p CPM, whole ST vs malignant cells of the reference, shared genes with CPM >= 20 on either side of the pair, without person-identifying, mitochondrial and ribosomal genes; no centring",
+    "pick": "best-scoring candidate that passed the identity filter; ties get the smallest rank"
+  },
+  "formulas": {
+    "blocks": [
+      "方法 2 · 身份筛选",
+      "方法 3 · 相关系数 r（本页 heatmap 和排名用的分数）",
+      "GA 对比行 · uncertainty 与 Certainty"
+    ],
+    "ga_uncertainty": "per spot i with GA type weights p_i1..p_iK (sum 1, K = cell types of the reference used by GA): H_i = -sum_k p_ik ln p_ik (0 ln 0 = 0); uncertainty U_i = H_i / ln K; Certainty C_i = 1 - U_i; pair score = median over spots of C_i = 1 - median of U_i; rank within an ST by the score, descending, ties get the smallest rank",
+    "ga_code": "revise/utils/confidence.py::entropy_certainty, called by scripts/ga_pairing.py::unit_metrics; pair score is the median of the unit values",
+    "ga_comparison_pairs": {
+      "setting": "C: platform correction off, uniform prior over the reference cell types",
+      "st": 19,
+      "pairs": 272,
+      "references": 83,
+      "classes_min": 4,
+      "classes_max": 13,
+      "certainty_min": 0.043,
+      "certainty_max": 0.338,
+      "uncertainty_min": 0.662,
+      "uncertainty_max": 0.957
+    },
+    "method_2": "sex: male if Y >= 20 and 1e6 Y / N >= 5 and Y > 10 X; female if X >= 20 and X > 10 Y; else unclear (N total reads, Y sum of 7 Y genes, X XIST). On/off gene g, both directions (a, b): n_a,g >= 10 and n_b,g <= 1 and n_a,g / N_a * N_b >= 30; a gene missing from one file is not compared",
+    "method_3": "a_g, b_g = CPM of the whole ST and of the malignant cells over the shared genes G; S = genes of G with a_g >= 20 or b_g >= 20, without person-identifying, MT and ribosomal genes; r = Pearson of ln(1 + a_g) and ln(1 + b_g) over S; pick = largest r among the candidates that passed the filter",
+    "note_on_page": "GA 对比行：设置 C（关闭平台校正，各细胞类型的先验相同），19 个 ST 的 272 个同队列配对；K 为 4–13，分数（Certainty 的 spot 中位数）为 0.043–0.338，即 uncertainty 的 spot 中位数为 0.662–0.957。uncertainty 只用于这一行：方法 2 + 3 的分数是相关系数 r，不计算 uncertainty。代码：revise/utils/confidence.py 的 entropy_certainty；scripts/ga_reference_selection.py 的 identity、conflict、score。"
+  },
+  "counts": {
+    "tumour_st": 25,
+    "evaluated_st": 19,
+    "same_patient_picked": 16,
+    "top3": 19,
+    "top5": 19,
+    "patients": 16,
+    "patients_all_sections_right": 14,
+    "by_cohort": {
+      "E-MTAB-13530": "4/6",
+      "GSE189487": "5/6",
+      "GSE210041": "2/2",
+      "GSE276841": "2/2",
+      "zenodo.4739739": "3/3"
+    },
+    "method3_alone": {
+      "top1": 13,
+      "top3": 17,
+      "top5": 17
+    },
+    "ga_c_certainty_median_within": {
+      "top1": 10,
+      "top3": 11,
+      "top5": 19,
+      "n_st": 19
+    },
+    "candidates_mean": 12.84,
+    "kept_mean": 5.42,
+    "same_patient_reference_excluded": 0,
+    "pairs_scored": 1900,
+    "references_with_50_malignant_cells": 76,
+    "pool_pairs": 312,
+    "pool_pairs_excluded": 176,
+    "exclusion_reasons": {
+      "性别相反": 127,
+      "GSTM1": 94,
+      "UGT2B17": 24
+    },
+    "all_references_as_candidates": {
+      "candidates": 76,
+      "same_patient_picked": 16,
+      "same_pick_as_same_cohort_pool": 18,
+      "immune_only_picked": 0,
+      "top3": 19,
+      "top5": 19
+    },
+    "wrong_picks": [
+      {
+        "st": "P19_T1",
+        "pick": "E-MTAB-13526_P20_T2",
+        "score": 0.48,
+        "same_patient": "E-MTAB-13526_P19_T2",
+        "rank": 2,
+        "rank_unfiltered": 3
+      },
+      {
+        "st": "P19_T2",
+        "pick": "E-MTAB-13526_P20_T2",
+        "score": 0.471,
+        "same_patient": "E-MTAB-13526_P19_T2",
+        "rank": 2,
+        "rank_unfiltered": 3
+      },
+      {
+        "st": "GSM5702474",
+        "pick": "GSE189357_GSM5699784",
+        "score": 0.408,
+        "same_patient": "GSE189357_GSM5699778",
+        "rank": 2,
+        "rank_unfiltered": 7
+      }
+    ],
+    "right_only_with_filter": [
+      {
+        "st": "GSM6415705",
+        "rank_unfiltered": 3,
+        "kept": 2
+      },
+      {
+        "st": "GSM5702475",
+        "rank_unfiltered": 7,
+        "kept": 2
+      },
+      {
+        "st": "GSM5702478",
+        "rank_unfiltered": 2,
+        "kept": 2
+      }
+    ],
+    "no_same_patient_candidate": [
+      {
+        "st": "CID4465",
+        "pick": "GSE176078_CID4495",
+        "score": 0.401
+      },
+      {
+        "st": "P10_T1",
+        "pick": "E-MTAB-13526_P23_T1",
+        "score": 0.401
+      },
+      {
+        "st": "P15_T1",
+        "pick": "E-MTAB-13526_P23_T1",
+        "score": 0.367
+      },
+      {
+        "st": "P15_T2",
+        "pick": "E-MTAB-13526_P23_T1",
+        "score": 0.358
+      },
+      {
+        "st": "P16_T1",
+        "pick": "E-MTAB-13526_P23_T1",
+        "score": 0.399
+      },
+      {
+        "st": "P16_T2",
+        "pick": "E-MTAB-13526_P20_T2",
+        "score": 0.426
+      }
+    ],
+    "score_range": {
+      "right": [
+        0.455,
+        0.646
+      ],
+      "wrong": [
+        0.408,
+        0.48
+      ],
+      "no_same_patient_candidate": [
+        0.358,
+        0.426
+      ]
+    },
+    "sex_calls": {
+      "st": {
+        "female": 13,
+        "male": 10,
+        "unclear": 2
+      },
+      "sc_with_50_malignant_cells": {
+        "female": 50,
+        "male": 26
+      }
+    },
+    "not_immune_only_below_50_malignant_cells": [
+      "E-MTAB-13526_P22_T1",
+      "E-MTAB-13526_P7_T1",
+      "GSE176078_CID3838",
+      "GSE176078_CID4040",
+      "GSE176078_CID4398",
+      "GSE176078_CID44041",
+      "GSE210038_T3",
+      "GSE210038_T5"
+    ],
+    "immune_only": {
+      "references": 20,
+      "below_50_malignant_cells": 19
+    },
+    "heatmap": {
+      "st": 25,
+      "references": 75,
+      "cells": 1875,
+      "not_a_candidate": 1563,
+      "excluded": 176,
+      "scored": 136,
+      "score_min": 0.199,
+      "score_max": 0.646
+    }
+  },
+  "problem_list": {
+    "dropped_as_solved": [
+      "E-MTAB 分选信息未记录",
+      "性别记录与表达相反（GBM030 / GBM037）"
+    ],
+    "kept": [
+      "KIRC 基因名过旧",
+      "交付缺口",
+      "ST 平台",
+      "KIRC 细胞标签缺失",
+      "其他队列空白",
+      "NK 标签不纯",
+      "胶质瘤癌种",
+      "肺癌亚型",
+      "肺 ST 备注",
+      "cell_count 字段"
+    ],
+    "affects_selection": [
+      "KIRC 基因名过旧",
+      "交付缺口",
+      "ST 平台"
+    ],
+    "source": "docs/development/ga-metadata-label-audit-receipt-20261104.json"
+  },
+  "planning_checks": {
+    "note": "Read-only checks run while planning (printed only, no files written; values copied from the session output). They used earlier rule variants on the same sections; candidate pools were not restricted to references with 50 malignant cells, so the mean pool size is 14.3 instead of 12.8.",
+    "filters": [
+      "no filter",
+      "sex only",
+      "cohort-calibrated on/off rule",
+      "pairwise, expected reads 30",
+      "pairwise, expected reads 100",
+      "pairwise, expected reads 300"
+    ],
+    "top1_same_cohort_not_immune_only": {
+      "pair-only gene sets": {
+        "Level 1 tumour label (17 ST)": {
+          "both sides >= 20 CPM": [
+            12,
+            13,
+            16,
+            16,
+            14,
+            13
+          ],
+          "either side": [
+            12,
+            13,
+            14,
+            14,
+            14,
+            13
+          ],
+          "ST side only": [
+            7,
+            11,
+            12,
+            12,
+            12,
+            11
+          ],
+          "no expression filter": [
+            11,
+            14,
+            14,
+            14,
+            14,
+            14
+          ]
+        },
+        "upstream malignant label (19 ST)": {
+          "both sides >= 20 CPM": [
+            13,
+            13,
+            16,
+            16,
+            14,
+            13
+          ],
+          "either side": [
+            13,
+            15,
+            16,
+            16,
+            16,
+            15
+          ],
+          "ST side only": [
+            8,
+            13,
+            14,
+            14,
+            14,
+            13
+          ],
+          "no expression filter": [
+            12,
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        },
+        "Level 1, upstream when missing (19 ST)": {
+          "both sides >= 20 CPM": [
+            12,
+            13,
+            16,
+            16,
+            14,
+            13
+          ],
+          "either side": [
+            13,
+            15,
+            16,
+            16,
+            16,
+            15
+          ],
+          "ST side only": [
+            8,
+            13,
+            14,
+            14,
+            14,
+            13
+          ],
+          "no expression filter": [
+            12,
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        }
+      },
+      "gene sets that use the mean CPM of the candidate pool": {
+        "Level 1 tumour label (17 ST)": {
+          "ST and pool mean >= 20 CPM": [
+            11,
+            14,
+            15,
+            15,
+            15,
+            14
+          ],
+          "pool mean only": [
+            13,
+            14,
+            15,
+            15,
+            15,
+            14
+          ]
+        },
+        "upstream malignant label (19 ST)": {
+          "ST and pool mean >= 20 CPM": [
+            16,
+            17,
+            18,
+            18,
+            18,
+            17
+          ],
+          "pool mean only": [
+            13,
+            14,
+            15,
+            15,
+            15,
+            14
+          ]
+        },
+        "Level 1, upstream when missing (19 ST)": {
+          "ST and pool mean >= 20 CPM": [
+            12,
+            15,
+            16,
+            16,
+            16,
+            15
+          ],
+          "pool mean only": [
+            14,
+            15,
+            16,
+            16,
+            16,
+            15
+          ]
+        }
+      }
+    },
+    "range_with_an_identity_filter": "same-cohort pool: 11-18 (pair-only gene sets 11-16; above 16 only with the pool-mean gene set and the upstream label). Same-cancer and all-reference pools: 7-17; the adopted rule (upstream label, either side) stays at 15-16 there.",
+    "adopted_rule_in_other_pools": {
+      "same cohort incl. immune-only": "16/19, 19/19 same picks",
+      "same cancer": "16/19, 18/19 same picks",
+      "all references": "16/19, 18/19 same picks",
+      "immune-only picked": 0
+    },
+    "pairwise_identity_rule_on_same_patient_pairs": {
+      "whole-tissue ST-SC": "0/24 conflicts",
+      "ST-ST": "0/29",
+      "SC-SC": "0/1",
+      "ST-SC with an immune-only library": {
+        "expected reads 30": "10/29",
+        "expected reads 100": "3/29",
+        "expected reads 300": "0/29",
+        "cohort-calibrated rule": "3/29"
+      }
+    },
+    "candidates_kept_per_st_of_14.3": {
+      "cohort-calibrated rule": 5.89,
+      "expected reads 30": 6.26,
+      "expected reads 100": 7.68,
+      "expected reads 300": 8.05,
+      "sex only": 9.05,
+      "same-patient reference removed": 0
+    }
+  },
+  "validation": [
+    "11 tests passed (22.35 s): tests/test_ga_reference_selection.py (3), tests/test_ga_reference_update.py, tests/test_ga_revised_evaluation.py, tests/reference_preparation/test_confidence_shared.py (3)",
+    "the formulas of the page were recomputed with code written apart from the script: Pearson score of 5 pairs equals selection_pairs.csv (largest absolute difference 4.4e-16); sex calls of all 25 ST and 75 references equal; exclusion reasons of all 312 candidate pairs equal (176 excluded); on synthetic distributions entropy_certainty = 1 - H / ln K, uncertainty is 0 for one type and 1 for an even spread, median(C) = 1 - median(U)",
+    "built-in browser on the final report.html at 800 px width: no console errors; formula card shows 3 blocks, 13 rows and 10 formulas, none wider than the card; comparison footnote points to the card; KPI tiles 16/19, 19/19, 19/19, 19/25 unchanged; heatmap renders",
+    "the other parts of the page (comparison rows, heatmap counts, per-ST table, candidate ranking, problem table, links) were checked on the previous render of the same data at 800 px and 1440 px; since then the template gained only the formula card, its CSS and one footnote sentence",
+    "selection_by_st.csv and selection_pairs.csv are byte-identical to the previous render; input fingerprints recomputed and equal to the recorded ones"
+  ],
+  "not_verified": [
+    "post hoc on the same 19 sections: the rule was chosen among variants tried on these sections, no new data",
+    "no threshold tells a right pick from a wrong one, and a section without a same-patient candidate still gets a pick",
+    "reference selection only: no reconstruction was run with the picked references; this is not a downstream or scientific acceptance",
+    "GA numbers of the comparison row and of the formula note are read from results/ga_pairing/20261104_revised_evaluation/report_data.json, not recomputed; the per-spot GA weights are not stored, so the uncertainty formula was taken from the code and checked on synthetic distributions only. The GA rerun with label variants is recorded in docs/development/ga-top1-methods-receipt-20261104.json, not here",
+    "the page was looked at in the built-in browser only; the formula card at 800 px width only",
+    "the GA report itself (results/ga_pairing/20261104_revised_evaluation/report.html) was not given the formula: it is a recorded result and stays as it is"
+  ],
+  "supersedes": "the earlier post hoc Top1 numbers of the direct comparison (17/17, 18/19) and of the cohort-centred comparison: they used cohort means to choose genes or to call on/off genes. This render also replaces the first page written to the same directory earlier on 2026-11-05 (report.html sha256 97909a925197a2472687bc0d5821d7b599038d6bcae9628d72f05d70c00450da, 12,278,115 bytes): a method 2 + 3 card above the GA A/B/C views. The GA views are now only in results/ga_pairing/20261104_revised_evaluation/report.html; the two CSV files gained a rank column and are sorted by reference cohort. The render of 2026-11-06T15:03:39.426361+08:00 (report.html sha256 fe4143841445b8814309b6c8c1382bfeae63a062bdb1e79d5dfdbd4f3bb79ba8, 88,635 bytes) is replaced by this one; the only differences are the formula card and one sentence in the comparison footnote.",
+  "unchanged": "the script writes only into --out; results/ga_pairing/20261104_revised_evaluation, 20261104_metadata_label_audit and 20261104_top1_methods were read, not written. The shared GA template scripts/ga_reference_update_report.html is no longer used by this script and is back to sha256 2fbc8e66fc13ce0532f4cef03726348b3a04cdd60dc0e8577bd4ded06b8bf8d4, the hash recorded in docs/development/ga-revised-evaluation-receipt-20261104.json."
+}

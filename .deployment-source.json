@@ -1,0 +1,1635 @@
+{
+  "exclusions_by_reason": {
+    "full-path-inventory": 1,
+    "non-code-or-archive": 29,
+    "out-of-scope": 1
+  },
+  "source_branch": "revise-2.0",
+  "source_commit": "a3449ba537d016af1f186b874972f1be29dc0343",
+  "source_files": {
+    ".github/workflows/ci.yml": {
+      "sha256": "eb31b1240dd3e451eb215382872d4d82392a2c3bac0628845997ebbb6ff821b5",
+      "working_status": "committed"
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "743033a5ad694f777ee2de4133841b895f97f067004f551f7b4d4fc16d05b48e",
+      "working_status": "committed"
+    },
+    ".gitignore": {
+      "sha256": "ae2a79d0331bc71c8cbb78619a080e29d1d060527e8018dc552e3dd928d25281",
+      "working_status": "committed"
+    },
+    ".readthedocs.yaml": {
+      "sha256": "f69459b147ac6d4e6fb472736c7acaab4ce1a8e65b75773e4ce304d557b9c480",
+      "working_status": "committed"
+    },
+    "AGENTS.md": {
+      "sha256": "c254f7eaccf864831248f92132384fa36ca779940d9c1cd91767e33c1eb9a751",
+      "working_status": "committed"
+    },
+    "LICENSE": {
+      "sha256": "f9386de8f013d9ee84462cea0c5a379f164944df3a385e33a85da1d6e8c0052b",
+      "working_status": "committed"
+    },
+    "MANIFEST.in": {
+      "sha256": "b279bad1e0830c166a6083e3ced018c41fc5ba723eb483c8db1e84c450f42764",
+      "working_status": "committed"
+    },
+    "README.md": {
+      "sha256": "e9464165ea75b4932a47d1253cedacae735c75c71d97c62e431284925939836e",
+      "working_status": "committed"
+    },
+    "batch.yaml": {
+      "sha256": "88ff1e64e61e0561aaa622af17a5c7dbc5c77af093295c5d7eaac81f1eb3c557",
+      "working_status": "committed"
+    },
+    "batch_analyze.py": {
+      "sha256": "8ab80d878618fb4a862ca400f3394d0a91e03d11eefe74b1b962a59f0c14f403",
+      "working_status": "committed"
+    },
+    "batch_reconstruct.py": {
+      "sha256": "01d780ec139669ec5a17175422d998c3f1be4e68c61070dd0e961194a51c8afe",
+      "working_status": "committed"
+    },
+    "configs/application/Visium.yaml": {
+      "sha256": "78e6e817de7114208ad966f2707f9f4ffdc7467ed536ed199202df39f459bf82",
+      "working_status": "??"
+    },
+    "configs/benchmark/batch_effect.yaml": {
+      "sha256": "c3cfe57bb1609623b8dbc98fa2166a6ccdc94243ef2b22f5018a61685b43066c",
+      "working_status": "committed"
+    },
+    "configs/benchmark/bin2cell.yaml": {
+      "sha256": "15b4897e5cb7565d539be1c59fc1097fffaacc38f33cfdf9b1bec9a233c52613",
+      "working_status": "committed"
+    },
+    "configs/benchmark/gene_dropout.yaml": {
+      "sha256": "13111043c15f27e392c7008df4f0bb20428ecf286a823953c87d8fe877105991",
+      "working_status": "committed"
+    },
+    "configs/benchmark/gene_panel.yaml": {
+      "sha256": "077a99d9d794e4d1fb10e04856343a175b1aa45341010b2aa7481c159b49838e",
+      "working_status": "committed"
+    },
+    "configs/benchmark/segmentation.yaml": {
+      "sha256": "3117362545522e5c5ae7e8cf3c94b4c5d711ce300c333b1ad4e3bbbfe59198e3",
+      "working_status": "committed"
+    },
+    "configs/benchmark/spot_size.yaml": {
+      "sha256": "9ba5dd5e560c93bf4fe0f07473e0b83d8b7a01ff7951d1b6870846d90d61001c",
+      "working_status": "committed"
+    },
+    "configs/preprocess/sim2real_pseudospots.yaml": {
+      "sha256": "27f2edcf2bbec1952c7b9087a7965c118355ad4ba082881b68ec1db11ec7ae23",
+      "working_status": "committed"
+    },
+    "configs/reference_preparation/candidates.yaml": {
+      "sha256": "d19f6addcb7b6b3ce5ffd223deab7d5ef1a3b0b5f7cdab6e15fa83c6632d6ea2",
+      "working_status": "committed"
+    },
+    "configs/reference_preparation/paired.yaml": {
+      "sha256": "042b4037db226c3819530f7116b7c70eebbccf272fd40b3bfa6c064ebbd633e6",
+      "working_status": "committed"
+    },
+    "configs/reference_preparation/reference.yaml": {
+      "sha256": "7eda8912d10519af6d76cd446b95d153657f22179c052156af8076f99534c0a6",
+      "working_status": "committed"
+    },
+    "configs/reference_preparation/screen-directory.yaml": {
+      "sha256": "3dd4fe5f163cdcbc1d69bb59e87fafd5f47e253e073a93d5fd70a65f58576225",
+      "working_status": "committed"
+    },
+    "configs/reference_preparation/screen-list.yaml": {
+      "sha256": "4dc0a92da9111d73e41d22a1dc09526cc48ae51843ecde1458c3e01ab0245ef4",
+      "working_status": "committed"
+    },
+    "constraints/python-3.10.txt": {
+      "sha256": "74313d463945de25e45c822eb5749aa749f1f422e80cbb556b1d2601993c765d",
+      "working_status": "committed"
+    },
+    "constraints/python-3.11.txt": {
+      "sha256": "273ba4793f0c02b4ea0b2f471e90b7ba17c346b5f0f2ff9eaa5409179395b023",
+      "working_status": "committed"
+    },
+    "docs/conf.py": {
+      "sha256": "0701d82e168f7b1a4a6617b056455c0ebf30a6174038b00e2102bc4f18d730a7",
+      "working_status": "committed"
+    },
+    "docs/development/batch/protocol.md": {
+      "sha256": "0e5f55a13b8e75194ef01d8ea210dc47e819c60f2b9d434ba020279bad6125c1",
+      "working_status": "committed"
+    },
+    "docs/development/cnwtb-celltype-audit-receipt-20261019.json": {
+      "sha256": "25c01fdffb02427cffc4fa0939b0393c2b5430a5cd45eb0a404bb20ea86fb5f0",
+      "working_status": "??"
+    },
+    "docs/development/cnwtb-pairing-audit-receipt-20261018.json": {
+      "sha256": "131ad081dd321d333e59c4f601af506df3c315a225f423465ca52546bbe78b4f",
+      "working_status": "??"
+    },
+    "docs/development/fig3-biofidelity-draft.html": {
+      "sha256": "e32b9254c27b730df50b2ecd5f7550d7a557710de7263f0e3c3d8f570bd80e56",
+      "working_status": "??"
+    },
+    "docs/development/fig3-biofidelity-metrics.html": {
+      "sha256": "32b80ddbaba8af0c186f311692cd02a8578f6a2a9a1ad8cdaa02caa9e60d5cf5",
+      "working_status": "??"
+    },
+    "docs/development/fig3-biofidelity-metrics.md": {
+      "sha256": "a5a4f8b5408106d6c7753a53556c6242361189f931b9de90e678ebbc9050d307",
+      "working_status": "??"
+    },
+    "docs/development/ga-emtab-cause-check-receipt-20261104.json": {
+      "sha256": "63851f65da3cdc840c7b0f7836d464a82938c5ef0da1bc74cdb5e28224db26f4",
+      "working_status": "??"
+    },
+    "docs/development/ga-emtab-cross-library-pairing-receipt-20261104.json": {
+      "sha256": "d69299a2d89e94e70c4438d7bd3609a3882fde14ac4c041872c1b5790c4d70e1",
+      "working_status": "??"
+    },
+    "docs/development/ga-fit-heldout-receipt-20261104.json": {
+      "sha256": "21acbf562937d837c4e7cd0072e202e80cd1adaede16ac93c7e4c48d802678f7",
+      "working_status": "??"
+    },
+    "docs/development/ga-fit-pilot-receipt-20261104.json": {
+      "sha256": "9c35c8eec9f70826d7a1a93682f276bc2328debf6f47092faf4f6f9712971fd5",
+      "working_status": "??"
+    },
+    "docs/development/ga-immune-only-excluded-receipt-20261104.json": {
+      "sha256": "91047b5058afafaff5c67c62199fecd2de50082554006275085489ab97122a4f",
+      "working_status": "??"
+    },
+    "docs/development/ga-master-chain-receipt-20261110.json": {
+      "sha256": "74a90270b8778b8fa89a9a83bed1cc5c71192d49f395b17c3dd4c46fd6226ea7",
+      "working_status": "??"
+    },
+    "docs/development/ga-metadata-label-audit-receipt-20261104.json": {
+      "sha256": "7035310ab696db57e3824d384d7bf9d533355479e0558490cad0dc0eea667ae4",
+      "working_status": "??"
+    },
+    "docs/development/ga-pairing-parallel-receipt-20261016.json": {
+      "sha256": "2ff22610e0b8e2073284f04f147f1f0468f4d6f77eb5dcaadf296084b6d81d04",
+      "working_status": "??"
+    },
+    "docs/development/ga-pairing-receipt-20261016.json": {
+      "sha256": "43a059543a4691286005eabb70ca5a77cac060b7c932ca696f9e96ccbe0d63ef",
+      "working_status": "??"
+    },
+    "docs/development/ga-pairing.md": {
+      "sha256": "6ef22d7c3d763958308c5f50fa57a338ac8d736de775934575a290301b3abe8b",
+      "working_status": "??"
+    },
+    "docs/development/ga-platform-off-receipt-20261017.json": {
+      "sha256": "50e60388ae8d69b50c4657332cfc1814b74387bacf2219bf7b9f07d50a0fe7bc",
+      "working_status": "??"
+    },
+    "docs/development/ga-reference-selection-receipt-20261105.json": {
+      "sha256": "c2d75f24aede8b74c73a46c27d8f8e85f2fd37670c4fe031746ea676f95c6f40",
+      "working_status": "??"
+    },
+    "docs/development/ga-reference-update-audit-receipt-20261026.json": {
+      "sha256": "66e7b564fccbedee4367a8553de93e98c74a927104c8347a8906959839880d49",
+      "working_status": "??"
+    },
+    "docs/development/ga-reference-update-report-verification-receipt-20261101.json": {
+      "sha256": "ebaa84aac5170649cd6183e627622101804295827d6405b37ab7971504b4b4f0",
+      "working_status": "??"
+    },
+    "docs/development/ga-reference-update-run-receipt-20261026.json": {
+      "sha256": "17f27658c4d22a9f893a4f54aadcfdad730922b9ef1e9f7f680e095a52b02415",
+      "working_status": "??"
+    },
+    "docs/development/ga-revised-evaluation-receipt-20261104.json": {
+      "sha256": "c9ea6e8cbae6e94459f7ba0522b33f6cc674ebf2a527356809d83b137a51b4e8",
+      "working_status": "??"
+    },
+    "docs/development/ga-top1-methods-receipt-20261104.json": {
+      "sha256": "e1dace5a70f1fd1b235612be7c0a20f13ff63afc5881ca2035d4670a73b4d651",
+      "working_status": "??"
+    },
+    "docs/development/ga-uniform-prior-receipt-20261017.json": {
+      "sha256": "7338da556b67aaae61181c608101a1ab183d11c05717c60f471b4068988df69f",
+      "working_status": "??"
+    },
+    "docs/development/reconstruction-analysis/README.md": {
+      "sha256": "3bc634d11ba37f0ca51807531451a145ea59c63ec6b924c394cd6b602563067a",
+      "working_status": "committed"
+    },
+    "docs/development/reconstruction-analysis/coordination-source-snapshot.json": {
+      "sha256": "995f7c5ded1f6e694570d0dec30b0c58ad90711cbf6d67a9a5b339a03a1ecb77",
+      "working_status": "committed"
+    },
+    "docs/development/reconstruction-analysis/fig3_design_20261111.md": {
+      "sha256": "a5a4f8b5408106d6c7753a53556c6242361189f931b9de90e678ebbc9050d307",
+      "working_status": "handoff-source"
+    },
+    "docs/development/reconstruction-analysis/metric_implementation_history.md": {
+      "sha256": "cc795a6af2e5b4a11cf741cc228f9948c44d820fa01d47d3df4214b82f332c60",
+      "working_status": "handoff-source"
+    },
+    "docs/development/reconstruction-analysis/metric_tests.txt": {
+      "sha256": "a53be83decba617d7aa2e1992d6a1ec25bc33a0c4db23e18b9848ad63565ad85",
+      "working_status": "handoff-source"
+    },
+    "docs/development/reconstruction-analysis/verification-2026-09-19.json": {
+      "sha256": "e6e34c8343087683b66edc9831d16ecb047d33fead227c368aa9bd789fffa2e3",
+      "working_status": "committed"
+    },
+    "docs/development/reconstruction-analysis/verification-ot-assembly-2026-09-19.json": {
+      "sha256": "524b48db4af079281bfb72f35e0308e6fdf9e5c501b6a837c1aaedce61f64d10",
+      "working_status": "committed"
+    },
+    "docs/development/reconstruction-analysis/verification-reference-preparation-2026-09-19.json": {
+      "sha256": "2f66dd77274614e53c7305719057e7cd7148c27c7ac43c9dd2784ee86e2d44c3",
+      "working_status": "committed"
+    },
+    "docs/development/reconstruction-analysis/verification-review-handoff.json": {
+      "sha256": "b211201ba4c05203565d7cb233eb64e640d3404e7d96d384a3cebd92ef798805",
+      "working_status": "committed"
+    },
+    "docs/index.rst": {
+      "sha256": "eef55d3cfd8f1e8506951e8febfe23c84992cfe04866ededf7738947488d6bf3",
+      "working_status": "committed"
+    },
+    "docs/plans/2026-09-09-hierarchical-batch-inputs.md": {
+      "sha256": "eb5c23b2a47a2dad6a9742c9e7225ef5fbfc49fb55b681207ad7fef248a22d8a",
+      "working_status": "committed"
+    },
+    "docs/readme_parser.py": {
+      "sha256": "ac36ca5a23f618cc7498727089db32a7873ef70a0c6a317cabb3dc90be2ae02c",
+      "working_status": "committed"
+    },
+    "docs/requirements.txt": {
+      "sha256": "92eaadb96070be87e489983d684a62daca1a2b97070d7cbb265f8c292b6dbff7",
+      "working_status": "committed"
+    },
+    "docs/source/_static/revise.css": {
+      "sha256": "3a58c67e33ec59744fc0e7ee2f51e316d8a233eed7b773fdb64f863a4f4f3b91",
+      "working_status": "committed"
+    },
+    "docs/source/api/classes_revise.svg": {
+      "sha256": "04ffbb6c6a3044808dfda7a5d958ee8d08245226da4d4092a0248cea2448fe16",
+      "working_status": "committed"
+    },
+    "docs/source/api/index.rst": {
+      "sha256": "8dd9534afce7858e099b4547fd945a09e457fde6f291da98e8a6528b1f3fb058",
+      "working_status": "committed"
+    },
+    "docs/source/application-reference.rst": {
+      "sha256": "e255079671f4e13577e26d119bf769d7b306103b2530de4652c4d8ba528457f9",
+      "working_status": "committed"
+    },
+    "docs/source/architecture.rst": {
+      "sha256": "79227dcc4f1f51a847e7b1d6b15e964e2026cc470c8d04be799c1373605d7092",
+      "working_status": "committed"
+    },
+    "docs/source/concepts.rst": {
+      "sha256": "08180a469457a4a110d8e7ae69973608baba8ea631fbd71202e05a24504fa350",
+      "working_status": "committed"
+    },
+    "docs/source/gallery.rst": {
+      "sha256": "df02f5b8b0326f3a3bfedac0cc0b2ee5e65700d9e93fad0b378b8cd156935311",
+      "working_status": "committed"
+    },
+    "docs/source/installation.rst": {
+      "sha256": "7af7a32952567b98685652a0a0c92f75521d3c0a1ceb1dc6963e717887350639",
+      "working_status": "committed"
+    },
+    "docs/source/quickstart.rst": {
+      "sha256": "8b08063d05820c441a21b7e7dd12a1b1b8e3e6be759af57303a2bcba555d23b6",
+      "working_status": "committed"
+    },
+    "docs/source/real-data.rst": {
+      "sha256": "fe24dff2ffd55b26c525847e92b11c0132d712b747abf8b0e81efab67004c74e",
+      "working_status": "committed"
+    },
+    "docs/source/sim2real.rst": {
+      "sha256": "029f3c5dda3be12911fd39b02ea3a4fd97471dab9f1f922289d0ce95f5144b12",
+      "working_status": "committed"
+    },
+    "logo/REVISE.png": {
+      "sha256": "7bbd515a26bbcde1734b19a1dc03ad049e9b1fa2adf391567de99b09e8be0902",
+      "working_status": "committed"
+    },
+    "logo/SVC.png": {
+      "sha256": "a1919be27ee5142960df9cfbe3468de9995d335c48bc36a8822ad36a60830370",
+      "working_status": "committed"
+    },
+    "logo/Sim2Real-ST.png": {
+      "sha256": "f68699ba6850257e854a85ab524269784461276abd50b2b3d9f6cfde77079885",
+      "working_status": "committed"
+    },
+    "png/REVISE_overview.png": {
+      "sha256": "0b04f58c52717ce862b5e8223f0f9a5946bce9a09ded4fd064e5593da0f151c2",
+      "working_status": "committed"
+    },
+    "png/ST_limitations.png": {
+      "sha256": "96a2cd3cea54c055244a9f47b01f6139587407eda96d529c207c727325d85a13",
+      "working_status": "committed"
+    },
+    "png/SVC_applications.png": {
+      "sha256": "c91a9a940c81831acf1f39b43756a8cd62ce706b4b56b3624b3628b7b92aa804",
+      "working_status": "committed"
+    },
+    "pyproject.toml": {
+      "sha256": "dc42a514fd0e6e2e12c25eab3cceb8a8991b3fee536bb4d50b18a024e767e8a9",
+      "working_status": "committed"
+    },
+    "reconstruct.py": {
+      "sha256": "1a3e3b556111308c389575182277f370f00f33df3862526492f92f780e74ffbd",
+      "working_status": "committed"
+    },
+    "reproduce/README.md": {
+      "sha256": "25692b0643f401803e253b75a6743c77c4646289790415816ee27f4b5f495070",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/batch.ipynb": {
+      "sha256": "010a485396fc6fa377c0f9beaa13b2fe89fcd2f86bc8e516febc709b37513dc3",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/bin2cell.ipynb": {
+      "sha256": "c50dea8c16accb487d3cb8bb16ef03e1c6aafec4131f294ed7cceee9e0495eba",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/brca_visium_xenium.ipynb": {
+      "sha256": "d9bbdc5746baa47501e3c946a06e65a1bd7fe953b446ff674e6af3a87807ca4b",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/crc_visium_xenium.ipynb": {
+      "sha256": "bbe31d5b150d75ad4fc1e9ba96e81509a5bbd189416ffbbf7e718d8fdad772a5",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/fad1_visium_xenium.ipynb": {
+      "sha256": "c6c1f4f93fe662de9eee15737d05d5ecab427737b2f7702b91b3c01d30b5f7cb",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/imputation_and_dropout.ipynb": {
+      "sha256": "a25d48c20557e4f424b6dd33452d4c19bdbb82991d14f738ecbbb39593c1c7cb",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/plot_imputation_case.ipynb": {
+      "sha256": "07924964a318dc0da40aabdf51bc76d6961a9fa517e8e7a6a31bad5baaf222aa",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/segmentation.ipynb": {
+      "sha256": "6b67c4dc1cb3f43d9788d2216e7620562db6b5194fcc3dc9ecce880e31ff7289",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/spot.ipynb": {
+      "sha256": "7a533f18838168cee72e1b142d899164ff0bcc6a3c585aa2a15e52a6110b3875",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark/spot_cross_patient.ipynb": {
+      "sha256": "560f81f8718152dbbb09f96ea174d5eeb4b6a0b7b6f5e02838651375cce0b833",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark_main.py": {
+      "sha256": "668b4a86b6f9b783e168f0fedada597d5b33a8650eda97c8caac812b8dc54c2d",
+      "working_status": "committed"
+    },
+    "reproduce/benchmark_main.sh": {
+      "sha256": "f5a22afc9cb852d97f7e530f8f686d3cb3a27ec8f6d48996f0098a203537d567",
+      "working_status": "committed"
+    },
+    "reproduce/case/CosMx_SMI_267T_not_sp_SVC.ipynb": {
+      "sha256": "0dcbca701fb677ec79989c4b9a432b9640bbb12504786e189535e48fc674a7de",
+      "working_status": "committed"
+    },
+    "reproduce/case/MERFISH_Allen_VISp_sc_SVC_cluster.ipynb": {
+      "sha256": "21fee145d92673b29989f988451819cbac6ad4eb8f2c1e6dc5966a5072bb2205",
+      "working_status": "committed"
+    },
+    "reproduce/case/SlideSeq_mouse_colon_sp_SVC.ipynb": {
+      "sha256": "cd2c0bb06af487f3a5e967631fab52b9f468021544f1a29b826358b976410f86",
+      "working_status": "committed"
+    },
+    "reproduce/case/SlideSeq_mouse_olfactory_bulb_sp_SVC.ipynb": {
+      "sha256": "68524adfcddf9780ab810c80351eabccae8326bb81cc5af07383e8eaeaeda4eb",
+      "working_status": "committed"
+    },
+    "reproduce/case/StereoSeq_zebrafish_5hpf_sp_SVC.ipynb": {
+      "sha256": "5c8b609b856a13a0dbd98c3ef6a96bf81cbd3e20bbc58bfeadb04b47a5b6d0f2",
+      "working_status": "committed"
+    },
+    "reproduce/case/TLS_genes.txt": {
+      "sha256": "352c10dae45f026e92ed8629e46dfaf321c5a2235775b7ed76c1ec5e67b684cf",
+      "working_status": "committed"
+    },
+    "reproduce/case/VisiumHD_sp_SVC.ipynb": {
+      "sha256": "64c9971bd14fa410973f606ee441ee1aaadf44dfd435926dd73098a7b8bf435a",
+      "working_status": "committed"
+    },
+    "reproduce/case/Visium_sc_SVC_P2CRC.ipynb": {
+      "sha256": "dd94cffc556bfc4cb040263d70feec8d7faccfbb6f85c539f273698a119dda54",
+      "working_status": "committed"
+    },
+    "reproduce/case/Visium_sc_SVC_mouse_brain.ipynb": {
+      "sha256": "cd622717f204a93983ff382ef63e23af53052e42f7e572a3f1b369cba8a8cbd7",
+      "working_status": "committed"
+    },
+    "reproduce/case/Xenium_sc_SVC_Fibroblast.ipynb": {
+      "sha256": "0e108d06814ddec588bc5a5513c90de5ddc3572587842a2508afd9e1f9ce6d9a",
+      "working_status": "committed"
+    },
+    "reproduce/case/Xenium_sc_SVC_Monocyte.ipynb": {
+      "sha256": "87238a64bc5e52ed602450ac25567a2b88bbf14beea8f1a6cb4e5a78d2b374b0",
+      "working_status": "committed"
+    },
+    "reproduce/case/Xenium_sc_SVC_T.ipynb": {
+      "sha256": "391243c55f56a6074de1b7f0e2cb3472284c7398906d7c6cbc7d8e2c5e880a11",
+      "working_status": "committed"
+    },
+    "reproduce/case/assembly_comparison.ipynb": {
+      "sha256": "2c3eb7b0ebdb5412535d27f64a5f461b23a0639d1a3f9a1700e558c61baf736a",
+      "working_status": "committed"
+    },
+    "reproduce/case/cosmx/build_notebook.py": {
+      "sha256": "6ad8ba0f71412405ee6e849fac86c759ab1dc17cb90083cd303b5541fe4fe852",
+      "working_status": "committed"
+    },
+    "reproduce/case/osmFISH_sc_SVC_cluster.ipynb": {
+      "sha256": "47bb585a64f64be5510352523f024793913ce61654fdb95aa169b12943587d9d",
+      "working_status": "committed"
+    },
+    "reproduce/case/stereo_seq/build_notebook.py": {
+      "sha256": "7559a2df5c7f8d521fd4a705c76ded758203f7ce279a95123ebf1570f349f59b",
+      "working_status": "committed"
+    },
+    "reproduce/case/stereo_seq/configs/ZESTA_zf5_sp_SVC.yaml": {
+      "sha256": "38cc8bbc508e474df466af259e59f9cb1ef04a27fc521f753563fa1677497700",
+      "working_status": "committed"
+    },
+    "reproduce/case/stereo_seq/prepare_zesta_zf5.py": {
+      "sha256": "57e7fb17492c476b311888809a10d270b8de05a1a52e23238ca1093b2c2de7ec",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/build_notebooks.py": {
+      "sha256": "8c241336e21e2cc60c818cb65947ab622030f3022f3b04ffc174a929da1efe16",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/configs/MERFISH_Allen_VISp_sc_SVC_cluster.yaml": {
+      "sha256": "874ec646d13ed765dfd2bac92d26c8aa537ee92c5ff30053cfd9fbce01c6836e",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/configs/SlideSeq_mouse_colon_sp_SVC.yaml": {
+      "sha256": "aea36dd84039d22f93c5eddfd779747de4037fd5fdd2c0c4fe2664ed99f19016",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/configs/SlideSeq_mouse_olfactory_bulb_sp_SVC.yaml": {
+      "sha256": "6f16d57ac28265e85b558fad2e0d609e9e7eb81b6369b5c073abff57c22e390f",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/configs/osmFISH_sc_SVC_cluster.yaml": {
+      "sha256": "4fa8ec59f2b4c7d1644873fef4658dc9523ae2dfeb43b23d6d70ec7fddaa2e5b",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/convert_allen_visp_zarr3.py": {
+      "sha256": "50049105d32d5a32fea7323587b6b015c16386d31c8afa3d8349deb0ad47ef5a",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/notebook_utils.py": {
+      "sha256": "9c78ec4bf7a84e81372b7035edb8fdb5523091d342120271d50bfa293efdf10b",
+      "working_status": "committed"
+    },
+    "reproduce/case/tacco/prepare_cases.py": {
+      "sha256": "a941421bafd4a583d52c69fee3f9e44e3e5991f1164f5e3c185a307a0b04eaee",
+      "working_status": "committed"
+    },
+    "reproduce/case/visium_mouse_brain/build_notebook.py": {
+      "sha256": "7541e9d11921f7d126c2d8aa24f0b234f4d5c0ede1bdae882d44ad841d04d64b",
+      "working_status": "committed"
+    },
+    "revise/__init__.py": {
+      "sha256": "bf78b5503ec12b3d5246aba4f4f6f416692da510f7ec620892c4ca911f6c3a40",
+      "working_status": "committed"
+    },
+    "revise/_version.py": {
+      "sha256": "e9297974ade1899f1b7d363daa2f23d8ff88f81ea46d185ece35054db56fa170",
+      "working_status": "committed"
+    },
+    "revise/analysis/__init__.py": {
+      "sha256": "2e2af8f8ef2c74d6f53888ca70a11ed4ef5ef1348347a4bedd621e7c7f340244",
+      "working_status": "committed"
+    },
+    "revise/analysis/advanced/__init__.py": {
+      "sha256": "726d91862c28dc552d27758f93b5e557ee28d6b523f78afc1df6dbda8df657ca",
+      "working_status": "committed"
+    },
+    "revise/analysis/advanced/aucell.py": {
+      "sha256": "258623cba5dc0ab9869a3cb0b5fdb50e265b909e14cb5ec4999f823a0908a304",
+      "working_status": "committed"
+    },
+    "revise/analysis/advanced/cell_communication.py": {
+      "sha256": "2c96d313d34705564ac7bb65db92fa4d849e24e0787a930be39ca21223641fed",
+      "working_status": "committed"
+    },
+    "revise/analysis/advanced/enrichment.py": {
+      "sha256": "699eea2d1f41dda55718ccbe77b2c5d8e6e0a71d49b5675444dccff4fffceec2",
+      "working_status": "committed"
+    },
+    "revise/analysis/advanced/trajectory.py": {
+      "sha256": "0d2e049a3724a23da6e76d3a9db19575ef7b87485e54d2fee857b4ec9026865c",
+      "working_status": "committed"
+    },
+    "revise/analysis/assembly_comparison.py": {
+      "sha256": "7699d292b7f23068e6443b1534d7b0912bf9ee0b7eb178a03b8506f5aedb8229",
+      "working_status": "committed"
+    },
+    "revise/analysis/basic/__init__.py": {
+      "sha256": "3b4860d5c7f8353df7fcc41be67d8e87d5a16f38043846fd0d28788ad1dfb8c3",
+      "working_status": "committed"
+    },
+    "revise/analysis/basic/differential_expression.py": {
+      "sha256": "3d1b6dc36e266912565c00d7faac001727aafe7054d0e9c40dfad6eda4cc5c31",
+      "working_status": "committed"
+    },
+    "revise/analysis/basic/gene_set_scoring.py": {
+      "sha256": "36dedad5c705d42db9d247398431a31cb6bc1b63150154499b6f3383bc05adb6",
+      "working_status": "committed"
+    },
+    "revise/analysis/basic/spatial_autocorrelation.py": {
+      "sha256": "52351e92837608805600e39ecd5389f69176aa1973175d7c708e607de9882ccd",
+      "working_status": "committed"
+    },
+    "revise/analysis/basic/unsupervised.py": {
+      "sha256": "1148d6caffa62afa9b4db02499fe9a0b80b6eebdcbaedcc3a30e6ba1324d11f0",
+      "working_status": "committed"
+    },
+    "revise/analysis/bio.py": {
+      "sha256": "2f317c4ac8ff4f857d39e42d438f9419034fcbf48490894e382dc9976953d3db",
+      "working_status": "committed"
+    },
+    "revise/analysis/biological_metrics.py": {
+      "sha256": "95fff71ca30daaa3f362d942fbfe616d830cf3035a1d360c308ca2bda580ff4c",
+      "working_status": "committed"
+    },
+    "revise/analysis/cli.py": {
+      "sha256": "fb851873aabf21741f2189e05f6fe992b0864f896c51a07ec1fcf5c760853edf",
+      "working_status": "committed"
+    },
+    "revise/analysis/metrics.py": {
+      "sha256": "dbc9bd0cbaf0c7c6b604484066e147d4d7ee3d8ffe313f670a25ffdf3fc39c02",
+      "working_status": "committed"
+    },
+    "revise/analysis/services.py": {
+      "sha256": "13ed621882544632ea68836e943ca3a1935378b7f9f928bc8bf70460b7e47627",
+      "working_status": "committed"
+    },
+    "revise/application/__init__.py": {
+      "sha256": "304b9862c6636b0309a7dff1c34a16a46c40bd28633ad8e5519a7e89b5624744",
+      "working_status": "committed"
+    },
+    "revise/application/config.py": {
+      "sha256": "ad2163b41c84229977a5372ebbd8a59c55dc6230c289fb2efbe7165c2a56f5ef",
+      "working_status": " M"
+    },
+    "revise/application/delivery.py": {
+      "sha256": "854b372608675b16bd0d8a6bbdc5066af6f13391e1950e2fac69d3ab3382f57f",
+      "working_status": " M"
+    },
+    "revise/application/expression.py": {
+      "sha256": "1c3426555284261bef884b69b6b31220dfd7bc2f792bcb8cce3c139e2dfa81f9",
+      "working_status": "committed"
+    },
+    "revise/application/inputs.py": {
+      "sha256": "9d19978536bb04674811b17c867347cb1496581bcbc12975b652e13121bb2334",
+      "working_status": "committed"
+    },
+    "revise/application/ist_assembly.py": {
+      "sha256": "fa67b240bbcb861377d3fba20798cbce5e985cfdb79407a994305ec5fc3a0d2c",
+      "working_status": " M"
+    },
+    "revise/application/ist_ot.py": {
+      "sha256": "2a0f186e2477abaad7b1a6ae4d687e3c077e7b2221b1cecf87c42f6d97b7b22f",
+      "working_status": "committed"
+    },
+    "revise/application/ist_rescue.py": {
+      "sha256": "820d8e87cb95031ea7c2b7310dd66c5ed4761f54a2d7a112148f21d1c21fa571",
+      "working_status": "??"
+    },
+    "revise/application/preprocess.py": {
+      "sha256": "ce909e7b3e1ff911bcaf3627bab8b5f36b583d19db4dc27a54d83dfabf5d5f0b",
+      "working_status": "committed"
+    },
+    "revise/application/publication.py": {
+      "sha256": "9a58a4e7a7b961908fc434088ad8b2a2db93d8abc24cd69c0ced6ef3984e724a",
+      "working_status": "committed"
+    },
+    "revise/application/templates/Visium.yaml": {
+      "sha256": "78e6e817de7114208ad966f2707f9f4ffdc7467ed536ed199202df39f459bf82",
+      "working_status": "committed"
+    },
+    "revise/application/templates/VisiumHD.yaml": {
+      "sha256": "93ca73380f8b383e92fe6fc368b5fc23c4fe1ff6794d6cec3bf0c41075fc4087",
+      "working_status": "committed"
+    },
+    "revise/application/templates/Xenium.yaml": {
+      "sha256": "d2dfb8d92602b18812df4b3cb3403a54e5e359eede087c58b282ff730e6083ce",
+      "working_status": "committed"
+    },
+    "revise/backend/__init__.py": {
+      "sha256": "8fa2d7fe7f0c58ae11850ba345e362414c248a3b74be8956432dcf72b4ff47a3",
+      "working_status": "committed"
+    },
+    "revise/backend/adapters.py": {
+      "sha256": "e9231dd019a494b33093327b82e8572b005bc5bd3223279aff0996e8f366a4c5",
+      "working_status": " M"
+    },
+    "revise/backend/contracts.py": {
+      "sha256": "56217ce96046d98cfc708fe5736b3e5b23953d057cfb4667f23ebceccd48744f",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/__init__.py": {
+      "sha256": "4ecc4faf9c3b837668cdcd36cabffb6ded3c484ee440425779ed1803ae200f17",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/base.py": {
+      "sha256": "b2174e3258b938d1953d981b179a3fdd940c57b8093d4303506bdec50876c4ef",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/factory.py": {
+      "sha256": "191537aeab26fdd4907ad02ae95730836c25028bdb2574410df8cd2f7988f7a5",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/gene_impute.py": {
+      "sha256": "46d5984376a4657a919b1cb2eecf8ceb567ee6f1217632a910871e519b2ac42c",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/gene_uncertainty.py": {
+      "sha256": "be5bdf8c78a75c5abdd9e5c4988d16677a420032a16baa5735f0ad041d03e2a6",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/global_anchoring.py": {
+      "sha256": "513d5a52e6ea1c7a816ff87c96cbe55b1ae66cf286952d20dd30a26d1df4e4a2",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/graph_aggregate.py": {
+      "sha256": "2b33aa133c19cb56aaf392159ee3c706a5584d3e4e8e4910d65e120416b51e95",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/graph_cluster.py": {
+      "sha256": "137b25b2b5c6df5e51e0bb43a7342b0974b9ffa90c438efc5ee4542d2cfd10a5",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/local_anchoring.py": {
+      "sha256": "587f75bada116c89b0ff5cc955290272da39fe25b95c6740af628e09098315f5",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/ot.py": {
+      "sha256": "93816ccdadbe6b0afae8ed0f7072e6297f14878f00adb4de51f3027234454605",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/seg_evaluate.py": {
+      "sha256": "62f6763a1204984a56514579c17d76414766e96399e1581a6b8b67317355fad0",
+      "working_status": "committed"
+    },
+    "revise/backend/kernels/spot_sr.py": {
+      "sha256": "64d8b04815c0320dd3a7940b1d08bb8f2f91436ac65074f5166db2f6e485e248",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/__init__.py": {
+      "sha256": "95d364fe7acdfd559105ee9633554c0163cac0e8b781512c9c9883caa6a32a26",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/assignment.py": {
+      "sha256": "aeb24f6d1895e34adf299b39d5bcdcdf6ffd3558c880ddbe8765a41b1f9f7a5a",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/coefficients.py": {
+      "sha256": "086911ad7bdfd88556e52e8e943caf7d098e84ff59783dde5dd80fff04bad9df",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/distance.py": {
+      "sha256": "550dae84e491df2bbb82db373d9810fb8d9581c132196f2fbabd86d076de3339",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/meta.py": {
+      "sha256": "5b300ed3115645b14410cd8ad623447787069b1d2dc5f3235119959a46587c9c",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/posterior_conditioning.py": {
+      "sha256": "6b9a7330d4124cf36cdb57167b385c33f6a2596cd9e0216f941df34dab3a14d8",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/shaver.py": {
+      "sha256": "66e223c23c6ddf3e8358d29629f90afdd194dbcdad56859e08deab3cffbaf426",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/sr_allocation.py": {
+      "sha256": "cd4f53453f05af64c43dde1d912a1d672617e1d3cb1267e16ffda1d872340e18",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/tacco_runtime.py": {
+      "sha256": "8ea519466178db653da2253176e25b9a73b4056fe0ea24f3a14c5fbc6d69f2ba",
+      "working_status": "committed"
+    },
+    "revise/backend/ops/topology.py": {
+      "sha256": "d9919fb6b9cb29c080761202b44bee279b422697d873cf79f443e8a27983f6f8",
+      "working_status": "committed"
+    },
+    "revise/backend/policies.py": {
+      "sha256": "97ccf89d8314f4759e610622c4015659d000d9d04ca4f9c208921dca573a089c",
+      "working_status": "committed"
+    },
+    "revise/backend/registry.py": {
+      "sha256": "2e5446987ac7b2a71b842777ed8288c7a706c328cde2ced45bb0c680c578e362",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/__init__.py": {
+      "sha256": "8fa9ff2b4e5cd8e235b5ced403055c5ed20f7181831221885318f91a6d0f0ef0",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/application_svc.py": {
+      "sha256": "336808ca58fa33a371005e4fee986d8e87c52e5372312d99d4fdf123754e98bc",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/base_svc.py": {
+      "sha256": "71407a514f66e9380e8e861b1096287bc455bca9885eac66a9fea55f036c85bc",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/benchmark_svc.py": {
+      "sha256": "139cac29f9f36409156a4f4038ff03aec5face04ecb60b62794ab7f1a67efade",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sc_svc_application.py": {
+      "sha256": "b70c65425e9bed96ec29a25b604feda3d07a823f374318e106ddc3c65fbd5ed5",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sc_svc_impute_benchmark.py": {
+      "sha256": "324584ee5ff32c0df2ebb43f942e6743219ab1106bd7ea746fa90f37a533b2af",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sc_svc_sr_benchmark.py": {
+      "sha256": "b59e05db961a9d10ae8cc2785c88c58af26168332a9898b368e6baa34892591b",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sc_svc_super_resolution_application.py": {
+      "sha256": "d4f57f7466c258eca8286e33640a5fc490587bc55391dc89ca63c150898dd373",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sp_svc_application.py": {
+      "sha256": "548174c536f69239e17cb852edeb886f76e5872cc5c7d2e6f782bdcc6f83ea7c",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sp_svc_assignment.py": {
+      "sha256": "459da9d44e1ed346a977c3482b202ba46dc622febab763fa4808816e7ef14e4c",
+      "working_status": "committed"
+    },
+    "revise/backend/runners/sp_svc_benchmark.py": {
+      "sha256": "3437804cef982ef2c366ddcf3bbe4a31a2071337422c6a79658cfb0945607b68",
+      "working_status": "committed"
+    },
+    "revise/batch/__init__.py": {
+      "sha256": "c12527042f3369a89c16e259a7db52e8c6e0ba71c8d638d11efe575d3e58642d",
+      "working_status": "committed"
+    },
+    "revise/batch/analysis.py": {
+      "sha256": "01a192eed66fb294a8a02c88edf181bd39b5ae585af8f72deec91eaf85805527",
+      "working_status": "committed"
+    },
+    "revise/batch/catalog_dispatcher.py": {
+      "sha256": "3db25dab501630276ce01b39c07bce49fad0dc065144670aba144b09cb20d78f",
+      "working_status": "committed"
+    },
+    "revise/batch/cli.py": {
+      "sha256": "a58c4e35cc9e718a0056979cdeda614bbed2fb5a4b2aa139cf7771cb32b14b7a",
+      "working_status": "committed"
+    },
+    "revise/batch/config.py": {
+      "sha256": "ef13e29b68886ab6ee77455a8632a23793ea30617009e120ea837d9376e7c5fa",
+      "working_status": "committed"
+    },
+    "revise/batch/inputs.py": {
+      "sha256": "e27bc1dc362e7c5217a71def923b03cc08df964ee7fd0b8585578250e5f9da28",
+      "working_status": " M"
+    },
+    "revise/batch/runner.py": {
+      "sha256": "df43ab0aa705488ba4271be3a0e0df6adce54a551aa9dd48543f90d6f134b227",
+      "working_status": " M"
+    },
+    "revise/batch/sample.py": {
+      "sha256": "15eab686d58fb228c3163cb7b67f9806d3e7ba74d17464171be1719233ef68a0",
+      "working_status": " M"
+    },
+    "revise/benchmark/__init__.py": {
+      "sha256": "67fadff16b73a02382f341ab611c18e50130a1830030b0231b73bdadb2da5fdf",
+      "working_status": "committed"
+    },
+    "revise/benchmark/cli.py": {
+      "sha256": "62766271612dfd4b4231df289c40782d8c848b511ae452aa3f1ae4a791d88e35",
+      "working_status": "committed"
+    },
+    "revise/benchmark/launcher.py": {
+      "sha256": "36114d6bd33de952c2124d467da6e207cec47a944b0fbf2dbb33131923355cea",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/batch_effect.yaml": {
+      "sha256": "c3cfe57bb1609623b8dbc98fa2166a6ccdc94243ef2b22f5018a61685b43066c",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/bin2cell.yaml": {
+      "sha256": "15b4897e5cb7565d539be1c59fc1097fffaacc38f33cfdf9b1bec9a233c52613",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/gene_dropout.yaml": {
+      "sha256": "13111043c15f27e392c7008df4f0bb20428ecf286a823953c87d8fe877105991",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/gene_panel.yaml": {
+      "sha256": "077a99d9d794e4d1fb10e04856343a175b1aa45341010b2aa7481c159b49838e",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/segmentation.yaml": {
+      "sha256": "3117362545522e5c5ae7e8cf3c94b4c5d711ce300c333b1ad4e3bbbfe59198e3",
+      "working_status": "committed"
+    },
+    "revise/benchmark/templates/spot_size.yaml": {
+      "sha256": "9ba5dd5e560c93bf4fe0f07473e0b83d8b7a01ff7951d1b6870846d90d61001c",
+      "working_status": "committed"
+    },
+    "revise/config/__init__.py": {
+      "sha256": "3ed4521078e07f331046e7392ed5b96026c78edfa31c8b2e39448cfb620f2643",
+      "working_status": "committed"
+    },
+    "revise/config/authority.py": {
+      "sha256": "5251f5ef49ee0049b147249ae3d6b30fa372a5673e1bc422dc05d5ca7cf101f0",
+      "working_status": "committed"
+    },
+    "revise/config/loader.py": {
+      "sha256": "0a0aeb4936fa525e79800fd717ce4a2f3445223b9e0517d1f215ff6f0b2d8403",
+      "working_status": "committed"
+    },
+    "revise/config/runner_conf.py": {
+      "sha256": "49c99f5de9b158c803ed7ff94fd70b95ba38c8e0aa53a24b7c65781d4dc959d7",
+      "working_status": "committed"
+    },
+    "revise/framework.py": {
+      "sha256": "9c0f09d644ab490ad0a547952c6af4b5401e0bb5900fff4bad207151bec60759",
+      "working_status": "committed"
+    },
+    "revise/io/__init__.py": {
+      "sha256": "7b120aa303e08de9547fb85c09827472b6c3daa0fc093fb624aa13663e790b9e",
+      "working_status": "committed"
+    },
+    "revise/io/input_service.py": {
+      "sha256": "04929f34e1519e007017da2e87a936e5fb22e436df670badf1bd664eda7eee54",
+      "working_status": "committed"
+    },
+    "revise/io/spatialdata_service.py": {
+      "sha256": "607da194c46f8be93c39a34f32dd1311b56c057f439cc1d62e9a80fb558ece72",
+      "working_status": "committed"
+    },
+    "revise/preprocess/__init__.py": {
+      "sha256": "f717283fa5d87349cb251f59725d12cf72d202678dcf982f52f63a572b391265",
+      "working_status": "committed"
+    },
+    "revise/preprocess/cli.py": {
+      "sha256": "7e0b0e423a1b3428b86b50e0d51713e41480a3d5a71bd3697234f02f962f235f",
+      "working_status": "committed"
+    },
+    "revise/preprocess/histology_priors.py": {
+      "sha256": "87de06aaa970b69898efd49916cab4c00453918a8c65916e188c5abd5c44d81a",
+      "working_status": "committed"
+    },
+    "revise/preprocess/sim2real_pseudospot/__init__.py": {
+      "sha256": "e23fdedcc17c4e86d4308dd6dd52350c05fdafef669a48bdbd31aa63492c2db8",
+      "working_status": "committed"
+    },
+    "revise/preprocess/sim2real_pseudospot/aggregation.py": {
+      "sha256": "22809b394b2c7336efdc5b3b2aff90881b693fea465f132d2c12ff370e92dfcb",
+      "working_status": "committed"
+    },
+    "revise/preprocess/sim2real_pseudospot/cli.py": {
+      "sha256": "3e3a83b5931cdf7b9f54a30d2916d3c50eeb7b6708898728e36dfdef0c35495b",
+      "working_status": "committed"
+    },
+    "revise/preprocess/sim2real_pseudospot/regions.py": {
+      "sha256": "c4aa4cfa3784665000557076cc86795d8bb82b15b5fb916fd01bb145010094e3",
+      "working_status": "committed"
+    },
+    "revise/preprocess/sim2real_pseudospot/workflow.py": {
+      "sha256": "59b1d4ca3e60867485d69582a885f73bad809fea57a51a6f51357ab6e53148a4",
+      "working_status": "committed"
+    },
+    "revise/recon/__init__.py": {
+      "sha256": "405c404289d1c09e431f13b45645ff5ed81dcfe9123646c4f0d48ebf8ba27bd1",
+      "working_status": "committed"
+    },
+    "revise/recon/context.py": {
+      "sha256": "50d8f84c378b243135d9b06282093e4c054a3d1ef1997750739b87ecaa1f2c01",
+      "working_status": "committed"
+    },
+    "revise/recon/pipeline.py": {
+      "sha256": "a9b648ab2bce06be56aa3e1adca82e8fd50795475af9a60915061636cee72bd3",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/SOURCE_PROVENANCE.md": {
+      "sha256": "e8d007d45118763ff4cfb3936a2c93e487b6dd6e8feeac3efab1deeee104c660",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/__init__.py": {
+      "sha256": "e55379e0300870ba6cfb43ef655716e1d79dcecd4005f76b218be834615a7838",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/__main__.py": {
+      "sha256": "5a76365b425bd19b53c828ea63d61525ac86f51d006532770e6c18ea6d201e4e",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/api.py": {
+      "sha256": "d53c69dbffefbf058c18c2c163f5528d27dc72d9690d1c1e331c2f38699d9cb2",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/config.py": {
+      "sha256": "21cd61617d10f586cfdf3be4545b96cc3108f3c3367af74a411f5b3f8d6c4076",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/evidence.py": {
+      "sha256": "121de1f56b7373c6d28c1a50863281341c7c7c79dc92c8ebb131a2f5b53e8e97",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/ga_contract.py": {
+      "sha256": "2d612cc707401ec5a78b484fe5154f7b3e772ee4dbfdaf75ea8ee315a7429875",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/host.py": {
+      "sha256": "a64f641163c6f3a7325d8182080d0f5553f3d1a363c53a90d239232639edc2c7",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/paired.py": {
+      "sha256": "f09b6c6de4a6a2fa73e37d28d56fc102afc71b21352ba09494ebebedcec23545",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/scoring.py": {
+      "sha256": "8cef42873303711c311396a011b59b0057b6eb3cb5ac629fc49e59d59293c550",
+      "working_status": "committed"
+    },
+    "revise/reference_preparation/screening.py": {
+      "sha256": "59bee1bf0c6ec40202a8e89389a5fe238962351b32412717e737870b7092db9e",
+      "working_status": "committed"
+    },
+    "revise/svc/__init__.py": {
+      "sha256": "a3aadaf8f570293d2b7bb972dd08f6e3072bb2ab2a84f1fc60a415980764ac0f",
+      "working_status": "committed"
+    },
+    "revise/svc/model.py": {
+      "sha256": "21ae7c32a5d8dca792df9547a186ebc668c7bfcd72a7041eca333efdcd0e5c0d",
+      "working_status": "committed"
+    },
+    "revise/utils/__init__.py": {
+      "sha256": "340518fe62a69e5abc8c08b52d111b8dab0f951e8707863ec5a68df7ef2cc56d",
+      "working_status": "committed"
+    },
+    "revise/utils/confidence.py": {
+      "sha256": "ac8790c33b9dea4abf27a2ea753bda4dc898f00074516bf0b30fd8b31c8f03b9",
+      "working_status": "committed"
+    },
+    "revise/utils/deterministic.py": {
+      "sha256": "4db73eb46264df86e8870d495794efc5f1555fe4c08de6f486e9c414ebbde566",
+      "working_status": "committed"
+    },
+    "revise/utils/format.py": {
+      "sha256": "324168794897b3cffe363cf75bfa4301cd0260e7608ad7e5118e6d986a85de99",
+      "working_status": "committed"
+    },
+    "revise/utils/io.py": {
+      "sha256": "039a6abd305233f49d448ff42147d4ce581ae387149390e8689333ba51fa6cbf",
+      "working_status": "committed"
+    },
+    "revise/utils/labels.py": {
+      "sha256": "3f7b894ef7e4772638ffe415a2c343f962c1a4c10b20bb54e426eb54fb68c5bc",
+      "working_status": "committed"
+    },
+    "revise/utils/logging.py": {
+      "sha256": "d9cec554aede1fa1cef22a0216a44948473ff746f78e3c6a161cd7174b77b70d",
+      "working_status": "committed"
+    },
+    "revise/utils/provenance.py": {
+      "sha256": "abe12b14eacc9e145466fd2163ca7933df036feddb3c7dc4d1f825cb1bfb8f16",
+      "working_status": "committed"
+    },
+    "revise/utils/spot_sr_input.py": {
+      "sha256": "f8b035640f6b55188e5678f2b7b7c55fbe6e9872daf952162d50706dee397fe2",
+      "working_status": "committed"
+    },
+    "scripts/calibrate_ga_metrics.py": {
+      "sha256": "f812e71a94f9338c62cf821124304f952488603a62815fe319e79eae34c2475f",
+      "working_status": "??"
+    },
+    "scripts/collect_ga_pairing.py": {
+      "sha256": "33f3d35db5e4ad42f121e5a15c625138d90b04c4f41b8b335fb70f557c387760",
+      "working_status": "??"
+    },
+    "scripts/empirical_k_calibration.py": {
+      "sha256": "74111c96022c37adb9e25cedf8e0deeffe7ec9fc2fa553f32c04a1b735d9818a",
+      "working_status": "??"
+    },
+    "scripts/ga_fit_pilot.py": {
+      "sha256": "796d5790220664973bd8141baba339da9790204d47e764e377c5307fa782183a",
+      "working_status": "??"
+    },
+    "scripts/ga_label_variants.py": {
+      "sha256": "0c8f2270ebbf2c19cc460528a6827a22bfdad593bdb55ff0abe3b3ee44f4ac0a",
+      "working_status": "??"
+    },
+    "scripts/ga_pairing.py": {
+      "sha256": "27ca1023fe44129c6e2e232ac6b71c26a31c06ffab187283998f1116dfa40435",
+      "working_status": "??"
+    },
+    "scripts/ga_pairing_chain.py": {
+      "sha256": "f83e189070effae661065edd2acad2958204bb955f644aecf89d7d2571e2e045",
+      "working_status": "??"
+    },
+    "scripts/ga_pairing_report.html": {
+      "sha256": "29b05f9d7b0f6e0d79953ca31f8ea28b3836937ab416b0435abbc6dbb4e556b3",
+      "working_status": "??"
+    },
+    "scripts/ga_platform_off.py": {
+      "sha256": "d154062bf3a490b83d72f9d8a923208eea8b2b5a22131259513434df54f391d5",
+      "working_status": "??"
+    },
+    "scripts/ga_reference_selection.py": {
+      "sha256": "3a4ea317d68da54b0da7d8c6a63b473e7fd974597931eff390c10bca13826f91",
+      "working_status": "??"
+    },
+    "scripts/ga_reference_selection_report.html": {
+      "sha256": "2af820798f04a3b8b037861013575bdce93eeda24ceabe9855a7c6929d89b9e4",
+      "working_status": "??"
+    },
+    "scripts/ga_reference_update.py": {
+      "sha256": "95c29937944fa34d14a4d92d7d77bc1444d82986f2aa62def58c3377bc642240",
+      "working_status": "??"
+    },
+    "scripts/ga_reference_update_report.html": {
+      "sha256": "f23c42fc1e20772b68b38edeb264f00384953d1955d7c4fe30a7e65dec58da67",
+      "working_status": "??"
+    },
+    "scripts/ga_revised_evaluation.py": {
+      "sha256": "97671b9abaf1f9dd0577a130b000ec79b434b46332c02e0cccbb45e3a6bee269",
+      "working_status": "??"
+    },
+    "scripts/public_pairs_prepare.py": {
+      "sha256": "072d3ff5808f98a9d5a433dfe3838a7038a1b7ff42a813e1115cb8208a0e255d",
+      "working_status": "??"
+    },
+    "scripts/rds_tools.py": {
+      "sha256": "e0b1f2704335b03f04bf20bc36f33af0122d6168d0444804e428069fdd7c1dfd",
+      "working_status": "??"
+    },
+    "scripts/st_candidate_set.py": {
+      "sha256": "3f37a577c9c465e1718e4359f1e1a8aa05cc10562bab9e4202a8abf73c1b2f3e",
+      "working_status": "??"
+    },
+    "scripts/st_duplicate_check.py": {
+      "sha256": "bd851fe698b465a62912996acf1656017c1f5f6c4284f0dacbd1bdfaf0a58e17",
+      "working_status": "??"
+    },
+    "scripts/st_sc_run_plan.py": {
+      "sha256": "39f1d88e17634794f752808a24df92f6dedc980976ca0a853b045afd111cfef3",
+      "working_status": "??"
+    },
+    "scripts/tier1_ist_rescue_holdout.py": {
+      "sha256": "57613f6f6c8af8b86229bc31a68a0e969b698092c3a6e264f52f42c90ec40f18",
+      "working_status": "??"
+    },
+    "scripts/tier1_ist_soft_rescue.py": {
+      "sha256": "c9e4aa5aa5bd09ebbd059e692cda29c184a1b0f24ead4a7891d6ee1059344877",
+      "working_status": "??"
+    },
+    "scripts/tier1_metrics.py": {
+      "sha256": "a4f25e3d6322ed031224b609482bf44986a7f485fea78009e3374abfbf824086",
+      "working_status": "??"
+    },
+    "scripts/tier1_prepare.py": {
+      "sha256": "0519ee78addbdb0cc88c3a6df3b0e78d600811b46dd98a090ff1756ae3d050cf",
+      "working_status": "??"
+    },
+    "scripts/tier1_run.py": {
+      "sha256": "77ea8a1f637c2b9cdc70986507d29761a59fe9dcb3fdbdca630173de0b43a354",
+      "working_status": "??"
+    },
+    "scripts/update_ga_pairing_metadata.py": {
+      "sha256": "b8a30ec367c7c36663f5fa20d70ab2e2129cee070851ffda0282c836f0744200",
+      "working_status": "??"
+    },
+    "tests/README.md": {
+      "sha256": "bb3e795dc4934679506c119554c3214dabda1aac21a3ee8673149db06da0cc7b",
+      "working_status": "committed"
+    },
+    "tests/__init__.py": {
+      "sha256": "24528b2fbfba73e04ffea56b4bd198f9179bf3350dcce8c9458c358033b908af",
+      "working_status": "committed"
+    },
+    "tests/_paths.py": {
+      "sha256": "5a2935237ee306317732ae22c982280fb024ce769d2fc82cd87b96c6b5961254",
+      "working_status": "committed"
+    },
+    "tests/analysis/__init__.py": {
+      "sha256": "0fe6683706fbccaa4e3a656a9cb2d28b5c02acd2ad721fc3a6ee0163d6b703da",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_assembly_comparison.py": {
+      "sha256": "96a36d5004f410665882bafdc6aa2e89e1d7b754f3750b50e9acf12581efc969",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_aucell.py": {
+      "sha256": "a43c0ec5c63b4be4cb3f5f1fdde50e2495836b6ccdff143d2447691c3a30564d",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_cell_communication.py": {
+      "sha256": "b9b116974d1e7c30ea7a5f6fc67e216a2b2af43bd4c9b4b578f862478a370176",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_cli.py": {
+      "sha256": "5236826268136e4861bbe537092560216fbbd769663bd05431d482483c552651",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_differential_expression.py": {
+      "sha256": "740be59482f3362277df5c1bc93e803dcfdb4c3b838511f8843b2e403fd7b4ce",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_enrichment.py": {
+      "sha256": "7c2d00c9687613d5f8068bba495b75b16d01e9504d46f31cdb0d5eb7f8c5cd0b",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_gene_set_scoring.py": {
+      "sha256": "20f330c270573f811fad118ab8a7fda5714bfa2f27dc9be6191722a4df6a5465",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_prepare_assembly_baseline.py": {
+      "sha256": "a71639eef876721524977a1ea14ecec52a9fc1b105ca0dd267f5d6e2c9805983",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_public_api.py": {
+      "sha256": "c2df56b2091f9df0d0fc29bcfafe4768177e0dd50586b3c3d6aa2dade5298749",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_sc_svc_legacy_contract.py": {
+      "sha256": "cdc408b6875801abb1381f44e0401c656273c37d59e1098f81d679455f5c6c3c",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_spatial_autocorrelation.py": {
+      "sha256": "c5143bd21b7135b5b65b42ce67e44d3260509962c03651d575f36c7f7760564f",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_trajectory.py": {
+      "sha256": "293b404613deff234e111a44cb50fc6d998619fcdb0e7ce0290dec1864122075",
+      "working_status": "committed"
+    },
+    "tests/analysis/test_unsupervised.py": {
+      "sha256": "f8cdb517f8708d649d5f5d239e8f1bb5705890b1adfb394fedf854359ca87e27",
+      "working_status": "committed"
+    },
+    "tests/application/__init__.py": {
+      "sha256": "30ae70939258bb279d7e93716ae8bcc58fea3845dbe7d8fc3dfac4b61f8c2ace",
+      "working_status": "committed"
+    },
+    "tests/application/test_cli_fallback.py": {
+      "sha256": "980a0225ab15bfebe422d3b0b7364a9be75a2c0d45b4f394f9e46e7b9bd3045d",
+      "working_status": "committed"
+    },
+    "tests/application/test_full_ist_delivery_audit.py": {
+      "sha256": "02f5ce3f54f6eac996b4e7d1fd3753d6b806919fb55cb2df02d19493e3166c41",
+      "working_status": "committed"
+    },
+    "tests/application/test_ist_ot.py": {
+      "sha256": "543032cc8ce71365144697397659e345c224934d647b584d9ee7a167875d57bd",
+      "working_status": " M"
+    },
+    "tests/application/test_ist_publication.py": {
+      "sha256": "7d0c3f554aa65864e207e53533d9d15c5b8bd8443c2c648a99d31801631e5202",
+      "working_status": "committed"
+    },
+    "tests/application/test_mini_acceptance_inputs.py": {
+      "sha256": "8f7860ecb50e6f91665942e02e6143a472f39a924729008ebbc395819853d0d7",
+      "working_status": "committed"
+    },
+    "tests/application/test_mini_delivery_verification.py": {
+      "sha256": "6c43b52a14b918e5d3231491f4b82047faa77e6ea55212d3a64805e22d9e28a5",
+      "working_status": "committed"
+    },
+    "tests/application/test_ot_delivery_config.py": {
+      "sha256": "bd7ad189e0cfe9a9c237d11e41b9da048a4b1e2d3dc8f4a8fb09ccc45f1f44b3",
+      "working_status": " M"
+    },
+    "tests/application/test_preflight_selection.py": {
+      "sha256": "504b47096bd54ac91254c28151bcd3aecad245b8af92d4eaadfa656bfa03e8ab",
+      "working_status": "committed"
+    },
+    "tests/application/test_preprocess.py": {
+      "sha256": "a565daf7779e85adf97921f6f04a3a4c1defbf5ca903c305d3407634c0cab21f",
+      "working_status": "committed"
+    },
+    "tests/application/test_publication.py": {
+      "sha256": "1b40288df7381d3f8bc6d7541fd749df4d37c14e10fac8f4eefeec317ab8eb85",
+      "working_status": "committed"
+    },
+    "tests/application/test_reference_ga.py": {
+      "sha256": "20761f11e4a38fc9e720ebe20e0d288c2cdeed4240f4f1ac2aacf00e4d009f02",
+      "working_status": "committed"
+    },
+    "tests/application/test_reference_override.py": {
+      "sha256": "fe3f3288904a6e2504faf77f8a46e80945c382add6323c152a82b0e06bf8eebf",
+      "working_status": "committed"
+    },
+    "tests/application/test_reference_screen_entry.py": {
+      "sha256": "75043da5b597ce2dbd20acacfcc1093d6a047d801ffe8f25839036349bc4aad9",
+      "working_status": "committed"
+    },
+    "tests/application/test_request.py": {
+      "sha256": "7c6908bf3c140736b93a844c6fe8a7507048d848da49306ad89db0dfe1fe3c99",
+      "working_status": "committed"
+    },
+    "tests/application/test_sample_delivery.py": {
+      "sha256": "9eabae2432f40a0ce6e0206bf263adbdd7e22fff73cf664d7fd5d1abaaf3bcf6",
+      "working_status": "committed"
+    },
+    "tests/application/test_service.py": {
+      "sha256": "af0b655481467190ecb58bb53e9c918f9de1989d9b689800dc3b1af7cba36e1c",
+      "working_status": "committed"
+    },
+    "tests/application/test_templates.py": {
+      "sha256": "010abbd085de544486f79626930ea80637a87d089983b05ad5283bc63d8d174d",
+      "working_status": "committed"
+    },
+    "tests/backend/__init__.py": {
+      "sha256": "eb1c050f315b1e3406095e48fc3b0ac98b6d8309855008ed4e24341eb2d7ba7d",
+      "working_status": "committed"
+    },
+    "tests/backend/test_application_column_contract.py": {
+      "sha256": "7c8f79600885206968a0885b065da686d19dae76958b3b59838d7914e079fc8e",
+      "working_status": "committed"
+    },
+    "tests/backend/test_benchmark_preprocess.py": {
+      "sha256": "8c16933ef8dd38d86d981ec87a04861ed65a50c31d9dd37d039e70dc2eb1fa2e",
+      "working_status": "committed"
+    },
+    "tests/backend/test_distance_contract.py": {
+      "sha256": "f2567c37fc688a6e79822411f1242607a92c021dc920adeb72d77946b73a9663",
+      "working_status": "committed"
+    },
+    "tests/backend/test_graph_cluster_spatial_score.py": {
+      "sha256": "c6f977444273f9e57238005b9569d35216205a84b9b0361127099ba17da929bf",
+      "working_status": "committed"
+    },
+    "tests/backend/test_local_refinement_conditioning.py": {
+      "sha256": "369e990b8630afc708bb0f13283293be345e05b660f29352c8d13b62ae67f137",
+      "working_status": "committed"
+    },
+    "tests/backend/test_ot_kernel.py": {
+      "sha256": "0d2c94700c20f5f2ab43b94a285f978e4e79393e6a11ced0d44719d45f0828ff",
+      "working_status": "committed"
+    },
+    "tests/backend/test_sc_graph_guidance.py": {
+      "sha256": "d99443e6e25251ecb235fc7118be25bdbf81423d8f8a64b08c5be3d64579ea40",
+      "working_status": "committed"
+    },
+    "tests/backend/test_sc_imputation_guidance.py": {
+      "sha256": "97758bc11fdf4bc4e871ea42aa0da0c148a26f5285a38fee0fd3c8f5ddf51896",
+      "working_status": "committed"
+    },
+    "tests/backend/test_sc_local_ot.py": {
+      "sha256": "5976642d3ebe656a74f0c33d7dda8f02f80d33d5561e7da5c93c351e3d97b5de",
+      "working_status": "committed"
+    },
+    "tests/backend/test_sc_sr_guidance.py": {
+      "sha256": "edbcc005cea69e79ab5cc9dfb188bd889901797469cf0503bfe6aa164109ff8d",
+      "working_status": "committed"
+    },
+    "tests/backend/test_scientific_contracts.py": {
+      "sha256": "ddaaa656310af261786dd1952c2079f78cae725893db8d9ec2508a1255251c84",
+      "working_status": "committed"
+    },
+    "tests/backend/test_solver_routing.py": {
+      "sha256": "13d8bdcd3660fbbd111ad179503343703a9cb52c3b1cae0c64be774222fc90a7",
+      "working_status": "committed"
+    },
+    "tests/backend/test_sp_assignment_guidance.py": {
+      "sha256": "2518c484926cdcce7eee5b83207cb49a8119744a763166462ab3c843f6978f1c",
+      "working_status": "committed"
+    },
+    "tests/backend/test_spot_sr_assignment.py": {
+      "sha256": "fc404a5dd9fb1d07b87317a9ec11756101521b6ea1abe65b829eee618c271f82",
+      "working_status": "committed"
+    },
+    "tests/backend/test_spot_sr_quota.py": {
+      "sha256": "1e730be19622b41cbe2e71ad9db26c72c9409092fa8eafbe0fe257f1d1f764ad",
+      "working_status": "committed"
+    },
+    "tests/backend/test_tacco_global_freshness.py": {
+      "sha256": "ec49d8ad2dd5dd19c022cf8b7600919ca36378a533b1b9bc4e9feb4406c34828",
+      "working_status": "committed"
+    },
+    "tests/batch/test_analysis.py": {
+      "sha256": "bf7b6ca06ce17a706cc58b20a8f40d0dce3882f76294ac9ef263c22e1b243d39",
+      "working_status": "committed"
+    },
+    "tests/batch/test_analysis_api.py": {
+      "sha256": "20335c4edc68d95ecc9638dd49378d6702d74d28268bcbaca15d22d571d7ef2f",
+      "working_status": "committed"
+    },
+    "tests/batch/test_cli.py": {
+      "sha256": "02fc4df7e1d00ab3c1e689202b8b874de30f492527e612b4c377ff2773ea75ce",
+      "working_status": "committed"
+    },
+    "tests/batch/test_config.py": {
+      "sha256": "bb4cdd13bcaab3a918afb228d3a586813dbc6c687b3e85601e1ddda1e984a1ac",
+      "working_status": "committed"
+    },
+    "tests/batch/test_example_adapter.py": {
+      "sha256": "8e515e6c656c3377f4b2e7571f70d9fde2626464e20e265580cb120563bf2df0",
+      "working_status": "committed"
+    },
+    "tests/batch/test_inputs.py": {
+      "sha256": "cbd0fe618d3969cc208d0b833c169637a782cc1ea81539a11c801bbd26a59c6c",
+      "working_status": "committed"
+    },
+    "tests/batch/test_ot_assembly_contract.py": {
+      "sha256": "a4a5f26db6df02825c85a95ed2b5a9d4a7e23e4cb9fe1071a74a9255d89992a6",
+      "working_status": "committed"
+    },
+    "tests/batch/test_public_api.py": {
+      "sha256": "f924dfbc71475789a541c6a304ec1229758bd023231ae026532ffb4e4b7df1c8",
+      "working_status": "committed"
+    },
+    "tests/batch/test_reconstruction_api.py": {
+      "sha256": "4c21b8804576e13acdd71eb0177bfcb838846ddd4e5a1e31cb5efd887dbd6608",
+      "working_status": "committed"
+    },
+    "tests/batch/test_runner.py": {
+      "sha256": "969b1bf45202f5ecca5eb8334f07985eeef50de952f2ae555aedff7eb74becaa",
+      "working_status": " M"
+    },
+    "tests/batch/test_sample.py": {
+      "sha256": "426113264c54d07114a8c3fff7afa8de8bc2138154b2dde511362d991bf5669d",
+      "working_status": "committed"
+    },
+    "tests/batch/test_task_boundaries.py": {
+      "sha256": "f9b6a6db3ad8debf3e1408d19ff28313ac7543b4a1627a4ec11743918531e732",
+      "working_status": "committed"
+    },
+    "tests/batch/test_task_workflow.py": {
+      "sha256": "7e49dcd4d5083a3d956be2f764c1937890e11f4b46b3c21ea606606ba10c12d3",
+      "working_status": "committed"
+    },
+    "tests/benchmark/__init__.py": {
+      "sha256": "6f4e6d363097caeb00f0d22d767593579a77924b4b840338e8900d5385fe3529",
+      "working_status": "committed"
+    },
+    "tests/benchmark/test_cli_contract.py": {
+      "sha256": "bd2e40bba3d8e5cc5d11b1e2b3e6b07a172c751623b05ea210fbcd26e0d0b2df",
+      "working_status": "committed"
+    },
+    "tests/benchmark/test_launcher.py": {
+      "sha256": "02aa9d8089587a176d38dacf6c91ef5e8ec8863009223fb343316e2e24ac6084",
+      "working_status": "committed"
+    },
+    "tests/benchmark/test_local_refinement_cli.py": {
+      "sha256": "8d9a0ea011bd320540eba4f19698fc6130708a0dd5ecaaf813cb2f74be7de613",
+      "working_status": "committed"
+    },
+    "tests/benchmark/test_route_templates.py": {
+      "sha256": "a107308aed32456ea1059465a1de54d73dc10bb705881d37fa4b0450195fdf34",
+      "working_status": "committed"
+    },
+    "tests/config/__init__.py": {
+      "sha256": "a0e4bcc4c702d1a88526c8a33b3b9d491684c419df27b73898d4382d277af064",
+      "working_status": "committed"
+    },
+    "tests/config/test_authority.py": {
+      "sha256": "087475957c5ec6e21e05c92bfd880c158a2b1adb577ecb2a7a9aa79041140b57",
+      "working_status": "committed"
+    },
+    "tests/config/test_local_refinement_contract.py": {
+      "sha256": "dcc3a5a1350865dc14ea916a5c26bb43e89de59caae6fa7bb859e8cfa608cacb",
+      "working_status": "committed"
+    },
+    "tests/config/test_ot_config.py": {
+      "sha256": "db577dc80f16b6b863ab51d44a8f87b336c186a14ce8a29e4263465a54358a6c",
+      "working_status": "committed"
+    },
+    "tests/config/test_pm_on_cell_path.py": {
+      "sha256": "0dd2ab65e4a948f7bfd5e156fa81d60c92b1f02dfbe05eba5ad64f85043d2d18",
+      "working_status": "committed"
+    },
+    "tests/conftest.py": {
+      "sha256": "31610461402e202c601be7cbdb628e0aa4250ee0e20d96a2d6e09fbca5bbc70f",
+      "working_status": "committed"
+    },
+    "tests/integration/__init__.py": {
+      "sha256": "ac685699a0c0a25fde518d92fd2f8d17c97948008060c87a9e33828cba1092f4",
+      "working_status": "committed"
+    },
+    "tests/integration/application/__init__.py": {
+      "sha256": "5efbe668ff58f57f621f151be0aff532fa4fb1d640d9921279be2524a21ce34e",
+      "working_status": "committed"
+    },
+    "tests/integration/application/test_installed_cli.py": {
+      "sha256": "c1d1d1896090c7735c31bd779ced62813ec209d38973c7f210ef6fbfd581db0f",
+      "working_status": "committed"
+    },
+    "tests/integration/batch/test_real_sample_parity.py": {
+      "sha256": "2271a48b79c356012702828481bbefa3c7a08bbd9bf609988bb8e68c26d0a1c4",
+      "working_status": "committed"
+    },
+    "tests/integration/batch/test_whole_sample_delivery.py": {
+      "sha256": "9604bdc0c8486906c9b416e4271f6e9ad9cc07f524d5053fe7cfdf9760c585a0",
+      "working_status": "committed"
+    },
+    "tests/integration/distribution/__init__.py": {
+      "sha256": "895bb22e096fb8fa76d25df8a1c1557b9eef2948d64da43f6917971e9aa7b2e5",
+      "working_status": "committed"
+    },
+    "tests/integration/distribution/test_artifacts.py": {
+      "sha256": "7c3998149a787f8cb8f038301f486e30a5e437f9e2c5d40ab2d508c968bcde3f",
+      "working_status": "committed"
+    },
+    "tests/integration/solvers/__init__.py": {
+      "sha256": "1e06f175830c8055978b101cc6d9ac73f191a87501e066adac17a09b287293f5",
+      "working_status": "committed"
+    },
+    "tests/integration/solvers/conftest.py": {
+      "sha256": "2c35fbb62b572a76ad7addabda128294c230cd383d5c9fbfc6202f20e4a9b57d",
+      "working_status": "committed"
+    },
+    "tests/integration/solvers/test_local_refinement_solver_smoke.py": {
+      "sha256": "ffd94c03b3291c9445d2510f1fbbce64f4026406978d0f8e503c818b2adbf866",
+      "working_status": "committed"
+    },
+    "tests/integration/solvers/test_tacco_solver_smoke.py": {
+      "sha256": "41e978fb12560e3e7099160c361465a313fa36ce357e033bfbaa227815da9bab",
+      "working_status": "committed"
+    },
+    "tests/integration/test_analysis_delivery.py": {
+      "sha256": "1e846991a4feeab0eee21bf466740a6eb62836ae5b5ec572a311e3c36c106c20",
+      "working_status": "committed"
+    },
+    "tests/io/__init__.py": {
+      "sha256": "61c43a86da80b7def555f6e5a2f5a7a4811cc9662f73337bea305ab8c07c4d31",
+      "working_status": "committed"
+    },
+    "tests/io/test_h5ad_preflight.py": {
+      "sha256": "04d1d29160724c65776e82a37b9c6612967e585ca12fbaa7032bd94ed21448b9",
+      "working_status": "committed"
+    },
+    "tests/io/test_pm_on_cell_snapshot.py": {
+      "sha256": "49acd2f97b5ec9ca9f9b5214bbca2cd59ea9fa70cce7e8134c9f9fc2aafc9c9a",
+      "working_status": "committed"
+    },
+    "tests/io/test_prepare_remote_inputs.py": {
+      "sha256": "044cf14193a348898fb30a56b7973d1609a649d156d8702dfeac31275c2157f6",
+      "working_status": "committed"
+    },
+    "tests/preprocess/__init__.py": {
+      "sha256": "21afcba95ea33c6c77e71567ce00469cc00f89e7e64fa0ca8fa8527c0fc7cca2",
+      "working_status": "committed"
+    },
+    "tests/preprocess/test_cli.py": {
+      "sha256": "767ac58418c30b8dcfd5c526bc3df4b06d26816d6283bdf218ae9e20032935a6",
+      "working_status": "committed"
+    },
+    "tests/preprocess/test_histology_priors.py": {
+      "sha256": "e517417f0da9349e220826cebbfe99f22e1eabdeeaa7b7f1d45026b3abe71cfd",
+      "working_status": "committed"
+    },
+    "tests/preprocess/test_sim2real_pseudospot_contract.py": {
+      "sha256": "97e07d519857ed9d098cd8d88b632e36a72344b864947e5eec51874a634dee09",
+      "working_status": "committed"
+    },
+    "tests/recon/__init__.py": {
+      "sha256": "44c1a8f4c08a73d33480239202aa110f619790692a4fc1a6b40eee421cfe32ef",
+      "working_status": "committed"
+    },
+    "tests/recon/test_cross_process_determinism.py": {
+      "sha256": "e2160bbdc2765d01cee3d34ef8df5181b04ed1c29ea4f5458d76487ceae9a90b",
+      "working_status": "committed"
+    },
+    "tests/recon/test_failure_provenance.py": {
+      "sha256": "26df4ac38fc8d2f480e7c668c47f2a35ed2ed22eef733cbdade9a877e33c264f",
+      "working_status": "committed"
+    },
+    "tests/recon/test_lifecycle_trace.py": {
+      "sha256": "5915156e4794559a3223040969bb8ea6300891fcfc3ccf1b5bc50d2c3daf738a",
+      "working_status": "committed"
+    },
+    "tests/recon/test_local_refinement_record.py": {
+      "sha256": "88d5ca1b575cfd4db888c33c648597c20a056478772878defd835800466553eb",
+      "working_status": "committed"
+    },
+    "tests/recon/test_provenance_identity.py": {
+      "sha256": "f2a1b57c98743e3b99254a632e00242d20e91a8fc2c40853ca4b6494d7bd6f77",
+      "working_status": "committed"
+    },
+    "tests/recon/test_run_manifest.py": {
+      "sha256": "6788b713b63c95b82cb367b28fac6e7365452d3997d057cb56640af8ba207621",
+      "working_status": "committed"
+    },
+    "tests/recon/test_runtime_validation_errors.py": {
+      "sha256": "07ac11d330c0f1841a0d0e577cf882dc3a8ad90708fd21f3a59e4e82ad8efc46",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/__init__.py": {
+      "sha256": "3730c6f41184d0f53893613073d56769436f9dc0a512ffbd216965305733c6f8",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_api.py": {
+      "sha256": "6b89dc0ddc1e149a656ce4bd6b362fdcc6ae93457057712aeab1c4a802bbf68d",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_confidence_shared.py": {
+      "sha256": "3fc98d7581dbe90170da6bd646ad63530c8339709f90c6e0bcf5c44d1a1637a4",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_config.py": {
+      "sha256": "c8fd4b9daabd194ecf51e589d62dadcaae5bb6f7dbc548a191939ab6f963563a",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_ga_contract.py": {
+      "sha256": "a7234f8fc054d520c8e8a6390f99f20782faee22d688aba6f8d3ae791a14b690",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_paired.py": {
+      "sha256": "2c75e3a712236a90eb1a6e2fb11c42279aca3b9276d85c124357bd9758917aad",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_revise_extensions.py": {
+      "sha256": "e3dee3d7507c62f0d172b99bb3a16e8dc129a4fbd1bc35db8890a6a14d1a9e7d",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_scoring.py": {
+      "sha256": "cb72a680c0b026badd8ae2a5942229c69289d11ad736cbfdb01f54f1482b2cfe",
+      "working_status": "committed"
+    },
+    "tests/reference_preparation/test_screening.py": {
+      "sha256": "bfcd29ba03ccce5be6b46c411d780e0e7529382c0eb0e376755e47efeb519359",
+      "working_status": "committed"
+    },
+    "tests/repository/__init__.py": {
+      "sha256": "e9d9f0fb9be702f42e631b6037c2cd85f39dd003ab038ff3b162c1687fbfd154",
+      "working_status": "committed"
+    },
+    "tests/repository/test_case_notebook_style_contract.py": {
+      "sha256": "20d5f7ea74e41c63bde6d60d939995d5d0c87e3485d6e42f0d7407d7d46aca48",
+      "working_status": "committed"
+    },
+    "tests/repository/test_documentation_contract.py": {
+      "sha256": "ebf45f89aa307dd251ba9a4f6023f7dc4208d22c0ab055463ff690d2590d6562",
+      "working_status": "committed"
+    },
+    "tests/repository/test_entrypoint_boundaries.py": {
+      "sha256": "67107dc81a84392458dbff9a3c560dd501645f5cf635b6341f45f7615fe40c1d",
+      "working_status": "committed"
+    },
+    "tests/repository/test_import_side_effects.py": {
+      "sha256": "2722fea3225468d1d413032e39ed86e86dea511dc67b62217852dc40acb813b7",
+      "working_status": "committed"
+    },
+    "tests/repository/test_notebook_content_contract.py": {
+      "sha256": "74fba62e51df98c93f3a9928691b34fe76353cae6a53efca9355bfa93395806f",
+      "working_status": "committed"
+    },
+    "tests/repository/test_optional_dependencies.py": {
+      "sha256": "24245606c4916832edc9f28901c0150f56f6ab784e8241da580e0508496858e7",
+      "working_status": "committed"
+    },
+    "tests/repository/test_repository_layout.py": {
+      "sha256": "f611906651318a92ee6d3d231d52d457dafd9f07b5e7b1731028bfb09250e188",
+      "working_status": "committed"
+    },
+    "tests/repository/test_test_layout.py": {
+      "sha256": "fd1ab256f36c4bd4593e007c5f91ed6f557622953a76c61b2016a612f9dc8442",
+      "working_status": "committed"
+    },
+    "tests/test_ga_fit_pilot.py": {
+      "sha256": "964c84fd52c3d7bb20c5287abcf77317bb87c290343ecaea2e8d627c2b431d86",
+      "working_status": "??"
+    },
+    "tests/test_ga_label_audit.py": {
+      "sha256": "01cfda6d22bc56ce3409e7ebd8c0bd2cc439c66b56c5ec802977b00a07756aea",
+      "working_status": "??"
+    },
+    "tests/test_ga_label_variants.py": {
+      "sha256": "c7e71bbeb57590e7e58b1390f1251762c0f9e72ef236033d8871f01d58359c54",
+      "working_status": "??"
+    },
+    "tests/test_ga_pairing.py": {
+      "sha256": "0595eef59a558c8fb7f624e485e41a94d7dda559b3671fa6170af1ad96c59293",
+      "working_status": "??"
+    },
+    "tests/test_ga_reference_selection.py": {
+      "sha256": "3f786e036908a0a635b31cff35cb7d305016a440622afb212d79df74645fd01a",
+      "working_status": "??"
+    },
+    "tests/test_ga_reference_update.py": {
+      "sha256": "7444accb96db80d8aec1143648024bea1517bba2b0b95951f9acc369e737218b",
+      "working_status": "??"
+    },
+    "tests/test_ga_revised_evaluation.py": {
+      "sha256": "48d32bb56e601d0394fcb6db1b13d63e9266e1cc84b7343a7d3d40b311a334f2",
+      "working_status": "??"
+    },
+    "tests/test_tier1_metrics.py": {
+      "sha256": "f0696844575e1ace1fc05994a8d6e0b6b6d7ac14fe2a259cfcb803851348a927",
+      "working_status": "??"
+    }
+  }
+}

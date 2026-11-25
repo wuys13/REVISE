@@ -1,0 +1,50 @@
+metric,layer,scientific_definition,required_inputs,direction,use_in_score,output_field,status,scope
+A1_ARI,A,ARI，A1 选中聚类与 Level1 的调整 Rand 指数,Level1、表达 PCA 或指定 latent,↑,计分项（有有效值时）,metrics_long.csv / metric=A1_ARI,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+A1_NMI,A,NMI，同一选中聚类与 Level1 的归一化互信息,Level1、表达 PCA 或指定 latent,↑,计分项（有有效值时）,metrics_long.csv / metric=A1_NMI,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+A2_ASW,A,Level1 标签的轮廓宽度,Level1、嵌入,↑,计分项（有有效值时）,metrics_long.csv / metric=A2_ASW,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+A3_cLISI,A,局部 Level1 纯度，scib-metrics 的 cLISI,Level1、嵌入、至多 90 个近邻、scib-metrics,↑,计分项（有有效值时）,metrics_long.csv / metric=A3_cLISI,实现可调用；核查的启智解释器未登记 scib-metrics,Fig.3 两梯队；当前检索范围未找到正式长表
+A4_isolated_labels,A,scib 的 isolated_labels；单 batch 中每个类型都按 isolated 处理,Level1、嵌入、scib-metrics,↑,计分项（有有效值时）,metrics_long.csv / metric=A4_isolated_labels,实现可调用；核查的启智解释器未登记 scib-metrics,Fig.3 两梯队；当前检索范围未找到正式长表
+A5_TMP,A,类型内目标 marker 表达占目标与非目标 marker 合计的比例，跨类型宏平均,共有基因、Level1、marker YAML 或参考导出 marker；至少两个可用目标 marker,↑,计分项（有有效值时）,metrics_long.csv / metric=A5_TMP,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+A5_MER,A,目标／非目标 marker 平均表达比，跨类型宏平均；汇总取 log2,同 A5_TMP,↑,计分项（有有效值时）,metrics_long.csv / metric=A5_MER,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B1_MISC,B,同 Level1 空间邻居边上的 Moran I，跨基因中位数,共有基因、空间位置、Level1、6 近邻图,↑,计分项（有有效值时）,metrics_long.csv / metric=B1_MISC,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B2_MIDC,B,跨 Level1 邻居边上的 Moran I，跨基因中位数,共有基因、坐标、Level1、异类型边,↓,计分项（有有效值时）,metrics_long.csv / metric=B2_MIDC,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B3_CHAOS,B,标准化坐标后同簇最近点距离之和除以单元数,A1 选中聚类、坐标,↓,计分项（有有效值时）,metrics_long.csv / metric=B3_CHAOS,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B4_PAS,B,10 空间近邻中异簇过半的单元比例,A1 选中聚类、坐标,↓,计分项（有有效值时）,metrics_long.csv / metric=B4_PAS,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B5_local_entropy,B,空间邻域聚类标签熵的均值，以自然对数计,A1 选中聚类、空间图,↓,计分项（有有效值时）,metrics_long.csv / metric=B5_local_entropy,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+C1_region_subtypes,C,设计用肿瘤邻域比例定义区域，置换检验区域富集的亚型比例，FDR < 0.05,肿瘤标签、区域、亚型；脑 AD 无通用肿瘤区域定义,↑,计分项（有有效值时）,metrics_long.csv / metric=C1_region_subtypes,占位；固定 n/a，not implemented yet,Fig.3 两梯队；当前检索范围未找到正式长表
+C2_nhood_enrichment,C,"默认 1,000 次置换。取 Z 矩阵严格上三角的全部异亚型对，以 |z|>2 的对数除以全部对数。np.nan_to_num 将 NaN 当作 0，分母保留这些对。",亚型、空间邻接、squidpy,↑,计分项（有有效值时）,metrics_long.csv / metric=C2_nhood_enrichment,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+C3_hallmark_programs,C,AUCell 通路在同类型边上的 Moran I；类型内置换 999 次、BH FDR<0.05 的程序数,通路基因集、方法全基因轴、Level1、坐标；每通路至少 5 个基因,↑,计分项（有有效值时）,metrics_long.csv / metric=C3_hallmark_programs,有实现；需通路资源，依赖决定 AUCell 实际后端,Fig.3 两梯队；当前检索范围未找到正式长表
+C4_ligand_receptor,C,设计统计相邻细胞类型或亚型的显著配体–受体对数，并设打乱邻接对照,细胞类型、坐标、表达、CellPhoneDB 资源,↑,计分项（有有效值时）,metrics_long.csv / metric=C4_ligand_receptor,占位；固定 n/a，not implemented yet,Fig.3 两梯队；当前检索范围未找到正式长表
+A2_ASW_Level2,A,Level2/亚聚类标签的轮廓宽度,Level2 或对照亚型数、嵌入,↑,只报告,metrics_long.csv / metric=A2_ASW_Level2,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+A5_off_target,A,非目标 marker 污染，按类型汇总,同 A5_TMP,↓,只报告,metrics_long.csv / metric=A5_off_target,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+B6_moran_plain,B,无类型条件的空间图上 Moran I，跨基因中位数；平滑可抬高此值,共有基因、空间图,描述值,只报告,metrics_long.csv / metric=B6_moran_plain,已实现；未发现该批次正式结果,Fig.3 两梯队；当前检索范围未找到正式长表
+C6_median_delta_moran,C,共同通路的校正后 ΔMoran 中位数；重建 contrast<0.05 时其 Moran 置零,Raw 与方法的通路分数、空间位置、pathway_evaluator,描述值,只报告,metrics_long.csv / metric=C6_median_delta_moran,有实现；需通路资源，依赖决定 AUCell 实际后端,Fig.3 两梯队；当前检索范围未找到正式长表
+C6_frac_restored,C,ΔMoran>0.60、重建 contrast>0.10、hotspot PAS<0.20 的通路比例,同 C6,↑,只报告,metrics_long.csv / metric=C6_frac_restored,有实现；需通路资源，依赖决定 AUCell 实际后端,Fig.3 两梯队；当前检索范围未找到正式长表
+C6_frac_oversmoothing,C,未经闸门的重建 Moran>0.80 且重建 contrast<0.05 的通路比例,同 C6,↓,只报告,metrics_long.csv / metric=C6_frac_oversmoothing,有实现；需通路资源，依赖决定 AUCell 实际后端,Fig.3 两梯队；当前检索范围未找到正式长表
+A6,A,各 Level1 内亚型对 DEG 数及占比,亚型、表达矩阵,,展示/补充,,有基础函数；统一 compute 没有此输出项,Fig.3 设计
+A7,A,Marker 点图和雷达图,marker、表达、细胞标签,,展示/补充,,定性展示设计；统一 compute 没有此输出项,Fig.3 设计
+B6_groupwise,B,按类型的 Moran I 与 Geary C,空间邻接、Level1、表达,,展示/补充,,有基础函数；统一长表只输出普通 Moran；统一 compute 没有此输出项,Fig.3 设计
+B7,B,七种空间聚类结果之间 AMI、NMI、VI,空间域聚类结果,,展示/补充,,旧脚本；统一 compute 没有此输出项,Fig.3 设计
+B8,B,代表基因空间表达图,坐标、表达,,展示/补充,,定性展示设计；统一 compute 没有此输出项,Fig.3 设计
+C5,C,亚型 DEG 数、Hallmark/GO BP 显著通路数,亚型、表达与通路基因集,,展示/补充,,有基础函数；统一 compute 没有此输出项,Fig.3 设计
+sST_parent,QC,虚拟细胞按 parent spot 回聚合的一致性,parent spot、SVC、Raw spot,,展示/补充,,设计；parent 校正可提高此值；统一 compute 没有此输出项,Fig.3 设计
+sST_RCTD_JS,QC,每 spot 组成与独立 RCTD 组成的 Jensen–Shannon 距离,同一批 spot 的两份组成,,展示/补充,,设计；统一 compute 没有此输出项,Fig.3 设计
+A/B/C_score,汇总,每样本每方法取该层有效计分项均值；另报实际项数,metrics_long.csv,,汇总,scores_by_sample.csv；scores_by_platform.csv,输出已实现，未见正式批次分数,默认按 modality，亦支持 platform
+overall,汇总,可用层的均值，另报 n_layers,metrics_long.csv,,汇总,scores_by_sample.csv；scores_by_platform.csv,输出已实现，未见正式批次分数,默认按 modality，亦支持 platform
+paired_Raw,汇总,同样本配对的得分差、相对百分比及双侧 Wilcoxon P；原始脚本对有 score 的条目计算,metrics_long.csv,,汇总,scores_by_sample.csv；scores_by_platform.csv,输出已实现，未见正式批次分数,默认按 modality，亦支持 platform
+best_baseline,汇总,设计拟报相对最佳 baseline 提升；现有汇总未生成,metrics_long.csv,,汇总,,设计缺口,默认按 modality，亦支持 platform
+holdout_coverage,专项核验,被遮蔽基因和模拟空簇中可预测细胞比例,MERFISH 模拟空簇,,专项核验,heldout.json,已有真实运行结果,MERFISH 模拟空簇
+holdout_MAE,专项核验,留出基因表达比例的 MAE；并报三方法都可预测的配对细胞 MAE,MERFISH 模拟空簇,,专项核验,heldout.json,已有真实运行结果,MERFISH 模拟空簇
+panel_gene_r,专项核验,相同基因同一批细胞上与 Raw 的逐基因 Pearson r，报告中位数和四分位数,两个 CosMx AD 样本内对照,,专项核验,cosmx_ad_panel_agreement.json,已有真实运行结果,两个 CosMx AD 样本内对照
+cell_coverage,专项核验,SVC 原生细胞数 / Raw 细胞数；同时报 within_cluster、soft_rescue、insufficient_support 和 not_entered,iST 11月20日批次,,专项核验,status.json,已有真实运行结果,iST 11月20日批次
+C6_detail_moran_i_raw,C6 逐通路诊断,Raw 通路分数的标准化 Moran I,逐单元通路分数、空间坐标,,辅助诊断,moran_i_raw,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_moran_i_recon_ungated,C6 逐通路诊断,应用对比度门槛前的重建通路 Moran I,逐单元通路分数、空间坐标,,辅助诊断,moran_i_recon_ungated,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_moran_i_recon,C6 逐通路诊断,重建对比度低于 0.05 时置零后的 Moran I,逐单元通路分数、空间坐标,,辅助诊断,moran_i_recon,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_delta_moran_i,C6 逐通路诊断,校正后的重建 Moran I 减 Raw Moran I,逐单元通路分数、空间坐标,,辅助诊断,delta_moran_i,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_geary_c_raw,C6 逐通路诊断,Raw 通路空间 Geary C,逐单元通路分数、空间坐标,,辅助诊断,geary_c_raw,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_geary_c_recon,C6 逐通路诊断,重建通路空间 Geary C,逐单元通路分数、空间坐标,,辅助诊断,geary_c_recon,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_delta_geary_c,C6 逐通路诊断,Raw 减重建的 Geary C,逐单元通路分数、空间坐标,,辅助诊断,delta_geary_c,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_contrast_raw,C6 逐通路诊断,Raw 通路分数的第 95 与第 5 百分位数之差,逐单元通路分数、空间坐标,,辅助诊断,contrast_raw,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_contrast_recon,C6 逐通路诊断,重建通路分数的第 95 与第 5 百分位数之差,逐单元通路分数、空间坐标,,辅助诊断,contrast_recon,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+C6_detail_pathway_hotspot_pas,C6 逐通路诊断,重建热点中空间近邻多数为非热点的比例；常数信号记为 1,逐单元通路分数、空间坐标,,辅助诊断,pathway_hotspot_pas,函数返回字段；统一长表只写 3 个 C6 汇总项,逐通路
+AUCell_backend_comparison,专项核验,同一 Xenium 数据块比较 OmicVerse 和固定 5% rank 后端所得的通路 ΔMoran 中位数,旧 Xenium 数据块 Raw、REVISE、Tangram；坐标、Level1、通路集及两套后端,,历史敏感性分析,,已有历史记录,单块专项分析

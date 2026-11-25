@@ -1,0 +1,31 @@
+{
+  "task": "Read-only check of two explanations for E-MTAB pairing misses: section-level registration vs SC library content",
+  "checked_at": "2026-11-04T23:25:52.493897+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "inputs": {
+    "public SDRF evidence (saved 2026-10-18)": "0012208f701f2b9860924333bceee707da560db7e7468d71c8cab785f48d59be",
+    "reference_audit.csv": "ed6d84a84c91c6d80ec8d0ab9bc3dd96627b1e6229292962e91a0e35e51f3e0e",
+    "A/pair_results.csv": "476e1c28ae389b706bdffeeda7e8f35b55b85c4aa59a998165e0775349e4e8ae",
+    "B/pair_results.csv": "854afe25ce3131ec8e39a375ceb0d0081f72780cee8f4a1a840ebbb01d09be26",
+    "C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "C deviance": "results/ga_pairing/20261104_fit_pilot and 20261104_fit_heldout pairs/*.json"
+  },
+  "scope": "11 evaluable E-MTAB-13530 ST, within-cohort candidates, 10 settings (A/B/C x Confidence/Certainty/Margin median + C deviance)",
+  "findings": {
+    "registration": "SDRF: SC suffix T1/T2 = FACS library (CD45+ / CD235a-, reversed for P24); ST suffix = section. In 50/50 two-section patient x setting cases both sections preferred the same SC library; 0 registered-order and 0 swapped patterns. Section-level registration has no evidential basis; the supported relation is patient level.",
+    "library_content": "Labeled non-immune cells: only P17_T2 (9.8%), P19_T2 (1.5%), P24_T1 (37.2%); P15_T2 and P16_T2 are CD235a- but 100% immune-labeled. All 5 never-found E-MTAB targets are immune-only libraries. Under C, the three libraries with non-immune cells reach top ranks; under A/B immune-only libraries are favored, consistent with the composition-prior reference effect.",
+    "patient_level_top3_11st": "C: certainty 3, confidence 6, margin 6, deviance 7 (registered-only 2/3/3/5); A/B 0-2 either way; chance roughly doubles because most ST have two same-patient libraries"
+  },
+  "not_explained": [
+    "KIRC GSM6415706",
+    "BRCA CID44971"
+  ],
+  "outputs": {
+    "cause_check.py": "d0f8e38e8573eb1938d35c50512b226af4997a9d63d962fce48dbe8269848b7a",
+    "same_patient_library_ranks.csv": "57ddce6c5d576a5d1f2b52c2c73129c24feab19dd2d8f6cf1fa88e77f0e93f3a"
+  }
+}

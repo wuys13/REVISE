@@ -1,0 +1,74 @@
+{
+  "task": "Browser verification of the GA reference-v2 HTML heatmap report (current-view color scale) and local rerun of GA tests",
+  "checked_at": "2026-11-02T15:32:22.466333+08:00",
+  "continues": "Codex thread 01a1760e-68cf-7d10-814e-33fe46b5df00; its last turn (2026-10-27) added the current-view color scale and left browser verification not done",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted; pre-existing untracked scripts, tests and receipts preserved",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "output_entry": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261026_reference_v2/report.html",
+  "report_sha256_matches_heatmap_scale_update_receipt": true,
+  "template_sha256_matches_heatmap_scale_update_receipt": true,
+  "input_sha256": {
+    "report.html": "40915b561c7d6d9da3a72236181ed9bac7a24fb06cd3267dbf26d1f086260111",
+    "report_data.json": "6966f388161ad23f292ec41d6e6b6bde2cf2250ada470561bc4a400d79951df4",
+    "A/topk_summary.csv": "c9e79ac1b53b6d271f23550be40e51cfb1015405fddcdf3c11be0f28934c550b",
+    "A/pair_results.csv": "476e1c28ae389b706bdffeeda7e8f35b55b85c4aa59a998165e0775349e4e8ae",
+    "A/st_meta.csv": "d3a0682877a7197af2a94dd162ba172c7eb7a9827b3fc32b201dd6fee738d4e8",
+    "A/sc_meta.csv": "53dfdc79d035d09f7356eabd4e056486dc11a5ab78092d62f271e0abe5e506d6",
+    "B/topk_summary.csv": "2e82abe868057afc7e3de9a7761dc587c6360210e66f8dd61e650e51f5012941",
+    "B/pair_results.csv": "854afe25ce3131ec8e39a375ceb0d0081f72780cee8f4a1a840ebbb01d09be26",
+    "B/st_meta.csv": "d3a0682877a7197af2a94dd162ba172c7eb7a9827b3fc32b201dd6fee738d4e8",
+    "B/sc_meta.csv": "53dfdc79d035d09f7356eabd4e056486dc11a5ab78092d62f271e0abe5e506d6",
+    "C/topk_summary.csv": "61eca37e8c910fe2e09ea9c7cd62ae8d422b2bf01e904d4edb5495880937bcc7",
+    "C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "C/st_meta.csv": "d3a0682877a7197af2a94dd162ba172c7eb7a9827b3fc32b201dd6fee738d4e8",
+    "C/sc_meta.csv": "53dfdc79d035d09f7356eabd4e056486dc11a5ab78092d62f271e0abe5e506d6"
+  },
+  "browser": {
+    "surface": "Claude desktop app built-in browser pane, viewport 1024x768",
+    "served_by": "/opt/homebrew/bin/python3 -m http.server 8793 --bind 127.0.0.1 --directory results/ga_pairing/20261026_reference_v2 (read-only static serving via .claude/launch.json preview config)"
+  },
+  "browser_checks": {
+    "console_errors_on_load": 0,
+    "view_combinations": "180 = 3 settings x 3 metrics x 2 aggregations x 2 candidate scopes x 5 cancer filters",
+    "topk_kpis_vs_topk_summary_csv": "180/180 match",
+    "abc_comparison_table_vs_per_setting_kpis": "180/180 consistent",
+    "auto_legend_vs_min_max_recomputed_from_pair_results_csv": "180/180 match at 4 decimals (ST and SC both filtered by cancer; within scope uses phase 1 only)",
+    "fixed_legend": "180/180 show 0.0000 -> 1.0000",
+    "heatmap_shape": "39 ST x 103 SC; 24 registered-target outlines, all on successful pairs; colored cells 552 (within) / 843 (all)",
+    "tooltips": "24 target-cell tooltips read from the DOM; 4 cross-checked against C/pair_results.csv certainty value and rank: match",
+    "per_st_ranking": "C / Certainty / median / all, ST 0074 CID44971: 22 candidate rows, registered target at rank 5, matching CSV",
+    "real_form_controls": "setting, metric, scope and color-scale selectors changed through the page controls; heatmap, legend and KPIs re-rendered",
+    "visual": "fixed 0-1 renders C / Certainty nearly uniform dark; current-view range 0.0232-0.3675 shows visible gradation",
+    "example_domains": {
+      "C/certainty/median/all": [
+        0.0232,
+        0.3675
+      ],
+      "C/certainty/median/within": [
+        0.0433,
+        0.3453
+      ],
+      "A/confidence/median/within": [
+        0.2635,
+        0.933
+      ]
+    }
+  },
+  "tests": {
+    "interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+    "command": "python -m pytest -p no:cacheprovider -q tests/test_ga_pairing.py tests/test_ga_reference_update.py",
+    "result": "12 passed, including the 3 legacy tests deselected in the 2026-10-26 run for missing local dependencies"
+  },
+  "not_checked": [
+    "native tooltip popup rendering (title text read from the DOM instead)",
+    "narrow or mobile layout",
+    "browsers other than the built-in pane"
+  ],
+  "unchanged": "no GA recomputation; report, CSVs and earlier receipts were not modified",
+  "status_update_for_earlier_receipts": {
+    "heatmap_scale_update_receipt.json browser_verification": "not attempted -> completed in this receipt for report sha256 40915b561c7d6d9da3a72236181ed9bac7a24fb06cd3267dbf26d1f086260111",
+    "execution_receipt.json browser_interaction_validation": "not completed -> completed in this receipt for the current report version"
+  }
+}

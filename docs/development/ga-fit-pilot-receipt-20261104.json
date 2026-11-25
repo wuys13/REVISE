@@ -1,0 +1,110 @@
+{
+  "task": "Pre-registered fit-score pilot: does a reconstruction-fit score reduce the reference effect and rank registered targets better than concentration metrics?",
+  "checked_at": "2026-11-04T22:22:20.478987+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "remote": {
+    "notebook": "jyf-h800",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+    "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+    "code_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-776dcee48dfc",
+    "source_full_run": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/full",
+    "output": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261104_fit_pilot/pilot",
+    "job_id": "20261104-054151-mos9bu",
+    "workers": 12,
+    "threads": 4
+  },
+  "script_sha256": {
+    "ga_fit_pilot": "5d9dc062f52268565d11521001a0e3ef93def0703a6c823d6f9da95a9f3505dd",
+    "deployed": "5d9dc062f52268565d11521001a0e3ef93def0703a6c823d6f9da95a9f3505dd",
+    "evaluate_pilot": "4b41448b6e866ea0e69649d4150b5cfb3ebb2b6336a9208530c476d184cb69b2"
+  },
+  "preregistration_sha256": "4c44428b3e083614bc609ac8bae596674aec596d2bea170eb160295d6a2d2bc9",
+  "preregistration_note": "written before any fit score was computed; the script later changed only to set MPLBACKEND=Agg after smoke attempt 1 failed on every pair",
+  "smoke": {
+    "attempt1": "4/4 failed: inherited Jupyter matplotlib backend (kept as smoke_attempt1_mplbackend)",
+    "attempt2": "4/4 passed"
+  },
+  "collection": {
+    "size": 174013617,
+    "sha256": "11f181a76470c095d28701584b1ca1938bbfe8de16aed5a61279f519b3dcadf6"
+  },
+  "tests": "16 passed locally (tests/test_ga_fit_pilot.py, test_ga_pairing.py, test_ga_reference_update.py)",
+  "counts": {
+    "variants": [
+      "A",
+      "C"
+    ],
+    "st": 13,
+    "pairs_per_variant": 392,
+    "failed": 0
+  },
+  "reproduction": "recomputed Confidence/Certainty/Margin equal saved full-run unit metrics (max abs diff 1.1e-16)",
+  "checks": {
+    "A": {
+      "technical_gate": {
+        "pairs": 392,
+        "failed": 0,
+        "reproduction_max_abs_diff": 1.1102230246251565e-16,
+        "passed": true
+      },
+      "check1_reference_share": {
+        "value": 0.841,
+        "passed": false
+      },
+      "check2_reference_properties": {
+        "spearman_k": 0.141,
+        "spearman_max_rna": -0.424,
+        "passed": true
+      },
+      "check3_target_rank": {
+        "fit_gain_within_sum": 13,
+        "best_concentration_within_sum": 12,
+        "passed": true
+      },
+      "pseudobulk_flag": false,
+      "pseudobulk_within_sum": 7,
+      "all_checks_passed": false
+    },
+    "C": {
+      "technical_gate": {
+        "pairs": 392,
+        "failed": 0,
+        "reproduction_max_abs_diff": 1.1102230246251565e-16,
+        "passed": true
+      },
+      "check1_reference_share": {
+        "value": 0.849,
+        "passed": false
+      },
+      "check2_reference_properties": {
+        "spearman_k": -0.011,
+        "spearman_max_rna": 0.199,
+        "passed": true
+      },
+      "check3_target_rank": {
+        "fit_gain_within_sum": 6,
+        "best_concentration_within_sum": 22,
+        "passed": false
+      },
+      "pseudobulk_flag": true,
+      "pseudobulk_within_sum": 17,
+      "all_checks_passed": false
+    }
+  },
+  "outcome": "primary fit_gain failed the pre-registered decision rule in both A and C; no full run recommended for fit_gain",
+  "exploratory_not_preregistered": "C absolute deviance per read: reference share 0.386; within-cohort Top1/3/5 5/7/8 vs C Certainty 5/6/11 on the same 13 ST",
+  "outputs": {
+    "pilot_scores_summary.csv": "79655a2ef47e04b0ed65cae7e6fbad48528bfc8814fa60eae7dfa699bf104e3f",
+    "pilot_target_ranks.csv": "e22cae3a01f2ad02c8ddd9c64ae3d2476b68d1d4bdbd4215232db1bd956f74c1",
+    "pilot_checks.json": "889990e11cbea74302901a77951fdbee16614ee2eb46b315fe7066f58be7998f"
+  },
+  "caveats": [
+    "13 ST only; chance within-cohort Top1/3/5 = 0.91/2.73/4.55",
+    "fit metrics are not biological accuracy",
+    "in A, TACCO platform correction makes every reference pseudobulk equal the ST pseudobulk (log-CPM Pearson 1.0), so bulk-level differences cannot contribute"
+  ]
+}

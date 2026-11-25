@@ -1,0 +1,974 @@
+{
+  "task": "Test candidate ways to raise within-cohort Top1 of the 19 revised-evaluation ST (post hoc sensitivity tests; the main evaluation is unchanged)",
+  "checked_at": "2026-11-05T05:02:40.218489-08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "remote": {
+    "notebook": "jyf-h800",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+    "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+    "source_full_run": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/full",
+    "purpose": "GA reruns of the 398 approved C pairs with in-memory label sets / prior relaxation; source files are not modified",
+    "code_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-776dcee48dfc",
+    "output": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261104_label_variants",
+    "jobs": {
+      "aborted_main_job": "20261104-225818-9h2diz",
+      "aborted_run_job": "20261104-224913-4h49zu",
+      "core_job": "20261104-231858-g09xua",
+      "core_spots_job": "20261105-045421-7p5d0s",
+      "smoke_job": "20261104-223345-15769g"
+    },
+    "deployed": {
+      "ga_label_variants.py": "0c8f2270ebbf2c19cc460528a6827a22bfdad593bdb55ff0abe3b3ee44f4ac0a",
+      "ga_fit_pilot.py": "796d5790220664973bd8141baba339da9790204d47e764e377c5307fa782183a",
+      "pairs.txt": "eb9baf7223b1140ee248e0b431a3999a92d172d093ff0a1f0ff4c8bf7c61f4b5",
+      "spot_scores.py": "ea0a513803ac670efda2035ea9b051e014b3f064dc98d095ab03622edd61e3ca"
+    }
+  },
+  "script_sha256": {
+    "results/ga_pairing/20261104_top1_methods/build_features.py": "03abb030dee54d1ac4c85728e55b1d62b005c9c97fd2ac3a6d07877bd42c8601",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching.py": "a6539535ee84d40dd7091ee081696f87e62c8dc276627fba4eb8270984c2b0ed",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_open_set.py": "9d639b51d9514fdffc57dbc913d25c90a17ae2770367449adefcd69348dbe29f",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_sensitivity.py": "ee0b4228de99bf00b24a31a5b8a268bb29ef5bb2c8e841191aef2f333dae452d",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_upstream.py": "97d167e570b578ab23b9430a231ba7fd15e6ed84a3372c7b033034a4bd3cb253",
+    "results/ga_pairing/20261104_top1_methods/evaluate_methods.py": "9207ed41b2e8d1d4b876888e79fdb2f5edc4aebb9a1b788abb60d6d613f59e35",
+    "results/ga_pairing/20261104_top1_methods/identity_filter_rule.py": "b333748316f3b3d09bd04044487c677deae4b108f0ad84f2f6eb12fd63b5308f",
+    "results/ga_pairing/20261104_top1_methods/selection_checks.py": "f7424a60fe414c6a5273cf6406c4d919b77430c55057e59e72ca206413e3edb7",
+    "results/ga_pairing/20261104_top1_methods/standard_checks.py": "ec87a7afed5bf1135a687833e69274d7a69b50431a1ce8c4339aa46d5b02d256",
+    "results/ga_pairing/20261104_top1_methods/summarize_methods.py": "23b5a77ff4399b1b328c38b2c67666475ab2c4856bf2bee4588c7c4d0ca7acd0",
+    "results/ga_pairing/20261104_label_variants/evaluate_variants.py": "0d9a6c899bc4f760278db7b6f051c621ab53b0c9493d827319ccdccc309bce49",
+    "results/ga_pairing/20261104_label_variants/remote_variants.py": "ba54c1943bd088ad785dd332d7041e28df95120e61c3ef9016ec01a8903b6280",
+    "results/ga_pairing/20261104_label_variants/spot_scores.py": "ea0a513803ac670efda2035ea9b051e014b3f064dc98d095ab03622edd61e3ca",
+    "scripts/ga_label_variants.py": "0c8f2270ebbf2c19cc460528a6827a22bfdad593bdb55ff0abe3b3ee44f4ac0a",
+    "scripts/ga_fit_pilot.py": "796d5790220664973bd8141baba339da9790204d47e764e377c5307fa782183a",
+    "tests/test_ga_label_variants.py": "c7e71bbeb57590e7e58b1390f1251762c0f9e72ef236033d8871f01d58359c54",
+    "tests/test_ga_label_audit.py": "01cfda6d22bc56ce3409e7ebd8c0bd2cc439c66b56c5ec802977b00a07756aea"
+  },
+  "input_sha256": {
+    "results/ga_pairing/20261026_reference_v2/A/sc_meta.csv": "53dfdc79d035d09f7356eabd4e056486dc11a5ab78092d62f271e0abe5e506d6",
+    "results/ga_pairing/20261026_reference_v2/A/st_meta.csv": "d3a0682877a7197af2a94dd162ba172c7eb7a9827b3fc32b201dd6fee738d4e8",
+    "results/ga_pairing/20261026_reference_v2/C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "results/ga_pairing/20261104_revised_evaluation/st_meta.csv": "74b4c29b3b8461f9752ea53d44c22c70614ff5f7dccea4c4e1d5741780153bfa",
+    "results/ga_pairing/20261104_revised_evaluation/C/pair_results.csv": "20c5d864f1de8dd26d9318b002d5e81fcc8093ab82cc9b2213df41cd96c2167a",
+    "results/reference_annotation_audit/20261026_update/evidence.json": "819403b22a1b9e8dbd41685c401240c79856c38e776a24b4bdeada54debc583f",
+    "results/cnwtb_celltype_audit/20261019/public_E-MTAB-13526.sdrf.txt": "0f97a2604175b1459ef750d2cad922c47b916a6fb3ced8a27c7a8cebdda81bda",
+    "results/ga_pairing/20261104_top1_methods/features.csv": "e0094e80114b0b5ebbb7e99e912db0382079a87833f3f688dee748910230d3ea",
+    "results/ga_pairing/20261104_label_variants/pairs.txt": "eb9baf7223b1140ee248e0b431a3999a92d172d093ff0a1f0ff4c8bf7c61f4b5",
+    "results/ga_pairing/20261104_metadata_label_audit/identity_fingerprint_pairs.csv": "b594dd33adf684ec3c7cba5f2ba0b5b6cee1da818656fcf23c5125a30176d521"
+  },
+  "collections": {
+    "core_collection": {
+      "size": 1238701,
+      "sha256": "0aa2f362853d3db41e0459a7ed3ea08b22098763e9d41c25518f4ccbd2c7cc81"
+    },
+    "smoke_collection": {
+      "size": 7164,
+      "sha256": "fddf8c24c3c79f067dc037ba4742f8dd75ee2ddec07439bb9a959a4427b3183d"
+    }
+  },
+  "rerun_outputs": {
+    "core": {
+      "files": 1200,
+      "sha256": "a8d18f233df6b6d46b9c7e6f02dd35dad56ca3b1ee28ac1888c241056a0a97f9"
+    },
+    "smoke": {
+      "files": 9,
+      "sha256": "470ef63340e7b0804818db95d62c85227f8b7630c636159aea9521248d8e7567"
+    }
+  },
+  "output_entry": "results/ga_pairing/20261104_top1_methods/top1_methods_summary.json",
+  "outputs": {
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_margins.csv": "e71f0bdd6ef2a12643ee29241045fb03b8f816453fc7a020910bed8587a32437",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_open_set.csv": "07bd254062ec1cae4bd6269fe365a7d2ed2dbe85c5ef2f65299f17f5ee18367a",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_scores.csv": "842ec0ca347fc06096358755ef18a7645b9a6533885c913ae50cf5160cc35d46",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_sensitivity.csv": "256532edadcadde606e9c86df932195c18babb3af524e00ef32bb24abda33660",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_target_ranks.csv": "a524b1da692c02f550234a7da36fb45bc9174ce769cc127c0b7dc3d42dc11614",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_topk.csv": "aa6b2fc56e27dc8c9bd8708f65df6f1abc4e28503a1602edcee617e469ff83e7",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_upstream_cells.csv": "d037a7fb85d8746b075843824eeef3239981050556d5d2e348f9863fa40427b4",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_upstream_scores.csv": "5618019edb244c007c011575ef655428b01bed3eca17aaf36349823efda5ca99",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_upstream_target_ranks.csv": "7177a28a2e2674f8b66065a45064b4dfa18c56e258eadff344e55c12faae8425",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_upstream_topk.csv": "9d38b981ba737eadc4aee8fe8b7cb954654831cf90d3f834f6d58fe66b05e9bb",
+    "results/ga_pairing/20261104_top1_methods/features.csv": "e0094e80114b0b5ebbb7e99e912db0382079a87833f3f688dee748910230d3ea",
+    "results/ga_pairing/20261104_top1_methods/identity_filter_target_ranks.csv": "427cd4ca0cb6e8c6a38d07e5a6cb09daf39955bd6b6932c07d20fd92ac71e70a",
+    "results/ga_pairing/20261104_top1_methods/identity_filter_topk.csv": "7837dd0648356e9322ba4a13769554871febdd13146322d357667ba024140fe4",
+    "results/ga_pairing/20261104_top1_methods/method_target_ranks.csv": "ed98cb324d05a932f0496bb0083223803231959b07f3c01a6de15497b16e344a",
+    "results/ga_pairing/20261104_top1_methods/method_topk.csv": "2920d726371d400b3ed713c484edc9801a48e43c3e5110003513284768049051",
+    "results/ga_pairing/20261104_top1_methods/selection_checks_compartments.csv": "34ff3af7579626b99b2a0e7a999bcc9a7a8b69917968b07943f7aadc79556260",
+    "results/ga_pairing/20261104_top1_methods/selection_checks_coverage.csv": "699c154e5c273cbd6531755566c0f1aedaf747784285e12238c19acb9ed50a68",
+    "results/ga_pairing/20261104_top1_methods/selection_checks_mixing.csv": "668f213c676b82fa4f5275be848b641e99b7b37d89ffec88642211b463b6a033",
+    "results/ga_pairing/20261104_top1_methods/selection_checks_relations.csv": "3f6f777bd36de5d98f06f6bb9d41c4d6dcc43fa97455c413e6360b318da5341b",
+    "results/ga_pairing/20261104_top1_methods/selection_checks_second_best.csv": "04d15ed9a23afbec5d65137631ecc62589147754a26354fca99789ac88cdd4b0",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_candidates_kept.csv": "32aae98af9a507e2a6db283bb9c41591f4e39a43fb9007c7888078e6bb3fe2f7",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_decision.csv": "b1a05017a5958c0d37919af055475acd298d5032f57dda43abf822471aab1c0b",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_loco.csv": "99be0c8264f50c4321dcd592b0f69e6f5f7f50db75ebda2ce45bb18210ebd7ad",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_ranks.csv": "61fb27aa9157f8a9b8c2116cf5f89eb4bd276288d6ec60c51dd9f7b20fcb25ec",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_same_person.csv": "57913129c9363a4a306fe249e41e50b759c904f3b7e0ae52135cf4e19b492a60",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_thresholds.csv": "268b7fcf47c8cd92df275619dfddb5024e81e6e75837ac96f61495d07ba3b071",
+    "results/ga_pairing/20261104_top1_methods/standard_checks_versions.csv": "19fe43c75a2884f4beec06e23ce6a1d10a514ec92245fb311343a11dd1e87947",
+    "results/ga_pairing/20261104_top1_methods/deviation_matching_permutation.json": "52d938d9b6fb2d5b706beb0ad7606136bab5373b26c3c514d451854cc1855c9e",
+    "results/ga_pairing/20261104_top1_methods/receipt.json": "c7d0c15bb5fe4fd6ba5213b0315140f07aa79f2c2871c833849ebc0914d6fab2",
+    "results/ga_pairing/20261104_top1_methods/selection_checks.json": "f43c130f9ee02a3f59d2682dd8f4d802745d77244efc46a44b43f2f175a6e2a7",
+    "results/ga_pairing/20261104_top1_methods/standard_checks.json": "61def94d50faf1d23576623edea60dd18e96132aa0beebcf3b2c90717ec1389a",
+    "results/ga_pairing/20261104_top1_methods/top1_methods_summary.json": "876115be726d67ff232d53859ef627bd8ea2211a20f7b7c7e9e80508a28abf66",
+    "results/ga_pairing/20261104_label_variants/core_variant_target_ranks.csv": "9539b93288c122f5d624d94b5743f8bbd7532ce2b30e58154b119e314d1223e4",
+    "results/ga_pairing/20261104_label_variants/core_variant_topk.csv": "9cd3f75c387fe3b20b3df380d19be24c56bb57dc2002654c69b15d9a830fce5e",
+    "results/ga_pairing/20261104_label_variants/core_variant_checks.json": "899a7115f14d381cb05b332716328d710c55a09b46f6d41c86f24b55aceed35b"
+  },
+  "verification_scope": {
+    "evaluation_set": "19 revised-evaluation ST, within-cohort candidate pools, min-rank ties; baseline = C Certainty (median over spots)",
+    "rescoring": "42 score definitions computed from the saved per-spot outputs of the frozen C run and the 2026-11-04 fit runs",
+    "identity_filter": "candidates with a sex or germline on/off conflict against the ST removed before ranking by Certainty",
+    "tumour_profile_matching": "correlation of the ST pseudobulk with the pseudobulk of the reference tumour cells (Level 1 parenchyma labels or upstream malignant labels); 72-setting sensitivity grid, 5000-draw permutation control and open-set check",
+    "ga_reruns": "GA setting C rerun on the 398 approved pairs with in-memory label sets and a relaxed type prior; scores also on lineage-collapsed weights and on tumour-dominant spots",
+    "tumour_profile_matching_as_selection_rule": "local checks of the Level 1 tumour-profile score as a rule for choosing the reference: non-tumour reads mixed into the tumour profile, non-tumour cell types in place of the tumour cells, the best match after removing the same-patient reference, rank agreement with GA scores, cell types and GA tumour weight of the same-patient reference; the sr-mode code was read to see how the reference enters the reconstruction",
+    "identity_filter_plus_tumour_profile_as_standard": "local checks of the two-step rule (identity filter, then tumour-profile score) as a standard way to find the same-patient reference: identity conflicts in all pairs of samples that the metadata assigns to one patient, Top1 of every tried version by section and by patient, the rule chosen on four cohorts and applied to the fifth, and a lead threshold for sections whose same-patient reference is in the pool, taken out of it or never there (all 39 ST of the five cohorts)"
+  },
+  "findings": {
+    "baseline": {
+      "method": "C Certainty, median over spots",
+      "n_st": 19,
+      "top1": 10,
+      "top3": 11,
+      "top5": 19,
+      "chance_top1": 1.65
+    },
+    "rescoring_top1_range": "4-11/19 over 42 definitions",
+    "identity_filter": [
+      {
+        "pool": "all candidates",
+        "score": "certainty_median",
+        "n_st": 19,
+        "top1": 10,
+        "top3": 11,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 14.32,
+        "chance_top1": 1.65
+      },
+      {
+        "pool": "all candidates",
+        "score": "deviance_median",
+        "n_st": 19,
+        "top1": 10,
+        "top3": 15,
+        "top5": 16,
+        "target_excluded": 0,
+        "mean_candidates": 14.32,
+        "chance_top1": 1.65
+      },
+      {
+        "pool": "all candidates",
+        "score": "pseudobulk_parenchyma_centred_strict",
+        "n_st": 17,
+        "top1": 16,
+        "top3": 17,
+        "top5": 17,
+        "target_excluded": 0,
+        "mean_candidates": 14.0,
+        "chance_top1": 1.44
+      },
+      {
+        "pool": "all candidates",
+        "score": "upstream_malignant+epithelial_centred",
+        "n_st": 19,
+        "top1": 17,
+        "top3": 19,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 13.32,
+        "chance_top1": 1.83
+      },
+      {
+        "pool": "all candidates",
+        "score": "upstream_malignant_raw",
+        "n_st": 19,
+        "top1": 17,
+        "top3": 17,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 12.84,
+        "chance_top1": 1.89
+      },
+      {
+        "pool": "identity-consistent",
+        "score": "certainty_median",
+        "n_st": 19,
+        "top1": 13,
+        "top3": 18,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 6.79,
+        "chance_top1": 4.99
+      },
+      {
+        "pool": "identity-consistent",
+        "score": "deviance_median",
+        "n_st": 19,
+        "top1": 11,
+        "top3": 15,
+        "top5": 17,
+        "target_excluded": 0,
+        "mean_candidates": 6.79,
+        "chance_top1": 4.99
+      },
+      {
+        "pool": "identity-consistent",
+        "score": "pseudobulk_parenchyma_centred_strict",
+        "n_st": 17,
+        "top1": 16,
+        "top3": 17,
+        "top5": 17,
+        "target_excluded": 0,
+        "mean_candidates": 6.24,
+        "chance_top1": 4.74
+      },
+      {
+        "pool": "identity-consistent",
+        "score": "upstream_malignant+epithelial_centred",
+        "n_st": 19,
+        "top1": 17,
+        "top3": 19,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 6.16,
+        "chance_top1": 5.25
+      },
+      {
+        "pool": "identity-consistent",
+        "score": "upstream_malignant_raw",
+        "n_st": 19,
+        "top1": 18,
+        "top3": 19,
+        "top5": 19,
+        "target_excluded": 0,
+        "mean_candidates": 6.0,
+        "chance_top1": 5.28
+      }
+    ],
+    "tumour_profile_matching_level1_labels": {
+      "pseudobulk_all_centred": "14/19 (baseline 10, +6 -2, exact p 0.2891)",
+      "pseudobulk_all_centred_rank": "12/19 (baseline 10, +5 -3, exact p 0.7266)",
+      "pseudobulk_all_centred_rank_strict": "12/19 (baseline 10, +5 -3, exact p 0.7266)",
+      "pseudobulk_all_centred_strict": "13/19 (baseline 10, +5 -2, exact p 0.4531)",
+      "pseudobulk_all_raw": "9/19 (baseline 10, +5 -6, exact p 1.0)",
+      "pseudobulk_all_raw_strict": "9/19 (baseline 10, +5 -6, exact p 1.0)",
+      "pseudobulk_parenchyma_centred": "17/17 (baseline 10, +7 -0, exact p 0.0156)",
+      "pseudobulk_parenchyma_centred_rank": "12/17 (baseline 10, +4 -2, exact p 0.6875)",
+      "pseudobulk_parenchyma_centred_rank_strict": "13/17 (baseline 10, +5 -2, exact p 0.4531)",
+      "pseudobulk_parenchyma_centred_strict": "16/17 (baseline 10, +7 -1, exact p 0.0703)",
+      "pseudobulk_parenchyma_raw": "16/17 (baseline 10, +6 -0, exact p 0.0312)",
+      "pseudobulk_parenchyma_raw_strict": "15/17 (baseline 10, +5 -0, exact p 0.0625)"
+    },
+    "tumour_profile_matching_upstream_labels": {
+      "upstream_malignant+epithelial_centred": "17/19 (baseline 10, +7 -0, exact p 0.0156)",
+      "upstream_malignant+epithelial_centred_strict": "16/19 (baseline 10, +7 -1, exact p 0.0703)",
+      "upstream_malignant+epithelial_raw": "17/19 (baseline 10, +7 -0, exact p 0.0156)",
+      "upstream_malignant+epithelial_raw_strict": "14/19 (baseline 10, +5 -1, exact p 0.2188)",
+      "upstream_malignant_centred": "16/19 (baseline 10, +7 -1, exact p 0.0703)",
+      "upstream_malignant_centred_strict": "16/19 (baseline 10, +7 -1, exact p 0.0703)",
+      "upstream_malignant_raw": "17/19 (baseline 10, +7 -0, exact p 0.0156)",
+      "upstream_malignant_raw_strict": "17/19 (baseline 10, +7 -0, exact p 0.0156)"
+    },
+    "tumour_profile_matching_sensitivity": {
+      "all": {
+        "settings": 18,
+        "top1_fraction_min": 0.579,
+        "top1_fraction_median": 0.684,
+        "top1_fraction_max": 0.789
+      },
+      "parenchyma": {
+        "settings": 54,
+        "top1_fraction_min": 0.75,
+        "top1_fraction_median": 0.889,
+        "top1_fraction_max": 1.0
+      }
+    },
+    "tumour_profile_matching_permutation_control": {
+      "setting": "parenchyma, min 50 cells, min 20 CPM, strict genes, all genes",
+      "draws": 5000,
+      "seed": 20261104,
+      "n_st": 17,
+      "observed_top1": 16,
+      "null_mean": 1.457,
+      "null_max": 7,
+      "null_ge_observed": 0
+    },
+    "tumour_profile_matching_open_set": {
+      "note": "lead = best score minus runner-up; ST without a positive in the pool show how a wrong best match looks; positive = the registered evaluation reference, so the 14 non-tumour ST include 5 whose patient's tumour reference is in the pool (separated in identity_filter_plus_tumour_profile_as_standard)",
+      "non_tumor, positive not in pool": {
+        "n_st": 14,
+        "best_median": 0.398,
+        "lead_median": 0.033,
+        "lead_max": 0.109
+      },
+      "tumor, positive not in pool": {
+        "n_st": 6,
+        "best_median": 0.409,
+        "lead_median": 0.062,
+        "lead_max": 0.113
+      },
+      "tumor, positive in pool": {
+        "n_st": 17,
+        "best_median": 0.515,
+        "lead_median": 0.274,
+        "lead_max": 0.534
+      },
+      "best_is_the_positive": "16/17"
+    },
+    "tumour_profile_matching_as_selection_rule": {
+      "same_patient_top1_by_non_tumour_read_share_centred": {
+        "0.0": "17/17",
+        "0.1": "16/17",
+        "0.2": "16/17",
+        "0.3": "16/17",
+        "0.5": "16/17",
+        "0.7": "16/17",
+        "1.0": "10/17"
+      },
+      "same_patient_top1_when_only_its_own_profile_is_mixed_centred": {
+        "0.0": "17/17",
+        "0.1": "16/17",
+        "0.2": "15/17",
+        "0.3": "13/17",
+        "0.5": "10/17",
+        "0.7": "8/17",
+        "1.0": "4/17"
+      },
+      "same_patient_top1_with_non_tumour_cell_types_centred_strict": {
+        "B": "6/13",
+        "DC": "4/7",
+        "Fibroblast": "4/8",
+        "Macro": "9/17",
+        "Mast": "7/10",
+        "Microglia": "0/2",
+        "NK": "6/15",
+        "Oligodendrocyte": "0/1",
+        "Pericyte": "2/4",
+        "Plasma": "2/6",
+        "SMC": "1/1",
+        "T": "9/15",
+        "Vascular EC": "6/12",
+        "all non-tumour": "7/17"
+      },
+      "best_match_without_the_same_patient_reference": {
+        "centred": {
+          "n_st": 17,
+          "deviance_percentile_mean": 0.372,
+          "deviance_percentile_random": 0.502,
+          "deviance_p_random_as_good": 0.0474,
+          "certainty_percentile_mean": 0.335,
+          "same_diagnosis": "9/17",
+          "same_diagnosis_expected": 5.44,
+          "same_diagnosis_p_random_as_many": 0.0458,
+          "pick_score_median": 0.229,
+          "target_score_median": 0.502,
+          "draws": 5000
+        },
+        "raw": {
+          "n_st": 17,
+          "deviance_percentile_mean": 0.245,
+          "deviance_percentile_random": 0.499,
+          "deviance_p_random_as_good": 0.0006,
+          "certainty_percentile_mean": 0.218,
+          "same_diagnosis": "9/17",
+          "same_diagnosis_expected": 5.44,
+          "same_diagnosis_p_random_as_many": 0.054,
+          "pick_score_median": 0.684,
+          "target_score_median": 0.742,
+          "draws": 5000
+        }
+      },
+      "rank_agreement_inside_a_pool": {
+        "centred": {
+          "rho_certainty": {
+            "median": 0.524,
+            "positive": 14,
+            "n_st": 17
+          },
+          "rho_fit": {
+            "median": 0.524,
+            "positive": 12,
+            "n_st": 17
+          },
+          "rho_classes": {
+            "median": 0.031,
+            "positive": 9,
+            "n_st": 17
+          },
+          "rho_tumour_weight": {
+            "median": 0.345,
+            "positive": 12,
+            "n_st": 17
+          },
+          "rho_weight_x_classes": {
+            "median": 0.381,
+            "positive": 13,
+            "n_st": 17
+          },
+          "rho_tumour_cells": {
+            "median": -0.076,
+            "positive": 8,
+            "n_st": 17
+          },
+          "rho_tumour_share": {
+            "median": 0.005,
+            "positive": 9,
+            "n_st": 17
+          }
+        },
+        "raw": {
+          "rho_certainty": {
+            "median": 0.619,
+            "positive": 16,
+            "n_st": 17
+          },
+          "rho_fit": {
+            "median": 0.524,
+            "positive": 14,
+            "n_st": 17
+          },
+          "rho_classes": {
+            "median": 0.185,
+            "positive": 12,
+            "n_st": 17
+          },
+          "rho_tumour_weight": {
+            "median": 0.357,
+            "positive": 17,
+            "n_st": 17
+          },
+          "rho_weight_x_classes": {
+            "median": 0.712,
+            "positive": 16,
+            "n_st": 17
+          },
+          "rho_tumour_cells": {
+            "median": -0.018,
+            "positive": 7,
+            "n_st": 17
+          },
+          "rho_tumour_share": {
+            "median": 0.081,
+            "positive": 9,
+            "n_st": 17
+          }
+        }
+      },
+      "same_patient_reference_cell_types_and_tumour_weight": {
+        "n_st": 19,
+        "target_misses_a_common_type": 12,
+        "missing": {
+          "0037__E-MTAB-13530__P17_T1": "DC;Vascular EC",
+          "0038__E-MTAB-13530__P17_T2": "DC;Vascular EC",
+          "0041__E-MTAB-13530__P19_T1": "Fibroblast;Vascular EC",
+          "0042__E-MTAB-13530__P19_T2": "Fibroblast;Vascular EC",
+          "0047__GSE189487__GSM5702473": "DC",
+          "0048__GSE189487__GSM5702474": "DC",
+          "0050__GSE189487__GSM5702476": "DC",
+          "0051__GSE189487__GSM5702477": "Plasma",
+          "0061__GSE210041__GSM6415705": "DC;Fibroblast",
+          "0061__GSE276841__GSM8506649_03422": "B;NK;Oligodendrocyte;Pericyte;Vascular EC",
+          "0062__GSE210041__GSM6415706": "B;Plasma",
+          "0071__zenodo.4739739__CID4290": "B"
+        },
+        "target_types_below_pool_median": 4,
+        "tumour_weight": {
+          "n_st": 17,
+          "range_across_candidates_median": [
+            0.095,
+            0.273
+          ],
+          "max_over_min_median": 3.0,
+          "target_above_pool_median": 15,
+          "target_above_pool_median_after_scaling_by_classes": 15,
+          "rho_with_inverse_classes_median": 0.364
+        }
+      }
+    },
+    "identity_filter_plus_tumour_profile_as_standard": {
+      "identity_filter": {
+        "same_patient_pairs_with_a_conflict": {
+          "SC-SC": {
+            "all": {
+              "as evaluated": "0/13",
+              "revised sex rule": "0/13"
+            },
+            "with an immune-only library": {
+              "as evaluated": "0/12",
+              "revised sex rule": "0/12"
+            },
+            "whole-tissue samples only": {
+              "as evaluated": "0/1",
+              "revised sex rule": "0/1"
+            }
+          },
+          "ST-SC": {
+            "all": {
+              "as evaluated": "6/53",
+              "revised sex rule": "3/53"
+            },
+            "with an immune-only library": {
+              "as evaluated": "6/29",
+              "revised sex rule": "3/29"
+            },
+            "whole-tissue samples only": {
+              "as evaluated": "0/24",
+              "revised sex rule": "0/24"
+            }
+          },
+          "ST-ST": {
+            "all": {
+              "as evaluated": "3/29",
+              "revised sex rule": "0/29"
+            },
+            "with an immune-only library": {
+              "as evaluated": "0/0",
+              "revised sex rule": "0/0"
+            },
+            "whole-tissue samples only": {
+              "as evaluated": "3/29",
+              "revised sex rule": "0/29"
+            }
+          }
+        },
+        "same_patient_gene_comparisons": {
+          "SC-SC": "0/61 conflicting",
+          "ST-SC": "3/242 conflicting",
+          "ST-ST": "0/138 conflicting"
+        },
+        "candidates_kept_per_section_mean": {
+          "all": 14.32,
+          "as evaluated": 6.79,
+          "revised sex rule": 5.89
+        },
+        "same_patient_reference_excluded": {
+          "as evaluated": 0,
+          "revised sex rule": 0
+        }
+      },
+      "sex_calls_changed_by_the_revised_rule": 26,
+      "tumour_cell_versions_after_a_filter": {
+        "rules": 28,
+        "top1_min": 14,
+        "top1_median": 17.0,
+        "top1_max": 18,
+        "patients_found_min": 11,
+        "patients_found_max": 15
+      },
+      "top1_by_pool": {
+        "ga_certainty_median": {
+          "all candidates": "10/19 Top1, 9/16 patients",
+          "filter as evaluated": "13/19 Top1, 11/16 patients",
+          "filter revised sex rule": "13/19 Top1, 11/16 patients"
+        },
+        "pseudobulk_parenchyma_centred_strict": {
+          "all candidates": "16/19 Top1, 13/16 patients",
+          "filter as evaluated": "16/19 Top1, 13/16 patients",
+          "filter revised sex rule": "16/19 Top1, 13/16 patients"
+        },
+        "pseudobulk_parenchyma_raw_strict": {
+          "all candidates": "15/19 Top1, 12/16 patients",
+          "filter as evaluated": "17/19 Top1, 14/16 patients",
+          "filter revised sex rule": "17/19 Top1, 14/16 patients"
+        },
+        "upstream_malignant+epithelial_centred_strict": {
+          "all candidates": "16/19 Top1, 13/16 patients",
+          "filter as evaluated": "16/19 Top1, 13/16 patients",
+          "filter revised sex rule": "16/19 Top1, 13/16 patients"
+        },
+        "upstream_malignant_raw_strict": {
+          "all candidates": "17/19 Top1, 14/16 patients",
+          "filter as evaluated": "18/19 Top1, 15/16 patients",
+          "filter revised sex rule": "18/19 Top1, 15/16 patients"
+        }
+      },
+      "rule_chosen_on_the_other_cohorts": {
+        "rules": 60,
+        "sections": 19,
+        "top1_min": 16,
+        "top1_mean": 17.05,
+        "top1_max": 18,
+        "by_cohort": [
+          {
+            "held_out": "E-MTAB-13530",
+            "n_st": 6,
+            "rules_tied_on_the_other_cohorts": 7,
+            "top1_share_on_the_other_cohorts": 0.923,
+            "held_out_top1_min": 6,
+            "held_out_top1_mean": 6.0,
+            "held_out_top1_max": 6
+          },
+          {
+            "held_out": "GSE189487",
+            "n_st": 6,
+            "rules_tied_on_the_other_cohorts": 11,
+            "top1_share_on_the_other_cohorts": 0.923,
+            "held_out_top1_min": 5,
+            "held_out_top1_mean": 5.64,
+            "held_out_top1_max": 6
+          },
+          {
+            "held_out": "GSE210041",
+            "n_st": 2,
+            "rules_tied_on_the_other_cohorts": 17,
+            "top1_share_on_the_other_cohorts": 1.0,
+            "held_out_top1_min": 0,
+            "held_out_top1_mean": 0.41,
+            "held_out_top1_max": 1
+          },
+          {
+            "held_out": "GSE276841",
+            "n_st": 2,
+            "rules_tied_on_the_other_cohorts": 7,
+            "top1_share_on_the_other_cohorts": 0.941,
+            "held_out_top1_min": 2,
+            "held_out_top1_mean": 2.0,
+            "held_out_top1_max": 2
+          },
+          {
+            "held_out": "zenodo.4739739",
+            "n_st": 3,
+            "rules_tied_on_the_other_cohorts": 7,
+            "top1_share_on_the_other_cohorts": 0.938,
+            "held_out_top1_min": 3,
+            "held_out_top1_mean": 3.0,
+            "held_out_top1_max": 3
+          }
+        ]
+      },
+      "sections_without_a_tumour_profile": {
+        "level1": [
+          "0061__GSE210041__GSM6415705",
+          "0062__GSE210041__GSM6415706"
+        ]
+      },
+      "decision_revised_filter_level1_centred": {
+        "non_tumor, same-patient reference in pool": {
+          "sections": 5,
+          "patients": 3,
+          "pick_is_same_patient": 2,
+          "candidates_median": 11.0,
+          "kept_by_identity_median": 9.0,
+          "none_kept": 0,
+          "same_patient_rank_median": 10.0,
+          "same_patient_rank_worst": 11,
+          "lead_all_median": -0.014,
+          "lead_all_min": -0.669,
+          "lead_all_max": 0.006
+        },
+        "non_tumor, same-patient reference never in pool": {
+          "sections": 9,
+          "patients": 6,
+          "pick_is_same_patient": 0,
+          "candidates_median": 11.0,
+          "kept_by_identity_median": 2.0,
+          "none_kept": 0,
+          "same_patient_rank_median": null,
+          "same_patient_rank_worst": null,
+          "lead_all_median": -0.036,
+          "lead_all_min": -0.329,
+          "lead_all_max": 0.108
+        },
+        "non_tumor, same-patient reference taken out": {
+          "sections": 5,
+          "patients": 3,
+          "pick_is_same_patient": 0,
+          "candidates_median": 10.0,
+          "kept_by_identity_median": 8.0,
+          "none_kept": 2,
+          "same_patient_rank_median": null,
+          "same_patient_rank_worst": null,
+          "lead_all_median": -0.01,
+          "lead_all_min": -0.019,
+          "lead_all_max": -0.007
+        },
+        "tumor, same-patient reference in pool": {
+          "sections": 17,
+          "patients": 14,
+          "pick_is_same_patient": 16,
+          "candidates_median": 11.0,
+          "kept_by_identity_median": 4.0,
+          "none_kept": 0,
+          "same_patient_rank_median": 1.0,
+          "same_patient_rank_worst": 2,
+          "lead_all_median": 0.274,
+          "lead_all_min": 0.005,
+          "lead_all_max": 0.534
+        },
+        "tumor, same-patient reference never in pool": {
+          "sections": 6,
+          "patients": 4,
+          "pick_is_same_patient": 0,
+          "candidates_median": 11.0,
+          "kept_by_identity_median": 1.5,
+          "none_kept": 0,
+          "same_patient_rank_median": null,
+          "same_patient_rank_worst": null,
+          "lead_all_median": -0.027,
+          "lead_all_min": -0.267,
+          "lead_all_max": 0.067
+        },
+        "tumor, same-patient reference taken out": {
+          "sections": 17,
+          "patients": 14,
+          "pick_is_same_patient": 0,
+          "candidates_median": 10.0,
+          "kept_by_identity_median": 3.0,
+          "none_kept": 3,
+          "same_patient_rank_median": null,
+          "same_patient_rank_worst": null,
+          "lead_all_median": 0.016,
+          "lead_all_min": -0.346,
+          "lead_all_max": 0.137
+        }
+      },
+      "lead_threshold_revised_filter": [
+        {
+          "filter": "revised sex rule",
+          "source": "level1",
+          "version": "centred",
+          "lead": "lead_all",
+          "sections_with_same_patient": 17,
+          "picks_same_patient": 16,
+          "sections_without": 23,
+          "threshold_all_cohorts": 0.137,
+          "accepted_same_patient_all_cohorts": 11,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 5,
+          "undecided_wrong_reference_all_cohorts": 1,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 0,
+          "accepted_same_patient_held_out": 12,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 1
+        },
+        {
+          "filter": "revised sex rule",
+          "source": "level1",
+          "version": "raw",
+          "lead": "lead_all",
+          "sections_with_same_patient": 17,
+          "picks_same_patient": 17,
+          "sections_without": 23,
+          "threshold_all_cohorts": 0.061,
+          "accepted_same_patient_all_cohorts": 7,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 10,
+          "undecided_wrong_reference_all_cohorts": 0,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 0,
+          "accepted_same_patient_held_out": 7,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 3
+        },
+        {
+          "filter": "revised sex rule",
+          "source": "malignant",
+          "version": "centred",
+          "lead": "lead_all",
+          "sections_with_same_patient": 19,
+          "picks_same_patient": 16,
+          "sections_without": 25,
+          "threshold_all_cohorts": 0.225,
+          "accepted_same_patient_all_cohorts": 9,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 7,
+          "undecided_wrong_reference_all_cohorts": 3,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 0,
+          "accepted_same_patient_held_out": 9,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 1
+        },
+        {
+          "filter": "revised sex rule",
+          "source": "malignant",
+          "version": "raw",
+          "lead": "lead_all",
+          "sections_with_same_patient": 19,
+          "picks_same_patient": 18,
+          "sections_without": 25,
+          "threshold_all_cohorts": 0.075,
+          "accepted_same_patient_all_cohorts": 7,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 11,
+          "undecided_wrong_reference_all_cohorts": 1,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 0,
+          "accepted_same_patient_held_out": 7,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 2
+        },
+        {
+          "filter": "revised sex rule",
+          "source": "malignant+epithelial",
+          "version": "centred",
+          "lead": "lead_all",
+          "sections_with_same_patient": 19,
+          "picks_same_patient": 16,
+          "sections_without": 25,
+          "threshold_all_cohorts": 0.225,
+          "accepted_same_patient_all_cohorts": 9,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 7,
+          "undecided_wrong_reference_all_cohorts": 3,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 0,
+          "accepted_same_patient_held_out": 9,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 1
+        },
+        {
+          "filter": "revised sex rule",
+          "source": "malignant+epithelial",
+          "version": "raw",
+          "lead": "lead_all",
+          "sections_with_same_patient": 19,
+          "picks_same_patient": 18,
+          "sections_without": 25,
+          "threshold_all_cohorts": 0.061,
+          "accepted_same_patient_all_cohorts": 7,
+          "accepted_wrong_reference_all_cohorts": 0,
+          "accepted_without_same_patient_all_cohorts": 0,
+          "undecided_same_patient_all_cohorts": 11,
+          "undecided_wrong_reference_all_cohorts": 1,
+          "non_tumour_sections": 14,
+          "non_tumour_accepted_all_cohorts": 1,
+          "accepted_same_patient_held_out": 7,
+          "accepted_wrong_reference_held_out": 0,
+          "accepted_without_same_patient_held_out": 1
+        }
+      ]
+    },
+    "ga_reruns_checks": {
+      "level1": {
+        "pairs": 398,
+        "expected": 398,
+        "errors": 0,
+        "classes_median": 9.0,
+        "compartments_median": 6.0,
+        "labeled_fraction": 0.8893271796727403,
+        "reproduction_max_abs_diff": 1.1102230246251565e-16,
+        "certainty_vs_frozen_max_abs_diff": 1.5265566588595902e-16
+      },
+      "level1_filled": {
+        "pairs": 398,
+        "expected": 398,
+        "errors": 0,
+        "classes_median": 9.0,
+        "compartments_median": 6.0,
+        "labeled_fraction": 0.9935992390846748
+      },
+      "level1_lamb0.001": {
+        "pairs": 398,
+        "expected": 398,
+        "errors": 0,
+        "classes_median": 9.0,
+        "compartments_median": 6.0,
+        "labeled_fraction": 0.8893271796727403
+      }
+    },
+    "ga_reruns": {
+      "level1": {
+        "certainty": "10/19 Top1, 11 Top3",
+        "confidence": "5/19 Top1, 8 Top3",
+        "margin": "5/19 Top1, 12 Top3",
+        "certainty_lineage": "6/19 Top1, 14 Top3",
+        "confidence_lineage": "7/19 Top1, 12 Top3",
+        "margin_lineage": "8/19 Top1, 14 Top3",
+        "deviance": "10/19 Top1, 15 Top3",
+        "deviance_pooled": "10/19 Top1, 15 Top3",
+        "fit_gain": "5/19 Top1, 9 Top3",
+        "pseudobulk_similarity": "8/19 Top1, 12 Top3",
+        "certainty_tumour": "9/19 Top1, 14 Top3",
+        "certainty_lineage_tumour": "10/19 Top1, 14 Top3",
+        "deviance_tumour": "13/19 Top1, 16 Top3",
+        "deviance_pooled_tumour": "13/19 Top1, 17 Top3",
+        "certainty_other": "8/19 Top1, 11 Top3",
+        "deviance_other": "8/19 Top1, 13 Top3",
+        "certainty_centered": "10/19 Top1, 17 Top3",
+        "certainty_lineage_centered": "11/19 Top1, 16 Top3",
+        "deviance_centered": "8/19 Top1, 17 Top3",
+        "deviance_tumour_centered": "11/19 Top1, 17 Top3",
+        "certainty_tumour_centered": "9/19 Top1, 17 Top3"
+      },
+      "level1_filled": {
+        "certainty": "8/19 Top1, 11 Top3",
+        "confidence": "6/19 Top1, 11 Top3",
+        "margin": "5/19 Top1, 11 Top3",
+        "certainty_lineage": "7/19 Top1, 12 Top3",
+        "confidence_lineage": "8/19 Top1, 10 Top3",
+        "margin_lineage": "5/19 Top1, 12 Top3",
+        "deviance": "10/19 Top1, 14 Top3",
+        "deviance_pooled": "11/19 Top1, 14 Top3",
+        "fit_gain": "2/19 Top1, 8 Top3",
+        "pseudobulk_similarity": "10/19 Top1, 12 Top3",
+        "certainty_tumour": "8/19 Top1, 14 Top3",
+        "certainty_lineage_tumour": "9/19 Top1, 13 Top3",
+        "deviance_tumour": "12/19 Top1, 16 Top3",
+        "deviance_pooled_tumour": "14/19 Top1, 16 Top3",
+        "certainty_other": "6/19 Top1, 11 Top3",
+        "deviance_other": "9/19 Top1, 13 Top3",
+        "certainty_centered": "12/19 Top1, 17 Top3",
+        "certainty_lineage_centered": "10/19 Top1, 15 Top3",
+        "deviance_centered": "8/19 Top1, 12 Top3",
+        "deviance_tumour_centered": "12/19 Top1, 18 Top3",
+        "certainty_tumour_centered": "11/19 Top1, 18 Top3"
+      },
+      "level1_lamb0.001": {
+        "certainty": "6/19 Top1, 12 Top3",
+        "confidence": "8/19 Top1, 12 Top3",
+        "margin": "8/19 Top1, 12 Top3",
+        "certainty_lineage": "7/19 Top1, 13 Top3",
+        "confidence_lineage": "8/19 Top1, 12 Top3",
+        "margin_lineage": "8/19 Top1, 12 Top3",
+        "deviance": "10/19 Top1, 16 Top3",
+        "deviance_pooled": "10/19 Top1, 17 Top3",
+        "fit_gain": "7/19 Top1, 10 Top3",
+        "pseudobulk_similarity": "8/19 Top1, 12 Top3",
+        "certainty_tumour": "10/19 Top1, 13 Top3",
+        "certainty_lineage_tumour": "10/19 Top1, 13 Top3",
+        "deviance_tumour": "12/19 Top1, 17 Top3",
+        "deviance_pooled_tumour": "12/19 Top1, 17 Top3",
+        "certainty_other": "6/19 Top1, 12 Top3",
+        "deviance_other": "9/19 Top1, 14 Top3",
+        "certainty_centered": "8/19 Top1, 15 Top3",
+        "certainty_lineage_centered": "11/19 Top1, 15 Top3",
+        "deviance_centered": "8/19 Top1, 17 Top3",
+        "deviance_tumour_centered": "11/19 Top1, 17 Top3",
+        "certainty_tumour_centered": "9/19 Top1, 14 Top3"
+      }
+    }
+  },
+  "validation": {
+    "tests": "/opt/miniconda3/envs/revise310/bin/python -m pytest tests/test_ga_label_audit.py tests/test_ga_label_variants.py -q -> 14 passed"
+  },
+  "caveats": [
+    "every test is post hoc on the same 19 ST that were already used to judge earlier rules; there is no untouched hold-out, so the counts are optimistic",
+    "all tested variants are reported; none replaces the main evaluation of 2026-11-04",
+    "tumour-profile matching does not use any GA output; it shows where the patient signal is, it does not validate GA",
+    "the identity filter answers whether two samples can come from the same person, not whether a reference is a good GA reference",
+    "KIRC has 2 ST, 5 candidates each, few malignant cells and outdated gene symbols; no conclusion is drawn for it",
+    "label-variant reruns change labels only in memory; annotation_level1 is the collaborator's unreviewed prediction and was not copied into Level 1",
+    "the author_broad label set was stopped after 91 of 398 pairs because glioma pairs took more than 500 s each; its partial output is not used",
+    "the selection-rule checks are post hoc on the same ST; the 17 ST come from 14 patients, so the reported p values overstate the independent evidence",
+    "a cell type is called missing when the same-patient reference has fewer than 20 labelled cells of a type that at least half of the candidates have; whether the section contains that type was not verified",
+    "GA tumour weights come from setting C (uniform type prior); no independent estimate of tumour content exists for these sections, so a higher weight is not shown to be more correct",
+    "the standard-rule checks are post hoc on the same sections (19 ST, 16 patients, 5 cohorts); leaving one cohort out tests the version choice and the threshold, it is not new data",
+    "the lead threshold is the largest lead seen without a same-patient reference in these data; it is a provisional value",
+    "the revised sex rule was written after same-patient pairs outside the evaluation set showed false sex conflicts; the audit outputs keep the rule as evaluated",
+    "on/off gene calls assume comparable cell composition: the only gene conflicts between same-patient samples involve a lymphocyte-only library (GSTT2B)",
+    "candidates were restricted to the same cohort; pools that mix cohorts were not tested",
+    "GA reruns: 21 score definitions x 3 settings were evaluated on the same 19 ST, so the best count is selected among 63 tries",
+    "tumour-dominant spots are fixed per ST from the level1_filled reruns of all its candidates (a spot counts when at least half of them give the parenchyma lineage the largest weight): 70-2704 spots, 2.6%-67.0% of a section; parenchyma also contains normal epithelium, glia and neurons, so these are not verified tumour regions"
+  ],
+  "execution_disclosure": "the H5AD inputs exist only on qz, so the work that needs them was run there on notebook jyf-h800 without an explicit qz instruction in the request; no credential value appears in any script, prompt or reply; nothing was committed"
+}

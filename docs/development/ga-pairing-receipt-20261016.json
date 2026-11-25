@@ -1,0 +1,87 @@
+{
+  "updated_utc": "2026-10-16T05:37:30.713259+00:00",
+  "implementation_status": "implemented",
+  "execution_status": "running; pilot passed; automatic full evaluation continuing",
+  "scientific_acceptance": "not_assessed",
+  "base_commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "experiment_code_sha256": "3a763c3ef381d3a426c085ddc4d65ab1c665c5fcc10fdd6f2b3afc913fde9da5",
+  "deployment": "tracked branch files plus experiment additions; SOURCE_REVISION records base commit",
+  "local_root": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "remote_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0",
+  "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "notebook": "jyf-h800",
+  "job_id": "20261016-115701-k7d8js",
+  "remote_output": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261016_cnwtb_ga",
+  "local_report_snapshot": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261016_cnwtb_ga/report.html",
+  "inputs": {
+    "st": 49,
+    "sc_registered": 167,
+    "planned_pairs": 1806,
+    "within_cohort_pairs": 1452,
+    "cross_cohort_pairs": 354,
+    "identity_method": "absolute_path,size,mtime_ns; no full H5AD hashing",
+    "source_tables": [
+      {
+        "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_paired_sc_st_slice_pairs.csv",
+        "size": 63738,
+        "mtime_ns": 1792118990000000000
+      },
+      {
+        "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_sc_to_spatial_mapping.csv",
+        "size": 224653,
+        "mtime_ns": 1792118990000000000
+      }
+    ]
+  },
+  "metadata_update": {
+    "tissue_states_filled": 13,
+    "sc_absolute_path_changes": 0,
+    "backup": "meta_backup/ in remote output directory"
+  },
+  "verification": {
+    "focused_tests": "6 passed (3 experiment checks + 3 existing confidence checks)",
+    "real_unit_round_trip": "250 real pairs; saved unit files reread and all three sample median matrices regenerated",
+    "csv_matrix_shapes": [
+      49,
+      167
+    ],
+    "browser": "Real result snapshot opened offline; 49x167 dimensions and 3-ST/22-SC BRCA filter checked; real matched-cell heatmap and numeric ranking screenshot inspected",
+    "full_experiment": "pending; automatic sequential job remains active",
+    "pilot": "two real pairs passed; matched and other-patient reference on the same ST"
+  },
+  "results_preservation": [
+    {
+      "reason": "Use ApplicationConfigSource for in-memory configuration; no GA result produced before repair",
+      "previous_code_sha256": "7edc2b69c0e54e7c0397735b6e04e5589d9f6234aec9559e509fb48dd5b67f45"
+    },
+    {
+      "reason": "Compile per-pair paths relative to a shared root and force noninteractive matplotlib Agg; no successful GA result before repair",
+      "previous_code_sha256": "df0438736dc4f38135328a9c8f85093d572879dfaf98c3bc24845d7d9170281c"
+    },
+    {
+      "reason": "Retain imports and JIT in one sequential process; worker, configuration compilation, input checks and metric functions are AST-identical",
+      "previous_code_sha256": "f067a78e8216a525cc63e84eae86cda66c297a84139911ff53c18b75b8551c74",
+      "retained_successful_pairs": [
+        "0071__zenodo.4739739__CID4290--GSE176078_CID4290A"
+      ]
+    }
+  ],
+  "snapshot_counts": {
+    "success": 250,
+    "pending": 1556,
+    "excluded": 6377
+  },
+  "local_completion_collector": {
+    "pid": 70950,
+    "log": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261016_cnwtb_ga/collection.log",
+    "script": "/tmp/revise_ga_collect.py",
+    "purpose": "wait for existing job, collect all output metrics, verify matrices, render final HTML, update receipt"
+  },
+  "presentation_update": {
+    "updated_utc": "2026-10-16T05:42:47.415197+00:00",
+    "palette": "Viridis, 11 interpolated color stops; fixed 0-1 range; gray missing cells",
+    "scope": "local report snapshot and local HTML template",
+    "data_changed": false,
+    "remote_computation_changed": false
+  }
+}

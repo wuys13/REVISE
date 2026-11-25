@@ -1,0 +1,81 @@
+{
+  "task": "Read-only investigation of low cell-type counts in CNWTB paired SC references",
+  "checked_at": "2026-10-19T12:47:30.029502+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_analysis_interpreter": "/Users/jiaoyifeng/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "remote_notebook": "jyf-h800",
+  "remote_notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+  "remote_host": "jyf-h800--44da0285fad5-b3czq33ept",
+  "remote_python": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "remote_cwd": "/tmp",
+  "input_fingerprints": {
+    "cnwtb_paired_sc_st_slice_pairs.csv": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_paired_sc_st_slice_pairs.csv",
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_paired_sc_st_slice_pairs.csv",
+      "size": 23774,
+      "mtime_ns": 1792210426000000000,
+      "sha256": "f2e352ac8583600f4592a650396546072181ee9a880eddda291786ece478adbe"
+    },
+    "delivered_reference_h5ad_meta.csv": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/delivered_reference_h5ad_meta.csv",
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/delivered_reference_h5ad_meta.csv",
+      "size": 1025591,
+      "mtime_ns": 1792210414000000000,
+      "sha256": "07c13f6e61607e839e18f284f8c2793b299ec8f7726649e9612824e9ee27ea0a"
+    },
+    "cnwtb_sc_to_spatial_mapping.csv": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_sc_to_spatial_mapping.csv",
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_sc_to_spatial_mapping.csv",
+      "size": 226023,
+      "mtime_ns": 1792210426000000000,
+      "sha256": "1e107b8f8ed7aa65f62875687018f2545430dc512c62afc6945519cdc09474f9"
+    }
+  },
+  "h5ad_identities": "current_evidence.json: references[].identity / obs_sha256 / var_sha256 and sources",
+  "scope": [
+    "39 reference obs tables",
+    "5 upstream H5AD metadata and source R scripts",
+    "Exact source-subset cell/gene order for 38/39, including all25 E-MTAB and all7 low-type references",
+    "Public SDRF 81 library identities",
+    "Two author H5AD obs via bounded HTTP Range, 896773 cells, expression not downloaded",
+    "Within-library unique 16nt barcode joins for 7 low-type references",
+    "Stored-X expression of 26 selected markers in 3 references, descriptive only"
+  ],
+  "summary": {
+    "references": 39,
+    "low_type_threshold": 5,
+    "low_type_references": 7,
+    "low_type_cells": 22923,
+    "low_type_l1_missing_cells": 20,
+    "low_type_cd45_references": 6,
+    "all25_emt_source_subsets_exact": true,
+    "source_subset_matches_all39": 38,
+    "p11_b1_public_overlap": 223,
+    "public_annotation_conflicts": [
+      "P17_T1:152 author pDC -> current Plasma",
+      "P24_B2:438 author T -> current Plasma",
+      "P16_T2:92 author immune -> current Lymphatic EC"
+    ]
+  },
+  "not_verified": [
+    "raw-to-CNWTB per-cell QC provenance",
+    "full expression matrix identity",
+    "genotype identity",
+    "biological reannotation validity",
+    "CID4465 correct replacement upstream source"
+  ],
+  "source_tables_unchanged": {
+    "cnwtb_paired_sc_st_slice_pairs.csv": true,
+    "delivered_reference_h5ad_meta.csv": true,
+    "cnwtb_sc_to_spatial_mapping.csv": true
+  },
+  "reference_stats_unchanged_during_metadata_probe": true,
+  "source_modifications": false,
+  "new_commit": false,
+  "output_entry": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_celltype_audit/20261019/audit_report.txt",
+  "row_results": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_celltype_audit/20261019/reference_audit.csv",
+  "blocked_optional_read": "Remote README export rejected by automatic approval review for potential sensitive content; no retry/workaround performed.",
+  "repository_handoff": "README, AGENTS and acceptance read; ../../AGENTS.md, ../../README.md, ../../docs/collaboration.md absent. Existing untracked work preserved."
+}

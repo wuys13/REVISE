@@ -1,0 +1,460 @@
+{
+  "task": "Check completeness and correctness of sample-level and cell-level labels of the 103 references and 39 ST of the frozen 2026-10-26 GA run",
+  "checked_at": "2026-11-05T05:02:40.008301-08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "remote": {
+    "notebook": "jyf-h800",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+    "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+    "source_full_run": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/full",
+    "purpose": "read-only probes of the frozen H5AD inputs; every file was checked against the size/mtime identity frozen by the GA run",
+    "output": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261104_metadata_label_audit",
+    "jobs": {
+      "label_probe": "20261104-220113-61mion",
+      "label_probe_smoke": "20261104-215650-66mwlf",
+      "var_probe": "20261104-223324-960t34",
+      "source_probe": "20261104-224048-ps7zb5",
+      "obs_probe": "20261104-225156-ftrfh7"
+    },
+    "deployed": {
+      "label_probe.py": "8b4a764011448f870aae5b1a185448a6a304fb1ea3626ba38b778eeec159e32f",
+      "var_probe.py": "cf05c927a7ebb0727be37fc1968570547c01f8bda9997613bf667e012bcd5d4c",
+      "source_probe.py": "7638ec1567d6851e85d0474ae5ea9257558fa5260c5cfd3147bc53ec5d3ec07b",
+      "obs_probe.py": "e36cf4b02ce569b97656980b380345966cd18b8fd8bf0886e79869300f76e208"
+    }
+  },
+  "script_sha256": {
+    "results/ga_pairing/20261104_metadata_label_audit/analyze_probe.py": "6d4e8e07150b8ec900e05d0df5f15d1c4a57234d4e1589351c6a1f0af1bba4b0",
+    "results/ga_pairing/20261104_metadata_label_audit/build_receipt_facts.py": "63543245b9eaa0c3d399705c2f8554c0f9035f1b4b3361f2184b9e8e3ee21ff4",
+    "results/ga_pairing/20261104_metadata_label_audit/identity_fingerprint.py": "55e3600592618a68e5642939744e6bd22ca72f1a359f429ae1df84c1d3bfc27f",
+    "results/ga_pairing/20261104_metadata_label_audit/label_probe.py": "8b4a764011448f870aae5b1a185448a6a304fb1ea3626ba38b778eeec159e32f",
+    "results/ga_pairing/20261104_metadata_label_audit/obs_probe.py": "e36cf4b02ce569b97656980b380345966cd18b8fd8bf0886e79869300f76e208",
+    "results/ga_pairing/20261104_metadata_label_audit/remote_probe.py": "9cecb763c3dd835035b47b177884641b93d05465b6a55264a0c3b847fdbfe2ca",
+    "results/ga_pairing/20261104_metadata_label_audit/sample_label_audit.py": "6db462d7cd778b5eaa7d131cb59c6b5f173628465d63adb24cb3796b18be5984",
+    "results/ga_pairing/20261104_metadata_label_audit/source_probe.py": "7638ec1567d6851e85d0474ae5ea9257558fa5260c5cfd3147bc53ec5d3ec07b",
+    "results/ga_pairing/20261104_metadata_label_audit/st_label_audit.py": "5444bff1ff400a0ebaa7f6e57c4f0518b7cd2e25f9b0d1f93f6e5697166ddde2",
+    "results/ga_pairing/20261104_metadata_label_audit/subtype_check.py": "dabd6739e859deeb7f503cf046b06c7e54bb38d0e7460f0be4d0cef51d22c3a9",
+    "results/ga_pairing/20261104_metadata_label_audit/summarize_audit.py": "49fc923629703900469ff52c1fb423bad76dcace8c54dd7ac4757cf924ad6e0f",
+    "results/ga_pairing/20261104_metadata_label_audit/var_probe.py": "cf05c927a7ebb0727be37fc1968570547c01f8bda9997613bf667e012bcd5d4c",
+    "results/ga_pairing/20261104_metadata_label_audit/write_receipt.py": "51aaae02755127191ab40ce149fad752088432549fbd17c03eb9357f484dbe65"
+  },
+  "input_sha256": {
+    "results/ga_pairing/20261026_reference_v2/A/sc_meta.csv": "53dfdc79d035d09f7356eabd4e056486dc11a5ab78092d62f271e0abe5e506d6",
+    "results/ga_pairing/20261026_reference_v2/A/st_meta.csv": "d3a0682877a7197af2a94dd162ba172c7eb7a9827b3fc32b201dd6fee738d4e8",
+    "results/ga_pairing/20261026_reference_v2/C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "results/ga_pairing/20261104_revised_evaluation/st_meta.csv": "74b4c29b3b8461f9752ea53d44c22c70614ff5f7dccea4c4e1d5741780153bfa",
+    "results/ga_pairing/20261104_revised_evaluation/C/pair_results.csv": "20c5d864f1de8dd26d9318b002d5e81fcc8093ab82cc9b2213df41cd96c2167a",
+    "results/reference_annotation_audit/20261026_update/evidence.json": "819403b22a1b9e8dbd41685c401240c79856c38e776a24b4bdeada54debc583f",
+    "results/cnwtb_celltype_audit/20261019/public_E-MTAB-13526.sdrf.txt": "0f97a2604175b1459ef750d2cad922c47b916a6fb3ced8a27c7a8cebdda81bda"
+  },
+  "public_records": {
+    "files": 23,
+    "sha256": "b530e3294f68bf11e542ab96d967dc6968bb50688038df7c9336698bed47cb0a",
+    "sources": [
+      "GEO SOFT GSE176078, GSE278456, GSE210038, GSE189357, GSE276841, GSE210041, GSE189487",
+      "ArrayExpress SDRF E-MTAB-13526 (results/cnwtb_celltype_audit/20261019)",
+      "ArrayExpress SDRF E-MTAB-13530 (www.ebi.ac.uk/biostudies/files/E-MTAB-13530/E-MTAB-13530.sdrf.txt, fetched 2026-11-04)",
+      "NCBI E-utilities esummary of the 6 cited PubMed IDs (public/pubmed_esummary.json, fetched 2026-11-04)"
+    ]
+  },
+  "collections": {
+    "obs_collection": {
+      "size": 7599,
+      "sha256": "74b25df0d94800f784d9a59b62e5c359359af6f9d526a9a86eabe9cff92ff248"
+    },
+    "probe_collection": {
+      "size": 50526168,
+      "sha256": "fb9523dffeee40c688c4fd0ac46331df115445fff806ec9fe09e6b7ed79de880"
+    },
+    "source_collection": {
+      "size": 57059841,
+      "sha256": "d07c8053652ae098be82641b9466873a380cdd70129576e0ebab901d53789b92"
+    },
+    "var_collection": {
+      "size": 870713,
+      "sha256": "d93a59ad7a025a57373f9e3e6dd7a0159c98e78657db185978b01e9c60569a3f"
+    }
+  },
+  "probe_outputs": {
+    "probe": {
+      "files": 285,
+      "sha256": "493d26b80575fba67b6db0df4f77da3ac6acbe6c3c0814a2c40a94397ced897d"
+    },
+    "source": {
+      "files": 104,
+      "sha256": "607ca016468f696dfaa99db5002574e5454f2074681c3a1deeecbb32a7befd5a"
+    },
+    "var": {
+      "files": 3,
+      "sha256": "5b89c28872230c3723191df095d699f94ac97ff31015ec1b74f452df4a09a648"
+    },
+    "obs": {
+      "files": 9,
+      "sha256": "e4dd0d187b4d3b224f99ff0c84cb8409212a79d1d8032f160cd68649568fa27e"
+    }
+  },
+  "output_entry": "results/ga_pairing/20261104_metadata_label_audit/label_audit_summary.json",
+  "outputs": {
+    "results/ga_pairing/20261104_metadata_label_audit/blank_cells_marker_calls.csv": "fd72d703be304aab35ebcdd26527c32f7b7bafcf8de565fef4401944714e5972",
+    "results/ga_pairing/20261104_metadata_label_audit/cell_label_marker_support.csv": "dd1d377e9a1cbfe9877f3bd7c05b04ee7202fd8c24e93c64da694c5242c68297",
+    "results/ga_pairing/20261104_metadata_label_audit/identity_fingerprint_pairs.csv": "b594dd33adf684ec3c7cba5f2ba0b5b6cee1da818656fcf23c5125a30176d521",
+    "results/ga_pairing/20261104_metadata_label_audit/identity_fingerprint_sc.csv": "846bc6c852915020db2024f23177ec5c1027cda7abf715ff438a54addc083a99",
+    "results/ga_pairing/20261104_metadata_label_audit/identity_fingerprint_st.csv": "d1356caab3657eeae50e93707b3eeedc00317771f0ed8c7c39811f1c0e8da320",
+    "results/ga_pairing/20261104_metadata_label_audit/label_correspondence.csv": "6ccb73d840a05a686cfa6508e4a5f4a8984d680cb9ba610d5ff1ea82636a081c",
+    "results/ga_pairing/20261104_metadata_label_audit/public_samples_not_delivered.csv": "e499715151867ca8a2b0ec67aea0be6fdcc0744899505643a9e93f148cc642e8",
+    "results/ga_pairing/20261104_metadata_label_audit/reference_nonimmune_support.csv": "6d2fa81ac4aef020bc82ab1adb7a0d00d068b91827a68079d45dc969c1a4c86e",
+    "results/ga_pairing/20261104_metadata_label_audit/reference_sample_labels.csv": "74456be2a800a87579a9bfc468a5d03e31fe0c4f16615fb958fac885f9b5afc6",
+    "results/ga_pairing/20261104_metadata_label_audit/st_sample_labels.csv": "791985b1948cfc2dc50c2cbdb4273a5ac3d67a350e1163a8fef36dfbffe6d7c0",
+    "results/ga_pairing/20261104_metadata_label_audit/subtype_label_check.csv": "d4f0586484cfac10b2ac930f288edfa2c63ea781292babafb8a83c71b09bb3ed",
+    "results/ga_pairing/20261104_metadata_label_audit/label_audit_summary.json": "f906f575e0edf89a06876e82d62bb433fe592485a8bcf1cb02226d15a15b87ee"
+  },
+  "verification_scope": {
+    "reference_sample_labels": "all 15 collaborator fields of the 103 references compared with GEO SOFT (GSE176078, GSE278456, GSE210038, GSE189357), ArrayExpress SDRF (E-MTAB-13526), PubMed records and the cell counts of the H5AD files",
+    "st_sample_labels": "patient, tissue, platform and the statements in pairing_notes of the 39 ST compared with GEO SOFT (GSE189487, GSE210041, GSE276841), ArrayExpress SDRF (E-MTAB-13530), PubMed records and, for the Zenodo BRCA sections, the GEO record of the same patient",
+    "identity_from_expression": "sex genes and 7 germline on/off genes called from pseudobulk counts of 103 references and 39 ST; registered pairs tested for conflicts",
+    "cell_labels": "Level 1 completeness per reference and upstream lineage; correctness by a 16-panel marker check on every cell (read-only probe of the frozen H5AD inputs)",
+    "subtype_labels": "per reference, each label group compared with its sibling groups on its own marker set (T/NK, B/Plasma, myeloid, stromal, endothelial, glial families)",
+    "gene_labels": "symbol overlap between each ST cohort and its SC cohort, outdated symbols, stored identifiers (var columns)",
+    "delivered_sets_vs_public": "public tumour SC libraries and ST sections that are absent from the delivered 103 references / 39 ST"
+  },
+  "findings": {
+    "reference_fields_blank": 0,
+    "reference_patient_agrees": "97/103 exact, 6 alias forms of the same patient",
+    "reference_public_specimen_is_tumour": 103,
+    "reference_pmid_in_public_record": {
+      "E-MTAB-13526": null,
+      "GSE176078": true,
+      "GSE189357": true,
+      "GSE210038": true,
+      "GSE278456": true
+    },
+    "reference_cell_count_equals_h5ad": "10/103 (recorded total 1054419, H5AD total 1049602)",
+    "reference_cell_count_largest_excess": {
+      "sc_id": "E-MTAB-13526_P20_T1",
+      "recorded": 30766,
+      "h5ad": 26541
+    },
+    "glioma_group_recorded_vs_public": {
+      "recorded": {
+        "LGG": 33
+      },
+      "public": {
+        "Glioblastoma, IDH-WT": 21,
+        "Oligo, IDH-mutant & 1p/19q codel.": 6,
+        "Astrocytoma, IDH-mutant": 6
+      }
+    },
+    "lung_subtype_recorded_vs_public": {
+      "recorded": {
+        "NSCLC_NOS": 41
+      },
+      "public": {
+        "lung adenocarcinoma": 15,
+        "lung squamous cell carcinoma": 12,
+        "non-small cell lung cancer": 5,
+        "lung adenocarcinoma, IAC": 3,
+        "lung adenocarcinoma, MIA": 3,
+        "lung adenocarcinoma, AIS": 3
+      }
+    },
+    "fields_public_but_not_recorded": [
+      "FACS enrichment (E-MTAB-13526)",
+      "sex",
+      "histological diagnosis",
+      "grade / stage",
+      "prior treatment (GSE210038)",
+      "BRCA receptor subtype"
+    ],
+    "emtab_enrichment": {
+      "CD45+": 14,
+      "CD235a-": 13,
+      "CD45+ + MDSC": 4,
+      "MDSC": 1
+    },
+    "enrichment_vs_composition_mismatch": [
+      "E-MTAB-13526_P15_T2",
+      "E-MTAB-13526_P16_T2",
+      "E-MTAB-13526_P7_T1"
+    ],
+    "st_patient_agrees": 39,
+    "st_tissue_agrees": 39,
+    "st_expression_sex_vs_public": {
+      "agrees": 36,
+      "no_public_sex": 2,
+      "disagrees": 1
+    },
+    "st_pairing_note_statements_vs_public": {
+      "GSE189487": {
+        "agrees": 0,
+        "disagrees": 6
+      },
+      "GSE210041": {
+        "agrees": 2,
+        "disagrees": 0
+      },
+      "GSE276841": {
+        "agrees": 2,
+        "disagrees": 0
+      }
+    },
+    "st_pairing_note_pmid_vs_public": {
+      "GSE189487": {
+        "pmid": "35082377",
+        "check": "disagrees",
+        "title": "Focus on today's evidence while keeping an eye on the future: lessons derived from hypertension in women."
+      },
+      "GSE276841": {
+        "pmid": "39818911",
+        "check": "agrees",
+        "title": "Distinct myeloid-derived suppressor cell populations in human glioblastoma."
+      },
+      "zenodo.4739739": {
+        "pmid": "34493872",
+        "check": "agrees",
+        "title": "A single-cell and spatially resolved atlas of human breast cancers."
+      }
+    },
+    "st_chemistry_by_gene_set": {
+      "E-MTAB-13530": "poly-A whole transcriptome",
+      "GSE189487": "poly-A whole transcriptome",
+      "GSE210041": "FFPE probe set (Visium for FFPE)",
+      "GSE276841": "FFPE probe set (CytAssist)",
+      "zenodo.4739739": "poly-A whole transcriptome"
+    },
+    "public_samples_not_delivered": {
+      "st_sections": 15,
+      "st_tumour_sections": [
+        "P10_T2",
+        "P10_T3",
+        "P10_T4",
+        "P11_T1",
+        "P11_T2",
+        "P11_T3",
+        "P11_T4",
+        "P25_T1",
+        "P25_T2"
+      ],
+      "sc_tumour_libraries": [
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P11_T1",
+          "detail": "FACS CD45+"
+        },
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P12_T1",
+          "detail": "FACS CD45+"
+        },
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P14_T1",
+          "detail": "FACS CD45+"
+        },
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P17_T3",
+          "detail": "FACS CD235a-"
+        },
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P2_T1",
+          "detail": "FACS MDSC"
+        },
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P21_T2",
+          "detail": "FACS CD235a-"
+        },
+        {
+          "cohort": "GSE176078",
+          "public_id": "CID3941",
+          "detail": "ER+"
+        },
+        {
+          "cohort": "GSE176078",
+          "public_id": "CID3946",
+          "detail": "TNBC"
+        },
+        {
+          "cohort": "GSE176078",
+          "public_id": "CID4461",
+          "detail": "ER+"
+        },
+        {
+          "cohort": "GSE176078",
+          "public_id": "CID4465",
+          "detail": "TNBC"
+        }
+      ],
+      "sc_non_tumour_samples": 8,
+      "sc_tumour_library_of_patient_with_delivered_tumour_st": [
+        {
+          "cohort": "E-MTAB-13526",
+          "public_id": "P17_T3",
+          "detail": "FACS CD235a-"
+        },
+        {
+          "cohort": "GSE176078",
+          "public_id": "CID4465",
+          "detail": "TNBC"
+        }
+      ]
+    },
+    "registered_pairs_identity_conflicts": "0/19",
+    "non_matching_pairs_excluded_by_identity": {
+      "E-MTAB-13530": 0.587,
+      "GSE189487": 0.542,
+      "GSE210041": 0.25,
+      "GSE276841": 0.812,
+      "zenodo.4739739": 0.413
+    },
+    "sc_expression_sex_disagrees_with_public": [
+      "GBM030",
+      "GBM037"
+    ],
+    "cells": 1049602,
+    "blank_cells": 115941,
+    "blank_rate_by_cohort": {
+      "E-MTAB-13526": 0.13,
+      "GSE176078": 0.036,
+      "GSE189357": 0.1,
+      "GSE210038": 0.629,
+      "GSE278456": 0.056
+    },
+    "labelled_cells_marker_supported": "797069/818589 callable (97.4%)",
+    "label_groups_with_expected_lineage": "778/802",
+    "subtype_groups_passing_relative_check": "426/460",
+    "subtype_macro_vs_microglia": {
+      "references": 31,
+      "macro_higher_on_monocyte_genes": 28,
+      "note": "the pre-set Macro markers are shared with microglia; with CD163, LYZ and S100A8 the Macro group is the higher one in most references"
+    },
+    "subtype_nk": {
+      "groups": 92,
+      "cells": 51084,
+      "groups_cd3d_ge_30pct": 25,
+      "cells_in_those_groups": 19901,
+      "groups_klrf1_lt_10pct": 5,
+      "cells_in_klrf1_low_groups": 3828,
+      "note": "group-level detection rates; a high CD3D rate means the NK label holds many CD3+ cytotoxic T cells"
+    },
+    "subtype_failed_outside_macro_microglia": [
+      {
+        "sc_id": "E-MTAB-13526_P8_T1",
+        "level1": "T",
+        "n": 336,
+        "best_sibling": "NK"
+      },
+      {
+        "sc_id": "GSE176078_CID3948",
+        "level1": "T",
+        "n": 1254,
+        "best_sibling": "NK"
+      },
+      {
+        "sc_id": "GSE189357_GSM5699780",
+        "level1": "SMC",
+        "n": 52,
+        "best_sibling": "Fibroblast"
+      },
+      {
+        "sc_id": "GSE189357_GSM5699782",
+        "level1": "T",
+        "n": 2051,
+        "best_sibling": "NK"
+      },
+      {
+        "sc_id": "GSE210038_T1",
+        "level1": "Pericyte",
+        "n": 755,
+        "best_sibling": "SMC"
+      },
+      {
+        "sc_id": "GSE210038_T2",
+        "level1": "Pericyte",
+        "n": 358,
+        "best_sibling": "SMC"
+      },
+      {
+        "sc_id": "GSE210038_T5",
+        "level1": "Pericyte",
+        "n": 1660,
+        "best_sibling": "SMC"
+      },
+      {
+        "sc_id": "GSE278456_GSM8546887",
+        "level1": "SMC",
+        "n": 141,
+        "best_sibling": "Pericyte"
+      },
+      {
+        "sc_id": "GSE278456_GSM8546892",
+        "level1": "Pericyte",
+        "n": 108,
+        "best_sibling": "SMC"
+      }
+    ],
+    "kirc_lineages_without_any_label": [
+      "T",
+      "Epithelial (tumour)",
+      "Vascular EC"
+    ],
+    "weak_positive_reference": [
+      "E-MTAB-13526_P19_T2"
+    ],
+    "gene_names": {
+      "zenodo.4739739": {
+        "shared": 19581,
+        "st_reads_on_shared": 0.964,
+        "lineage_genes_absent_in_sc": []
+      },
+      "GSE276841": {
+        "shared": 17066,
+        "st_reads_on_shared": 0.987,
+        "lineage_genes_absent_in_sc": []
+      },
+      "GSE210041": {
+        "shared": 14811,
+        "st_reads_on_shared": 0.872,
+        "lineage_genes_absent_in_sc": [
+          "PECAM1",
+          "TRAC",
+          "JCHAIN",
+          "TPSB2",
+          "IGKC",
+          "IGHG1"
+        ]
+      },
+      "E-MTAB-13530": {
+        "shared": 27772,
+        "st_reads_on_shared": 0.985,
+        "lineage_genes_absent_in_sc": []
+      },
+      "GSE189487": {
+        "shared": 24166,
+        "st_reads_on_shared": 0.991,
+        "lineage_genes_absent_in_sc": []
+      }
+    },
+    "gene_identifiers": "only gene symbols are stored; no Ensembl identifiers, so symbols of different annotation versions cannot be matched from the files alone"
+  },
+  "validation": {
+    "tests": "/opt/miniconda3/envs/revise310/bin/python -m pytest tests/test_ga_label_audit.py tests/test_ga_label_variants.py -q -> 14 passed",
+    "probe_errors": "label_probe, var_probe, source_probe and obs_probe finished with 0 errors; every collected archive was checked by size and SHA256 before extraction",
+    "input_identity": "each probed H5AD was matched to the size/mtime identity frozen by the 2026-10-26 GA run before reading"
+  },
+  "not_verified": [
+    "subtype labels inside a lineage were checked only at group level (a label group against its sibling groups in the same reference), not cell by cell",
+    "pDC, squamous epithelium and hypoxic glioma cells are known weak points of the marker panels; discordant groups were read one by one",
+    "why the collaborator left KIRC T / Vascular EC / malignant cells blank is taken from their review_status and reason columns; the link to the outdated KIRC gene symbols is a hypothesis",
+    "the GBM030 / GBM037 sex disagreement is between the GEO Sex field and expression; which side is wrong was not resolved (the registered pair itself shows no identity conflict)",
+    "why recorded cell_count exceeds the H5AD cell count for 93 references was not traced",
+    "Zenodo record 4739739 was not downloaded; BRCA ST labels rest on sample identifiers, the GEO record of the same patient and the expression identity check",
+    "no label was corrected: source H5AD, collaborator metadata and frozen results were only read"
+  ],
+  "execution_disclosure": "the H5AD inputs exist only on qz, so the work that needs them was run there on notebook jyf-h800 without an explicit qz instruction in the request; no credential value appears in any script, prompt or reply; nothing was committed"
+}

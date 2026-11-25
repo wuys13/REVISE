@@ -1,0 +1,46 @@
+{
+  "task": "Re-rank saved GA scores without immune-only references in candidate pools (user request; no GA rerun)",
+  "checked_at": "2026-11-04T23:36:09.337983+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "rule": "labeled non-immune cells < 1% of GA-retained labeled cells; immune labels B, DC, Macro, Mast, NK, Plasma, T, Microglia",
+  "excluded": {
+    "E-MTAB-13526_P10_T1": 0.008,
+    "E-MTAB-13526_P13_T1": 0.0,
+    "E-MTAB-13526_P15_T1": 0.0,
+    "E-MTAB-13526_P15_T2": 0.0,
+    "E-MTAB-13526_P16_T1": 0.0,
+    "E-MTAB-13526_P16_T2": 0.0,
+    "E-MTAB-13526_P17_T1": 0.0,
+    "E-MTAB-13526_P18_T1": 0.0,
+    "E-MTAB-13526_P19_T1": 0.0,
+    "E-MTAB-13526_P1_T1": 0.0,
+    "E-MTAB-13526_P20_T1": 0.0015,
+    "E-MTAB-13526_P22_T2": 0.0024,
+    "E-MTAB-13526_P23_T2": 0.001,
+    "E-MTAB-13526_P24_T2": 0.0,
+    "E-MTAB-13526_P3_T1": 0.0,
+    "E-MTAB-13526_P4_T1": 0.0,
+    "E-MTAB-13526_P5_T1": 0.0027,
+    "E-MTAB-13526_P6_T1": 0.0,
+    "E-MTAB-13526_P8_T1": 0.0054,
+    "E-MTAB-13526_P9_T1": 0.0
+  },
+  "positives": "registered target unchanged; ST whose target is excluded become not evaluable (24 -> 16 ST)",
+  "inputs": {
+    "A/pair_results.csv": "476e1c28ae389b706bdffeeda7e8f35b55b85c4aa59a998165e0775349e4e8ae",
+    "B/pair_results.csv": "854afe25ce3131ec8e39a375ceb0d0081f72780cee8f4a1a840ebbb01d09be26",
+    "C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "reference_audit.csv": "ed6d84a84c91c6d80ec8d0ab9bc3dd96627b1e6229292962e91a0e35e51f3e0e"
+  },
+  "outputs": {
+    "exclude_immune_only.py": "0af41be992d49ffa1a0fc3b8bb72df76bc7d12ea45991f95ecb3395af312b54d",
+    "topk_before_after.csv": "1e23a4d7686842faacce422d5a20414c882ac169f18dbb97f54301b1afd6abb1",
+    "target_ranks.csv": "62f3a33ac91497e250c2b9ec1677d089d2c0f8bc5ac2e4bc36c7fb588692f5d5",
+    "excluded_references.json": "22ed688d4fddabca3c82fe3bf32e5076034deb2401c7ba3de7a9557aea0bd543"
+  },
+  "note": "on the same 16 ST, removing these candidates changes hits by 0-2; most of the rate change comes from the smaller denominator"
+}

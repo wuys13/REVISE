@@ -1,0 +1,79 @@
+{
+  "task": "Pre-registered held-out test of C absolute deviance per read as a GA pairing score",
+  "checked_at": "2026-11-04T22:47:54.722387+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "uncommitted",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_interpreter": "/opt/miniconda3/envs/revise310/bin/python (Python 3.10.20)",
+  "remote": {
+    "notebook": "jyf-h800",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+    "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+    "code_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-776dcee48dfc",
+    "source_full_run": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/full",
+    "output": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261104_fit_heldout/heldout",
+    "job_id": "20261104-062528-qrhdcl",
+    "workers": 12,
+    "threads": 4
+  },
+  "script_sha256": {
+    "ga_fit_pilot": "796d5790220664973bd8141baba339da9790204d47e764e377c5307fa782183a",
+    "deployed": "796d5790220664973bd8141baba339da9790204d47e764e377c5307fa782183a",
+    "evaluate_heldout": "e68da4c135902a045f8f16d815a5666aa7aed7db01a1201ec076ff5cd86a1a60"
+  },
+  "preregistration_sha256": "f0969f123bab1655529de303b6a42d184c58a70c018f0c7560de2131b048c91c",
+  "st": "11 evaluable LUNG ST not used in the pilot",
+  "counts": {
+    "variant": "C",
+    "pairs": 451,
+    "failed": 0
+  },
+  "tests": "17 passed locally (test_ga_fit_pilot.py incl. held-out disjointness, test_ga_pairing.py, test_ga_reference_update.py)",
+  "collection": {
+    "size": 92029895,
+    "sha256": "463e5f8cf11939aa791a84df3b7b2d00af40bfb0647631781e35b7ee1cba3ada"
+  },
+  "checks": {
+    "technical_gate": {
+      "pairs": 451,
+      "failed": 0,
+      "reproduction_max_abs_diff": 1.1102230246251565e-16,
+      "passed": true
+    },
+    "check1_reference_share": {
+      "value": 0.19,
+      "passed": true
+    },
+    "check2_reference_properties": {
+      "spearman_k": -0.606,
+      "spearman_max_rna": 0.278,
+      "passed": false
+    },
+    "check3_target_rank": {
+      "primary_within_sum": 17,
+      "best_concentration_within_sum": 18,
+      "passed": false
+    },
+    "chance": {
+      "all": {
+        "1": 0.27,
+        "3": 0.8,
+        "5": 1.34
+      },
+      "within": {
+        "1": 0.58,
+        "3": 1.75,
+        "5": 2.92
+      }
+    },
+    "all_checks_passed": false
+  },
+  "outcome": "failed the pre-registered rule: reference share passed (0.19) but Spearman with n_classes was -0.61 and within-cohort Top1+3+5 was 17 vs 18 for C Margin; absolute deviance not adopted",
+  "observation_not_preregistered": "several E-MTAB T1/T2 ST rank the other same-patient section reference above the registered one (P17, P19), with both metrics",
+  "outputs": {
+    "heldout_scores_summary.csv": "4919b1122ad8b1b9d785b742052719dfb5666c9bc7917e322ccbb368b6ababa9",
+    "heldout_target_ranks.csv": "85ba4c8e4bc7c4a7c05838ec737bf7e198375bb2161b4b1908551c741f425384",
+    "heldout_checks.json": "75e13999b93e371092c31fd9fc811a5c0997e47e9963d4ec2aaae811485cb7ef"
+  }
+}

@@ -1,0 +1,33 @@
+.................                                                        [100%]
+=============================== warnings summary ===============================
+../../../../opt/miniconda3/envs/revise310/lib/python3.10/site-packages/torch/cuda/__init__.py:64
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/torch/cuda/__init__.py:64: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+    import pynvml  # type: ignore[import]
+
+tests/test_tier1_metrics.py::test_long_table_has_every_metric_once_per_method
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/dask/dataframe/__init__.py:31: FutureWarning: The legacy Dask DataFrame implementation is deprecated and will be removed in a future version. Set the configuration option `dataframe.query-planning` to `True` or None to enable the new Dask Dataframe implementation and silence this warning.
+    warnings.warn(
+
+tests/test_tier1_metrics.py::test_long_table_has_every_metric_once_per_method
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/xarray_schema/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import DistributionNotFound, get_distribution
+
+tests/test_tier1_metrics.py::test_long_table_has_every_metric_once_per_method
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/anndata/utils.py:434: FutureWarning: Importing read_text from `anndata` is deprecated. Import anndata.io.read_text instead.
+    warnings.warn(msg, FutureWarning)
+
+tests/test_tier1_metrics.py::test_long_table_has_every_metric_once_per_method
+tests/test_tier1_metrics.py::test_long_table_has_every_metric_once_per_method
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_tier1_metrics.py::test_type_mean_has_no_within_type_program
+tests/test_tier1_metrics.py::test_type_mean_has_no_within_type_program
+tests/test_tier1_metrics.py::test_type_mean_has_no_within_type_program
+tests/test_tier1_metrics.py::test_type_mean_has_no_within_type_program
+tests/test_tier1_metrics.py::test_type_mean_has_no_within_type_program
+  /opt/miniconda3/envs/revise310/lib/python3.10/site-packages/scipy/sparse/_index.py:143: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+    self._set_arrayXarray(i, j, x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 11 warnings in 43.98s

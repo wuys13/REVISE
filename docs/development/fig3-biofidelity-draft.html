@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fig. 3 草稿：BioFidelity</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink2: #52514e;
+    --rule: #dddcd6;
+    --band: #f0efec;
+    --raw: #2a78d6;
+    --rev: #eb6834;
+    --ctl: #1baf7a;
+    --pos: #e34948;
+    --neg: #2a78d6;
+    --mid: #f0efec;
+    --note-bg: #fdf3d7;
+    --note-ink: #4d3a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #f0efec;
+      --ink2: #c3c2b7;
+      --rule: #3a3a37;
+      --band: #2a2a28;
+      --raw: #3987e5;
+      --rev: #d95926;
+      --ctl: #199e70;
+      --pos: #e66767;
+      --neg: #3987e5;
+      --mid: #383835;
+      --note-bg: #3a2f10;
+      --note-ink: #f3e3b0;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink2: #c3c2b7;
+    --rule: #3a3a37;
+    --band: #2a2a28;
+    --raw: #3987e5;
+    --rev: #d95926;
+    --ctl: #199e70;
+    --pos: #e66767;
+    --neg: #3987e5;
+    --mid: #383835;
+    --note-bg: #3a2f10;
+    --note-ink: #f3e3b0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 1140px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 22px; line-height: 1.3; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 17px; margin: 36px 0 10px; }
+  .lede { color: var(--ink2); margin: 0 0 16px; max-width: 70ch; }
+  .note {
+    background: var(--note-bg); color: var(--note-ink);
+    border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; max-width: 78ch;
+  }
+  .figure {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 8px; overflow-x: auto;
+  }
+  .figure svg { display: block; width: 100%; min-width: 860px; height: auto; }
+  svg text { font-family: "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+  svg .pl { font-size: 18px; font-weight: 700; }
+  svg .pt { font-size: 13px; fill: var(--ink2); }
+  svg .tt { font-size: 12.5px; font-weight: 600; }
+  svg .ts { font-size: 11px; fill: var(--ink2); }
+  svg .rl { font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
+  svg .ax { stroke: var(--ink2); stroke-width: 1; fill: none; }
+  svg .gr { stroke: var(--rule); stroke-width: 1; fill: none; }
+  svg .br { stroke: var(--ink2); stroke-width: 1; fill: none; }
+  svg .pair { stroke: var(--ink2); stroke-width: 1; opacity: .28; fill: none; }
+  svg .g-raw { fill: var(--raw); }
+  svg .g-rev { fill: var(--rev); }
+  svg .g-ctl { fill: var(--ctl); }
+  svg .cell { fill: var(--band); }
+  svg .inkf { fill: var(--ink); }
+  .caption { max-width: 86ch; }
+  .caption p { margin: 0 0 12px; }
+  .caption .zh { display: block; color: var(--ink2); font-size: 14px; }
+  .caption b.l { font-weight: 700; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; max-width: 900px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fig. 3 草稿：BioFidelity</h1>
+  <p class="lede">三层作行（Cellular、Spatial、Utility），每层回答同样三个问题：Raw 里看不到什么、重建后是否更好、是不是只是照搬参考。</p>
+  <p class="note">示意图：形状只表示呈现方式，不是结果。图中没有任何真实数值。caption 按预期结论的写法起草，结论要等数据确认。</p>
+
+  <div class="figure" id="fig"></div>
+
+  <h2>Caption（英文图注，附中文对照）</h2>
+  <div class="caption">
+    <p><b>Fig. 3 | REVISE improves the recovery of cellular, spatial and functional information in tumors across cancer types.</b>
+      <span class="zh">REVISE 在多癌种肿瘤组织中改善细胞、空间和功能信息的恢复。</span></p>
+    <p><b class="l">a</b>, Samples used for evaluation, grouped by cancer type and spatial transcriptomics technology class (iST, hST and sST). Numbers give samples that passed quality control and completed reconstruction. The key lists the three groups compared throughout and the three questions asked at each level.
+      <span class="zh">用于评估的样本，按癌种和技术类别分组。数字是通过质控并完成重建的样本数。右侧说明全图比较的三组和每层要回答的三个问题。</span></p>
+    <p><b class="l">b</b>, Expression of canonical marker gene sets across broad cell types in a representative sample before (Raw) and after reconstruction (REVISE). Dot size, fraction of expressing units; shade, mean expression.
+      <span class="zh">一个代表样本中，各大类细胞的经典 marker 基因集表达，重建前后并排。点的大小是表达比例，深浅是平均表达。</span></p>
+    <p><b class="l">c</b>, Target marker purity (TMP) and marker enrichment ratio (MER) for Raw, REVISE and a type-mean control, in which every reconstructed cell carries the mean reference profile of its cell type. Each point is one sample (macro-average over cell types); marker shape denotes technology; lines connect the same sample. <i>P</i> values, two-sided Wilcoxon signed-rank test, Raw versus REVISE.
+      <span class="zh">Raw、REVISE 和类型均值对照的 TMP 与 MER。对照是把每个重建细胞的表达换成其类型在参考中的均值。每个点是一个样本（对各细胞类型取平均），形状表示技术，连线是同一样本。P 值为 Raw 对 REVISE 的双侧 Wilcoxon 符号秩检验。</span></p>
+    <p><b class="l">d</b>, Spatial expression of a representative gene in the same tissue region for Raw and REVISE.
+      <span class="zh">同一组织区域内一个代表基因的空间表达，Raw 与 REVISE 并排。</span></p>
+    <p><b class="l">e</b>, Conditional Moran's <i>I</i> computed on same-cell-type neighbor pairs (MISC) and on different-cell-type neighbor pairs (MIDC); each point is the per-sample median across genes shared by Raw and REVISE. Groups, symbols and test as in <b>c</b>.
+      <span class="zh">只在同类型邻居对上计算的 Moran's I（MISC）和只在跨类型邻居对上计算的 Moran's I（MIDC）。每个点是一个样本在共同基因上的中位数。分组、符号和检验同 c。</span></p>
+    <p><b class="l">f</b>, Neighborhood enrichment between cell populations in a representative sample: broad cell types available in Raw (left) and subtypes resolved by REVISE (right).
+      <span class="zh">一个代表样本中细胞群之间的邻近富集：左边是 Raw 能分出的大类，右边是 REVISE 分出的亚型。</span></p>
+    <p><b class="l">g</b>, Downstream analyses per sample: fraction of subtype pairs with significant neighborhood enrichment; number of Hallmark programs with significant spatial autocorrelation; fraction of subtypes enriched in tumor, interface or normal regions; and number of significant ligand–receptor pairs between spatially adjacent cell types. Controls: subtype labels permuted within broad cell type (enrichment and region analyses), the type-mean control (programs) and permuted adjacency (ligand–receptor pairs). Open symbols, not available in Raw because subtype labels are absent.
+      <span class="zh">每个样本的四类下游分析：邻近富集显著的亚型对比例；有显著空间自相关的 Hallmark 程序数；在肿瘤、交界或正常区富集的亚型比例；空间相邻细胞类型之间显著的配体–受体对数。对照依次为：在大类内打乱亚型标签（富集和分区）、类型均值对照（程序）、打乱邻接关系（配体–受体）。空心符号表示 Raw 没有亚型标签，无法计算。</span></p>
+    <p><b class="l">h</b>, Median paired difference between REVISE and Raw for each metric and cancer type, oriented so that positive values indicate improvement. Bars, number of samples per cancer type.
+      <span class="zh">每个癌种、每个指标的 REVISE 与 Raw 配对差值的中位数，方向统一为正值表示改善。右侧条形是每个癌种的样本数。</span></p>
+  </div>
+
+  <h2>每个 panel 回答哪个问题</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>panel</th><th>层</th><th>回答的问题</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>a</td><td>—</td><td>不回答问题，交代数据</td><td>Atlas 在这里首次出现；同时给出三组和三个问题的图例。</td></tr>
+      <tr><td>b</td><td>Cellular</td><td>问题 1</td><td>实例：Raw 里 marker 信号跨类型混杂。</td></tr>
+      <tr><td>c</td><td>Cellular</td><td>问题 2、3</td><td>Raw 对 REVISE 是问题 2；REVISE 对对照是问题 3。</td></tr>
+      <tr><td>d</td><td>Spatial</td><td>问题 1</td><td>实例：Raw 里基因的空间图样被噪声盖住。</td></tr>
+      <tr><td>e</td><td>Spatial</td><td>问题 2、3</td><td>对照的 MISC 天然偏高，在这里是参考线，不是下限。</td></tr>
+      <tr><td>f</td><td>Utility</td><td>问题 1</td><td>实例：Raw 只有大类之间的关系，亚型之间的关系看不到。</td></tr>
+      <tr><td>g</td><td>Utility</td><td>问题 1、2、3</td><td>空心符号对应问题 1；其余同 c。</td></tr>
+      <tr><td>h</td><td>全部</td><td>问题 2 的汇总</td><td>看改善是否在各癌种一致。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</main>
+
+<script>
+(function () {
+  const W = 1100, H = 1236;
+  const out = [];
+  const add = s => out.push(s);
+  const f1 = v => (Math.round(v * 10) / 10);
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const T = (x, y, s, cls, extra) => add(`<text x="${f1(x)}" y="${f1(y)}" class="${cls || 'ts'}" ${extra || ''}>${s}</text>`);
+  function mark(x, y, tech, cls, hollow) {
+    const st = hollow
+      ? `fill="none" stroke="var(--ink2)" stroke-width="1.3"`
+      : `class="${cls}" stroke="var(--surface)" stroke-width="1"`;
+    x = f1(x); y = f1(y);
+    if (tech === 0) return `<circle cx="${x}" cy="${y}" r="4" ${st}/>`;
+    if (tech === 1) return `<rect x="${f1(x - 3.6)}" y="${f1(y - 3.6)}" width="7.2" height="7.2" ${st}/>`;
+    return `<path d="M${x},${f1(y - 4.6)} L${f1(x + 4.4)},${f1(y + 3.4)} L${f1(x - 4.4)},${f1(y + 3.4)} Z" ${st}/>`;
+  }
+  // diverging cell: neutral base plus a warm or cool overlay
+  function divCell(x, y, w, h, v) {
+    add(`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="2" fill="var(--mid)"/>`);
+    add(`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="2" fill="var(--${v >= 0 ? 'pos' : 'neg'})" opacity="${f1(Math.min(1, Math.abs(v)) * 0.9)}"/>`);
+  }
+  function divLegend(x, y, left, right) {
+    const n = 9, cw = 14;
+    for (let i = 0; i < n; i++) divCell(x + i * cw, y, cw - 1, 9, (i - 4) / 4);
+    T(x, y + 23, left, 'ts');
+    T(x + n * cw, y + 23, right, 'ts', 'text-anchor="end"');
+  }
+
+  // ---------- panel a ----------
+  const X0 = 52;
+  T(X0, 28, 'a', 'pl');
+  T(X0 + 20, 28, 'Atlas evaluation set', 'pt');
+  const cancers = ['CRC', 'LUNG', 'BRCA', 'KIRC', 'LGG', '…', 'Total'];
+  const techs = ['iST', 'hST', 'sST'];
+  const ax = X0 + 60, ay = 66, cw = 50, ch = 28;
+  cancers.forEach((c, j) => T(ax + j * cw + (j === 6 ? 10 : 0) + 23, ay - 10, c, 'ts', 'text-anchor="middle"'));
+  techs.forEach((t, i) => {
+    T(ax - 12, ay + i * ch + 17, t, 'tt', 'text-anchor="end"');
+    cancers.forEach((c, j) => {
+      const x = ax + j * cw + (j === 6 ? 10 : 0);
+      add(`<rect x="${x}" y="${ay + i * ch}" width="46" height="24" rx="3" class="cell"/>`);
+      T(x + 23, ay + i * ch + 16, 'n', 'ts', 'text-anchor="middle" font-style="italic"');
+    });
+  });
+  T(ax, ay + 3 * ch + 18, 'n, samples with completed reconstruction', 'ts');
+  T(ax, ay + 3 * ch + 36, 'columns, cancer types; rows, technology classes', 'ts');
+
+  // key
+  const kx = 560, ky = 14, kw = 524, kh = 188;
+  add(`<rect x="${kx}" y="${ky}" width="${kw}" height="${kh}" rx="8" fill="none" stroke="var(--rule)"/>`);
+  T(kx + 16, ky + 27, 'Groups', 'tt');
+  [['Raw', 'g-raw'], ['REVISE', 'g-rev'], ['Control (Ctrl)', 'g-ctl']].forEach((g, i) => {
+    const x = kx + 110 + i * 105;
+    add(mark(x, ky + 23, 0, g[1]));
+    T(x + 10, ky + 27, g[0], 'ts');
+  });
+  T(kx + 16, ky + 52, 'Technology', 'tt');
+  techs.forEach((t, i) => {
+    const x = kx + 110 + i * 105;
+    add(mark(x, ky + 48, i, 'inkf'));
+    T(x + 10, ky + 52, t, 'ts');
+  });
+  add(`<line x1="${kx + 16}" y1="${ky + 66}" x2="${kx + kw - 16}" y2="${ky + 66}" class="gr"/>`);
+  [
+    ['Q1', 'What is hidden in Raw?', 'examples in b, d, f'],
+    ['Q2', 'Does reconstruction improve it?', 'Raw vs REVISE in c, e, g'],
+    ['Q3', 'Is it more than the reference alone?', 'REVISE vs Ctrl in c, e, g']
+  ].forEach((q, i) => {
+    const y = ky + 90 + i * 24;
+    T(kx + 16, y, q[0], 'tt');
+    T(kx + 46, y, q[1], 'ts', 'style="font-size:12.5px;fill:var(--ink)"');
+    T(kx + 300, y, q[2], 'ts');
+  });
+  T(kx + 16, ky + 172, 'Lines connect the same sample. Open symbols, not available in Raw.', 'ts');
+
+  // ---------- rows ----------
+  const rows = [
+    { y: 232, label: 'Cellular fidelity' },
+    { y: 494, label: 'Spatial fidelity' },
+    { y: 756, label: 'Biological utility' }
+  ];
+  const RH = 246;
+  rows.forEach(r => {
+    add(`<line x1="14" y1="${r.y - 9}" x2="${W - 14}" y2="${r.y - 9}" class="gr"/>`);
+    add(`<rect x="14" y="${r.y}" width="26" height="${RH - 18}" rx="5" class="cell"/>`);
+    T(0, 0, r.label, 'rl', `text-anchor="middle" transform="translate(31.5,${r.y + (RH - 18) / 2}) rotate(-90)"`);
+  });
+
+  // quantitative subplot
+  function quant(x, y, w, h, o) {
+    const r = rng(o.seed), padL = 26, padT = 44, padB = 22;
+    const px = x + padL, pw = w - padL - 4, top = y + padT, base = y + h - padB, ph = base - top;
+    const cols = [px + pw / 6, px + pw / 2, px + pw * 5 / 6];
+    add(`<text x="${x}" y="${y + 12}"><tspan class="tt">${o.title}</tspan>${o.note ? `<tspan class="ts" dx="7">${o.note}</tspan>` : ''}</text>`);
+    const yb = y + 32;
+    add(`<path d="M${f1(cols[0])},${yb + 5} V${yb} H${f1(cols[1] - 5)} V${yb + 5}" class="br"/>`);
+    add(`<path d="M${f1(cols[1] + 5)},${yb + 5} V${yb} H${f1(cols[2])} V${yb + 5}" class="br"/>`);
+    T((cols[0] + cols[1] - 5) / 2, yb - 4, 'Q2', 'ts', 'text-anchor="middle"');
+    T((cols[1] + 5 + cols[2]) / 2, yb - 4, 'Q3', 'ts', 'text-anchor="middle"');
+    [1 / 3, 2 / 3].forEach(g => add(`<line x1="${f1(px)}" y1="${f1(base - g * ph)}" x2="${f1(px + pw)}" y2="${f1(base - g * ph)}" class="gr"/>`));
+    add(`<path d="M${f1(px)},${f1(top - 2)} V${f1(base)} H${f1(px + pw)}" class="ax"/>`);
+    T(0, 0, o.ylab, 'ts', `text-anchor="middle" transform="translate(${f1(x + 11)},${f1(top + ph / 2)}) rotate(-90)"`);
+    ['Raw', 'REVISE', 'Ctrl'].forEach((g, i) => T(cols[i], base + 15, g, 'ts', 'text-anchor="middle"'));
+    const jit = Math.min(10, pw / 12), lines = [], marks = [];
+    let hasNA = false;
+    for (let i = 0; i < 18; i++) {
+      const tech = i % 3, s = r();
+      const val = k => o[k][0] + (o[k][1] - o[k][0]) * (0.6 * s + 0.4 * r());
+      const xs = cols.map(c => c + (r() - 0.5) * 2 * jit);
+      const yRev = base - val('rev') * ph, yCtl = base - val('ctl') * ph;
+      if (o.naRaw && tech !== 0) {
+        hasNA = true;
+        marks.push(mark(xs[0], base - 8 - r() * 6, tech, '', true));
+        val('raw');
+      } else {
+        const yRaw = base - val('raw') * ph;
+        lines.push(`<line x1="${f1(xs[0])}" y1="${f1(yRaw)}" x2="${f1(xs[1])}" y2="${f1(yRev)}" class="pair"/>`);
+        marks.push(mark(xs[0], yRaw, tech, 'g-raw'));
+      }
+      marks.push(mark(xs[1], yRev, tech, 'g-rev'));
+      marks.push(mark(xs[2], yCtl, tech, 'g-ctl'));
+    }
+    lines.forEach(add); marks.forEach(add);
+    if (hasNA) T(cols[0], base - 21, 'n/a', 'ts', 'text-anchor="middle"');
+  }
+
+  const EX = X0 + 8, QX = 506;
+
+  // ---------- row 1: b, c ----------
+  (function () {
+    const y = rows[0].y, r = rng(11);
+    T(EX, y + 16, 'b', 'pl');
+    T(EX + 20, y + 16, 'Marker expression, representative sample', 'pt');
+    const types = ['T', 'B', 'Myeloid', 'Fibro', 'Endo', 'Epi'], cs = 20;
+    const my = y + 48;
+    [['Raw', EX + 70, false], ['REVISE', EX + 262, true]].forEach(m => {
+      const mx = m[1];
+      T(mx + 60, my - 12, m[0], 'tt', 'text-anchor="middle"');
+      add(`<rect x="${mx - 4}" y="${my - 4}" width="128" height="128" rx="4" fill="none" stroke="var(--rule)"/>`);
+      types.forEach((t, i) => {
+        if (!m[2]) T(mx - 12, my + i * cs + 14, t, 'ts', 'text-anchor="end"');
+        T(0, 0, t, 'ts', `text-anchor="end" transform="translate(${mx + i * cs + 13},${my + 136}) rotate(-45)"`);
+        types.forEach((u, j) => {
+          let rad, op;
+          if (i === j) { rad = m[2] ? 7.6 : 5.8; op = m[2] ? 0.92 : 0.6; }
+          else { rad = m[2] ? 0.8 + r() * 1.4 : 2 + r() * 3.6; op = m[2] ? 0.2 : 0.2 + r() * 0.35; }
+          add(`<circle cx="${mx + j * cs + 10}" cy="${my + i * cs + 10}" r="${f1(rad)}" class="inkf" opacity="${f1(op)}"/>`);
+        });
+      });
+    });
+    T(EX + 70, y + 240, 'rows, cell types; columns, marker gene sets', 'ts');
+
+    T(QX, y + 16, 'c', 'pl');
+    T(QX + 20, y + 16, 'Marker purity across samples', 'pt');
+    quant(QX + 8, y + 34, 270, 204, { title: 'TMP', note: 'higher = purer', ylab: 'on-target marker fraction', seed: 3,
+      raw: [0.22, 0.58], rev: [0.6, 0.9], ctl: [0.68, 0.96] });
+    quant(QX + 304, y + 34, 270, 204, { title: 'MER', note: 'higher = purer', ylab: 'on / off-target ratio (log)', seed: 5,
+      raw: [0.15, 0.5], rev: [0.52, 0.88], ctl: [0.62, 0.96] });
+  })();
+
+  // ---------- row 2: d, e ----------
+  (function () {
+    const y = rows[1].y;
+    T(EX, y + 16, 'd', 'pl');
+    T(EX + 20, y + 16, 'Spatial expression, representative gene', 'pt');
+    const field = (u, v) => Math.min(1, 0.95 * Math.exp(-((u - 52) ** 2 + (v - 48) ** 2) / 1500) + 0.75 * Math.exp(-((u - 122) ** 2 + (v - 104) ** 2) / 900));
+    [['Raw', EX + 26, 0], ['REVISE', EX + 222, 1]].forEach(m => {
+      const mx = m[1], my = y + 52, r = rng(29);
+      T(mx + 84, my - 10, m[0], 'tt', 'text-anchor="middle"');
+      for (let gy = 0, row = 0; gy <= 150; gy += 8.2, row++) {
+        for (let gx = (row % 2) * 4.7; gx <= 170; gx += 9.4) {
+          const th = Math.atan2(gy - 75, gx - 85);
+          const rr = 1 + 0.1 * Math.sin(3 * th + 0.6) + 0.05 * Math.cos(5 * th);
+          const d = ((gx - 85) / (82 * rr)) ** 2 + ((gy - 75) / (70 * rr)) ** 2;
+          const n1 = r(), n2 = r();
+          if (d > 1) continue;
+          const fv = field(gx, gy);
+          let v = m[2] ? fv + (n1 - 0.5) * 0.12 : (n2 < 0.4 ? 0 : fv + (n1 - 0.5) * 0.9);
+          v = Math.max(0, Math.min(1, v));
+          add(`<circle cx="${f1(mx + gx)}" cy="${f1(my + gy)}" r="3.4" class="inkf" opacity="${f1(0.07 + 0.86 * v)}"/>`);
+        }
+      }
+    });
+    add(`<line x1="${EX + 26}" y1="${y + 222}" x2="${EX + 66}" y2="${y + 222}" class="ax" stroke-width="2"/>`);
+    T(EX + 74, y + 226, 'scale bar; shade, expression of gene X', 'ts');
+
+    T(QX, y + 16, 'e', 'pl');
+    T(QX + 20, y + 16, 'Conditional spatial autocorrelation across samples', 'pt');
+    quant(QX + 8, y + 34, 270, 204, { title: 'MISC', note: 'higher = more continuous', ylab: "Moran's I, same-type pairs", seed: 7,
+      raw: [0.12, 0.42], rev: [0.4, 0.7], ctl: [0.72, 0.96] });
+    quant(QX + 304, y + 34, 270, 204, { title: 'MIDC', note: 'lower = less mixing', ylab: "Moran's I, cross-type pairs", seed: 9,
+      raw: [0.48, 0.88], rev: [0.22, 0.52], ctl: [0.04, 0.24] });
+  })();
+
+  // ---------- row 3: f, g ----------
+  (function () {
+    const y = rows[2].y, r = rng(41);
+    T(EX, y + 16, 'f', 'pl');
+    T(EX + 20, y + 16, 'Neighborhood enrichment, representative sample', 'pt');
+    const broad = ['T', 'Myeloid', 'Fibro', 'Epi'];
+    const B = [[0.8, 0.5, -0.2, -0.6], [0.5, 0.7, 0.2, -0.4], [-0.2, 0.2, 0.8, -0.1], [-0.6, -0.4, -0.1, 0.9]];
+    const my = y + 70;
+    // Raw: broad types
+    const bx = EX + 62, bc = 30;
+    T(bx + 60, my - 22, 'Raw: broad types', 'tt', 'text-anchor="middle"');
+    broad.forEach((t, i) => {
+      T(bx - 8, my + i * bc + 19, t, 'ts', 'text-anchor="end"');
+      broad.forEach((u, j) => divCell(bx + j * bc, my + i * bc, bc - 2, bc - 2, B[i][j]));
+    });
+    // REVISE: subtypes
+    const sizes = [3, 3, 2, 2], sc = 14, sx = EX + 236;
+    const owner = []; sizes.forEach((n, b) => { for (let k = 0; k < n; k++) owner.push(b); });
+    const N = owner.length, S = [];
+    for (let i = 0; i < N; i++) { S.push([]); for (let j = 0; j < N; j++) S[i].push(0); }
+    for (let i = 0; i < N; i++) for (let j = i; j < N; j++) {
+      let v = i === j ? 0.9 : B[owner[i]][owner[j]] * 0.45 + (r() - 0.5) * 1.5;
+      v = Math.max(-1, Math.min(1, v)); S[i][j] = v; S[j][i] = v;
+    }
+    T(sx + 70, my - 22, 'REVISE: subtypes', 'tt', 'text-anchor="middle"');
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) divCell(sx + j * sc, my + i * sc, sc - 1.5, sc - 1.5, S[i][j]);
+    let off = 0;
+    sizes.forEach((n, b) => {
+      const a = sx + off * sc, e = sx + (off + n) * sc - 2;
+      add(`<path d="M${a},${my - 4} V${my - 8} H${e} V${my - 4}" class="br"/>`);
+      const ya = my + off * sc, ye = my + (off + n) * sc - 2;
+      add(`<path d="M${sx - 4},${ya} H${sx - 8} V${ye} H${sx - 4}" class="br"/>`);
+      T(sx + N * sc + 8, (ya + ye) / 2 + 4, broad[b], 'ts');
+      off += n;
+    });
+    divLegend(EX + 62, y + 214, 'depleted', 'enriched');
+
+    T(QX, y + 16, 'g', 'pl');
+    T(QX + 20, y + 16, 'Downstream analyses across samples', 'pt');
+    const gw = 140;
+    quant(QX + 4, y + 34, gw, 204, { title: 'Spatial enrichment', ylab: 'significant subtype pairs (fraction)', seed: 13, naRaw: true,
+      raw: [0.26, 0.44], rev: [0.5, 0.86], ctl: [0.02, 0.16] });
+    quant(QX + 4 + 148, y + 34, gw, 204, { title: 'Functional programs', ylab: 'spatially structured programs (n)', seed: 15,
+      raw: [0.1, 0.45], rev: [0.46, 0.9], ctl: [0.2, 0.52] });
+    quant(QX + 4 + 296, y + 34, gw, 204, { title: 'Region-specific states', ylab: 'region-enriched subtypes (fraction)', seed: 17, naRaw: true,
+      raw: [0.26, 0.42], rev: [0.48, 0.8], ctl: [0.02, 0.14] });
+    quant(QX + 4 + 444, y + 34, gw, 204, { title: 'Ligand–receptor pairs', ylab: 'significant L–R pairs (n)', seed: 19,
+      raw: [0.1, 0.4], rev: [0.42, 0.86], ctl: [0.1, 0.36] });
+  })();
+
+  // ---------- panel h ----------
+  (function () {
+    const y = 1018, r = rng(57);
+    add(`<line x1="14" y1="${y - 9}" x2="${W - 14}" y2="${y - 9}" class="gr"/>`);
+    T(X0, y + 16, 'h', 'pl');
+    T(X0 + 20, y + 16, 'Summary by cancer type', 'pt');
+    const metrics = ['TMP', 'MER', 'MISC', 'MIDC', 'Enrich.', 'Programs', 'Region', 'L–R'];
+    const layers = [['Cellular', 0, 2], ['Spatial', 2, 4], ['Utility', 4, 8]];
+    const hx = X0 + 108, hy = y + 66, cw2 = 58, ch2 = 22;
+    layers.forEach(l => {
+      const a = hx + l[1] * cw2, e = hx + l[2] * cw2 - 4;
+      add(`<path d="M${a},${hy - 22} V${hy - 26} H${e} V${hy - 22}" class="br"/>`);
+      T((a + e) / 2, hy - 31, l[0], 'tt', 'text-anchor="middle"');
+    });
+    metrics.forEach((m, j) => T(hx + j * cw2 + 27, hy - 7, m, 'ts', 'text-anchor="middle"'));
+    const cs = ['CRC', 'LUNG', 'BRCA', 'KIRC', 'LGG'];
+    const nx = hx + metrics.length * cw2 + 26;
+    T(nx, hy - 7, 'samples (n)', 'ts');
+    cs.forEach((c, i) => {
+      T(hx - 10, hy + i * ch2 + 15, c, 'ts', 'text-anchor="end"');
+      metrics.forEach((m, j) => divCell(hx + j * cw2, hy + i * ch2, cw2 - 4, ch2 - 3, (r() - 0.28) * 1.5));
+      add(`<rect x="${nx}" y="${hy + i * ch2 + 3}" width="${f1(22 + r() * 90)}" height="${ch2 - 9}" rx="2" class="inkf" opacity="0.55"/>`);
+    });
+    T(hx - 10, hy + cs.length * ch2 + 13, '…', 'ts', 'text-anchor="end"');
+    const lx = nx + 170;
+    T(lx, hy + 8, 'median paired difference', 'tt');
+    T(lx, hy + 24, 'REVISE − Raw, oriented so that', 'ts');
+    T(lx, hy + 39, 'positive = improvement', 'ts');
+    divLegend(lx, hy + 54, 'worse', 'better');
+  })();
+
+  document.getElementById('fig').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fig. 3 草稿版式：a Atlas 评估集；b–c Cellular；d–e Spatial；f–g Utility；h 按癌种汇总">${out.join('')}</svg>`;
+})();
+</script>
+</body>
+</html>

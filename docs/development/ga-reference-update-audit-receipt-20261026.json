@@ -1,0 +1,107 @@
+{
+  "status": "audit_complete_awaiting_user_release",
+  "created_at": "2026-10-26T12:51:27.056174+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "execution_location": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "remote_interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "remote_host": "jyf-h800--44da0285fad5-b3czq33ept",
+  "remote_job": {
+    "job_id": "20261026-123616-s6vhqg",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5"
+  },
+  "inputs": {
+    "results/reference_annotation_audit/20261026_update/audit_inputs.json": "ad3017412c3659718ca72d5d1c7457da8921c4fd80e0a786ee1782d666b8b6a1",
+    "results/reference_annotation_audit/20261026_update/inventory.json": "c8d7319bf35b5213e8610b9b225fcd3bcfde60250115ad26bb8c7fb909e6d649",
+    "results/reference_annotation_audit/20261026_update/evidence.json": "819403b22a1b9e8dbd41685c401240c79856c38e776a24b4bdeada54debc583f",
+    "results/reference_annotation_audit/20261026_update/focused_evidence.json": "2956b33188217ffee9172998277365776c7aa2745bdf6736a3b228917d93f1cb",
+    "results/reference_annotation_audit/20261026_update/release_summaries.json": "4d5bb50cc49ed03191aefb9fe3d9a1b4f77279e871f45e9092e9f9682517c333",
+    "results/cnwtb_pairing_audit/20261018/row_audit.csv": "a2ba6c73f16811333d5d7254a454c1cdb1b18b6e1c1e8d5aa07e8ac86ca5c053",
+    "results/cnwtb_pairing_audit/20261018/remote_evidence.json": "1e03246cc037b739b1e3c049548d00440f5853a018ef1b63e3f371c07cc989be"
+  },
+  "scripts": {
+    "probe_remote.py": "4f9b0f8fb2ad2ac562c2ddc4e325256d13c770d23df7f8f918e46ec7d18c4f2e",
+    "build_report.py": "ba275f89b1ac63f8f56cedec70b2c97d2a2d8f83c81def29fcc7f95f3609300c",
+    "probe_template.py": "452e9df129f67ef668c4893cb2eee30611a14e7788648bfb0c7aad0431fda8a5",
+    "remote_access.py": "2dfed61f1d749a2e87c87e31a834ea7d8e819680b004898917cb9b1f4e37fbc8",
+    "focused_template.py": "c47c0f5cedfe9e6817d77626410f2ed4eb930f52cccedcb8f145aa58a4669ad0",
+    "focused_remote.py": "47b1959a396ff3a96c402e6b33f7606ecb9dbe936116254901cadcc96cdfdbe7"
+  },
+  "delivery_fingerprints": {
+    "delivered_reference_h5ad_meta.csv": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/delivered_reference_h5ad_meta.csv",
+      "size": 474331,
+      "mtime_ns": 1792874613000000000,
+      "sha256": "b6b3d6c721990cdb2937997ecc63794795212933580e73494026a6b17cfb2ba4",
+      "unchanged_after_probe": true
+    },
+    "index_manifest.json": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/index_manifest.json",
+      "size": 19603,
+      "mtime_ns": 1792874613000000000,
+      "sha256": "2ba0d4315e96a4cdcb9480c46b383d67b32cf8cde93128c8619a13d27ccceee7",
+      "unchanged_after_probe": true
+    },
+    "README.md": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/README.md",
+      "size": 443,
+      "mtime_ns": 1792942545000000000,
+      "sha256": "23dab792a63726d2652f95440e4320d20502d7b783009c310cf71bd198e6dd10",
+      "unchanged_after_probe": true
+    },
+    "cancer_catalog.tsv": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cancer_catalog.tsv",
+      "size": 10380,
+      "mtime_ns": 1792874613000000000,
+      "sha256": "f0f6db55b271cf468a77c44f81433c2a48e4bf5c1ae7b2933e167bd83b4b2b29",
+      "unchanged_after_probe": true
+    },
+    "pancancer_summary.json": {
+      "path": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/pancancer_summary.json",
+      "size": 2005,
+      "mtime_ns": 1792874613000000000,
+      "sha256": "5835e5a6b49d58253f7637b58bbff097dd2ba5a2678dadc78a72ecba6d4de942",
+      "unchanged_after_probe": true
+    }
+  },
+  "counts": {
+    "old_references": 131,
+    "current_related_references": 103,
+    "unchanged_paths": 70,
+    "relocated": 2,
+    "missing_old_references": 59,
+    "new_candidates": 31,
+    "readable_references": 103,
+    "engineering_usable_references": 103,
+    "registered_st": 39,
+    "proposed_evaluable_st": 24,
+    "missing_registered_targets": 15,
+    "st_readable": 39,
+    "st_same_historical_identity": 39,
+    "h5ad_cells": 1049602,
+    "unlabeled_cells": 115941,
+    "unknown_cells": 0,
+    "retained_label_cells": 933661,
+    "planned_pairs_per_setting": 843,
+    "source_identity_status": {
+      "accepted_unproven": 103
+    },
+    "primary_final_mismatch_files": 0
+  },
+  "ga_started": false,
+  "source_modified": false,
+  "validation_scope": "metadata, axis hashes, reviewed label alias equality, bounded X samples, QC receipts, saved pairing source evidence; no new biological accuracy or genotype validation",
+  "output_entry": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/reference_annotation_audit/20261026_update/report.html",
+  "outputs": {
+    "report.html": "0c533a96d8e615aa13c78f6b2970b00984bdf884eae13ad471281c61dc86653e",
+    "report.md": "923e32f8ea078b8654f78515d09c01951845afcfb1f7ceab4c5bf3a01cdddbd8",
+    "reference_audit.csv": "ed6d84a84c91c6d80ec8d0ab9bc3dd96627b1e6229292962e91a0e35e51f3e0e",
+    "pairing_audit.csv": "7937d921b37e7786be23a966837dcd1a16c896e4b37ed58b3b2dd78c71ecef7a",
+    "candidate_pairs.csv": "c3047e1da0b369be99dca883e05361a3dec6e550ee849ab71792ce3b0016b4ad",
+    "missing_old_references.csv": "3a76ac0cd939ec0ecbd1f9a4d0e320848152c42ee8033fc470d3c3ac1a415043",
+    "summary.json": "1f04f93684485fdf38fc1cf47bfe77ef6ef7ea2bc8a3801beb32e7e762c3dcb7",
+    "validation.json": "612486262d9c816a7d2cecfc426aefee521c59ec00aaee97b047fbb27294ffd5"
+  },
+  "validation_file": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/reference_annotation_audit/20261026_update/validation.json",
+  "output_sha256_verified": true
+}

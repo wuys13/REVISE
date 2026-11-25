@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install constrained test dependencies
+        run: >-
+          python -m pip install
+          -c constraints/python-${{ matrix.python-version }}.txt
+          ".[dev]"
+      - name: Run tests
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: python -m pytest -p no:capture -q --ignore=tests/integration
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install build and distribution test dependencies
+        run: >-
+          python -m pip install
+          -c constraints/python-3.11.txt
+          build pytest
+      - name: Build wheel and source distribution
+        run: python -m build --outdir "${RUNNER_TEMP}/candidate"
+      - name: Test distribution contents and clean installation
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+          REVISE_DIST_DIR: ${{ runner.temp }}/candidate
+          REVISE_CLEAN_INSTALL: "1"
+        run: >-
+          python -m pytest -p no:capture -q
+          tests/integration/distribution/test_artifacts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-dist
+          path: ${{ runner.temp }}/candidate/*
+          if-no-files-found: error
+
+  installed-cli:
+    needs: package
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-dist
+          path: ${{ runner.temp }}/candidate
+      - name: Locate and install exact candidate wheel
+        shell: bash
+        run: |
+          wheels=("${RUNNER_TEMP}"/candidate/revise_svc-*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python -m pip install \
+            -c constraints/python-${{ matrix.python-version }}.txt \
+            pytest \
+            "${wheels[0]}"
+          echo "REVISE_WHEEL=${wheels[0]}" >> "${GITHUB_ENV}"
+      - name: Test installed reconstruction CLI
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: >-
+          python -m pytest -p no:capture -q
+          tests/integration/application/test_installed_cli.py
+
+  docs:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install documentation dependencies
+        run: python -m pip install -r docs/requirements.txt
+      - name: Build documentation with warnings as errors
+        run: sphinx-build -W --keep-going -b html docs "${RUNNER_TEMP}/docs-html"
+
+  tacco-smoke:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-dist
+          path: ${{ runner.temp }}/candidate
+      - name: Create isolated candidate wheel environment
+        run: |
+          wheels=("${RUNNER_TEMP}"/candidate/revise_svc-*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python -m venv "${RUNNER_TEMP}/candidate-venv"
+          "${RUNNER_TEMP}/candidate-venv/bin/python" -m pip install \
+            -c constraints/python-3.11.txt \
+            pytest \
+            POT==0.9.5 tacco==0.5.0 \
+            "${wheels[0]}"
+      - name: Copy solver smoke tests outside checkout
+        run: |
+          smoke_root="${RUNNER_TEMP}/wheel-smoke-tests/tests/integration/solvers"
+          mkdir -p "${smoke_root}"
+          cp tests/integration/solvers/conftest.py "${smoke_root}/"
+          cp tests/integration/solvers/test_tacco_solver_smoke.py "${smoke_root}/"
+          cp tests/integration/solvers/test_local_refinement_solver_smoke.py "${smoke_root}/"
+      - name: Verify candidate wheel import outside checkout
+        working-directory: ${{ runner.temp }}
+        run: >-
+          "${RUNNER_TEMP}/candidate-venv/bin/python" -c
+          "import os, pathlib, revise;
+          source = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve();
+          installed = pathlib.Path(revise.__file__).resolve();
+          assert not installed.is_relative_to(source), (installed, source)"
+      - name: Run TACCO solver smoke
+        working-directory: ${{ runner.temp }}
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+          REVISE_EXPECT_INSTALLED_PREFIX: ${{ runner.temp }}/candidate-venv
+        run: >-
+          "${RUNNER_TEMP}/candidate-venv/bin/python" -m pytest
+          -p no:capture --import-mode=importlib -q
+          "${RUNNER_TEMP}/wheel-smoke-tests/tests/integration/solvers"

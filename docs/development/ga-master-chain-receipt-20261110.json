@@ -1,0 +1,516 @@
+{
+  "task": "Re-evaluate GA TopK (A/B/C, no GA rerun) and the method 2 + 3 reference selection with our pairing chain on top of the collaborator master metadata: master fetched read-only from qz at run time, immune-only exclusion and the E-MTAB CD235a- redirect recomputed in memory, evaluation set = benchmark_track tumor_delivery; no derived metadata file is written",
+  "checked_at": "2026-11-09T19:03:43-0800",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "working_tree": "all chain scripts, templates, tests and results are untracked; nothing committed",
+  "local_execution": {
+    "host": "local macOS",
+    "interpreter": "/opt/miniconda3/envs/revise310/bin/python (analysis, tests)",
+    "qz_driver": "/opt/miniconda3/bin/python3 via scripts/ga_pairing_chain.py fetch",
+    "remote": "qz notebook jyf-h800, read-only: stat, sha256 and base64 reads of the three master files; nothing written on the remote"
+  },
+  "command": [
+    "python scripts/ga_revised_evaluation.py --source results/ga_pairing/20261026_reference_v2 --probe results/ga_pairing/20261104_metadata_label_audit --evidence results/cnwtb_pairing_audit/20261018/public_evidence.json --qz <qz-runner script> --out results/ga_pairing/20261110_master_chain",
+    "python scripts/ga_reference_selection.py --base results/ga_pairing/20261110_master_chain --probe results/ga_pairing/20261104_metadata_label_audit --out results/ga_pairing/20261110_master_chain_selection"
+  ],
+  "code_sha256": {
+    "scripts/ga_pairing_chain.py": "f83e189070effae661065edd2acad2958204bb955f644aecf89d7d2571e2e045",
+    "scripts/ga_revised_evaluation.py": "97671b9abaf1f9dd0577a130b000ec79b434b46332c02e0cccbb45e3a6bee269",
+    "scripts/ga_reference_update_report.html": "f23c42fc1e20772b68b38edeb264f00384953d1955d7c4fe30a7e65dec58da67",
+    "scripts/ga_reference_selection.py": "3a4ea317d68da54b0da7d8c6a63b473e7fd974597931eff390c10bca13826f91",
+    "scripts/ga_reference_selection_report.html": "2af820798f04a3b8b037861013575bdce93eeda24ceabe9855a7c6929d89b9e4",
+    "scripts/ga_reference_update.py": "95c29937944fa34d14a4d92d7d77bc1444d82986f2aa62def58c3377bc642240",
+    "tests/test_ga_revised_evaluation.py": "48d32bb56e601d0394fcb6db1b13d63e9266e1cc84b7343a7d3d40b311a334f2",
+    "tests/test_ga_reference_selection.py": "3f786e036908a0a635b31cff35cb7d305016a440622afb212d79df74645fd01a"
+  },
+  "master": {
+    "remote_dir": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref",
+    "fetched_at": "2026-11-09T19:02:02-0800",
+    "notebook": "jyf-h800",
+    "files": {
+      "st_meta.csv": {
+        "remote": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/st_meta.csv",
+        "size": 15276,
+        "mtime_ns": 1794198878000000000,
+        "sha256": "763729297e781b648af9d6f3c93c6302fa3de3c17eec54064d82b7487e413aaa"
+      },
+      "cnwtb_paired_sc_st_slice_pairs.csv": {
+        "remote": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_paired_sc_st_slice_pairs.csv",
+        "size": 24435,
+        "mtime_ns": 1794198878000000000,
+        "sha256": "48805ba3cf9a7203cc65fc0378eddd893d4fef7fdaec412b089fefc616254d88"
+      },
+      "delivered_reference_h5ad_meta.csv": {
+        "remote": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/delivered_reference_h5ad_meta.csv",
+        "size": 474331,
+        "mtime_ns": 1792874613000000000,
+        "sha256": "b6b3d6c721990cdb2937997ecc63794795212933580e73494026a6b17cfb2ba4"
+      }
+    },
+    "local_copy": "results/ga_pairing/20261110_master_chain/master_source (verbatim bytes, sha256 checked against the remote; never edited)",
+    "fingerprints_equal_to": "results/cnwtb_pairing_audit/20261109_recheck/remote_check.json (2026-11-09 read-only check)"
+  },
+  "other_inputs": {
+    "frozen_scores": "results/ga_pairing/20261026_reference_v2/{A,B,C}/pair_results.csv (spot-aggregated GA scores; A/sc_meta.csv only supplies the 103 reference ids)",
+    "label_probes": "results/ga_pairing/20261104_metadata_label_audit/probe/sc/{sc_id}.npz (Level 1 label counts for the immune-only rule) and probe/st, source/sc for the selection page",
+    "sdrf": "results/cnwtb_pairing_audit/20261018/public_evidence.json[emt_selected_sdrf]"
+  },
+  "chain": {
+    "rules": [
+      "主表：合作方 REVISE_ref 目录下的 st_meta.csv、cnwtb_paired_sc_st_slice_pairs.csv、delivered_reference_h5ad_meta.csv，每次运行经 qz 只读抓取并记录 sha256；我们不修改主表，也不另存派生 meta，下面的规则每次运行在内存里重新推导。",
+      "评测集：主表 benchmark_track 为 tumor_delivery 的 ST 进入分母候选；evaluation_control 的 ST 只在页面上展示。",
+      "候选：已标注细胞中非免疫细胞（上皮、成纤维、内皮、胶质等）占比 < 1% 的 reference 视为纯免疫，移出所有候选池；免疫标签为 B、DC、Macro、Mast、NK、Plasma、T、Microglia。",
+      "正例：E-MTAB-13530 肿瘤 ST 改用同一患者的 CD235a− 肿瘤文库。公开 SDRF 与实验流程显示，SC 的 T1/T2 是同一份肿瘤消化液分出的 CD45+ / CD235a− 文库，ST 的 T1/T2 是相邻冷冻切片，二者不存在切片级一一对应；主表的 direct_same_slice 标记不成立，同患者、同标本的对应关系成立。",
+      "其他 ST 保留主表的 evaluation_sc_id。正例被移出候选、或没有同患者 CD235a− 文库的 ST 不进入分母。",
+      "分数、排名方式（并列最小名次）与 TopK 定义不变，均由已保存的逐 spot 结果聚合值重新排名；未重跑 GA。"
+    ],
+    "threshold": 0.01,
+    "immune_labels": [
+      "B",
+      "DC",
+      "Macro",
+      "Mast",
+      "Microglia",
+      "NK",
+      "Plasma",
+      "T"
+    ],
+    "derived_tables": "in memory only; embedded as sts (39 ST) and scs (103 references) in report_data.json; no st_meta.csv / sc_meta.csv written",
+    "st_set": "master benchmark_track == tumor_delivery: 24 ST (CID4465 is evaluation_control in the master and leaves the tumour set, 25 -> 24)",
+    "excluded_references": [
+      "E-MTAB-13526_P1_T1",
+      "E-MTAB-13526_P10_T1",
+      "E-MTAB-13526_P13_T1",
+      "E-MTAB-13526_P15_T1",
+      "E-MTAB-13526_P15_T2",
+      "E-MTAB-13526_P16_T1",
+      "E-MTAB-13526_P16_T2",
+      "E-MTAB-13526_P17_T1",
+      "E-MTAB-13526_P18_T1",
+      "E-MTAB-13526_P19_T1",
+      "E-MTAB-13526_P20_T1",
+      "E-MTAB-13526_P22_T2",
+      "E-MTAB-13526_P23_T2",
+      "E-MTAB-13526_P24_T2",
+      "E-MTAB-13526_P3_T1",
+      "E-MTAB-13526_P4_T1",
+      "E-MTAB-13526_P5_T1",
+      "E-MTAB-13526_P6_T1",
+      "E-MTAB-13526_P8_T1",
+      "E-MTAB-13526_P9_T1"
+    ],
+    "target_changes": [
+      {
+        "st_id": "0017__E-MTAB-13530__P10_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P10_T1",
+        "evaluation_sc_id": null,
+        "target_rule": "no_same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0029__E-MTAB-13530__P15_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P15_T1",
+        "evaluation_sc_id": "E-MTAB-13526_P15_T2",
+        "target_rule": "same_patient_cd235a_library_immune_only"
+      },
+      {
+        "st_id": "0030__E-MTAB-13530__P15_T2",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P15_T2",
+        "evaluation_sc_id": "E-MTAB-13526_P15_T2",
+        "target_rule": "same_patient_cd235a_library_immune_only"
+      },
+      {
+        "st_id": "0033__E-MTAB-13530__P16_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P16_T1",
+        "evaluation_sc_id": "E-MTAB-13526_P16_T2",
+        "target_rule": "same_patient_cd235a_library_immune_only"
+      },
+      {
+        "st_id": "0034__E-MTAB-13530__P16_T2",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P16_T2",
+        "evaluation_sc_id": "E-MTAB-13526_P16_T2",
+        "target_rule": "same_patient_cd235a_library_immune_only"
+      },
+      {
+        "st_id": "0037__E-MTAB-13530__P17_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P17_T1",
+        "evaluation_sc_id": "E-MTAB-13526_P17_T2",
+        "target_rule": "same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0038__E-MTAB-13530__P17_T2",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P17_T2",
+        "evaluation_sc_id": "E-MTAB-13526_P17_T2",
+        "target_rule": "same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0041__E-MTAB-13530__P19_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P19_T1",
+        "evaluation_sc_id": "E-MTAB-13526_P19_T2",
+        "target_rule": "same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0042__E-MTAB-13530__P19_T2",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P19_T2",
+        "evaluation_sc_id": "E-MTAB-13526_P19_T2",
+        "target_rule": "same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0045__E-MTAB-13530__P24_T1",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P24_T1",
+        "evaluation_sc_id": "E-MTAB-13526_P24_T1",
+        "target_rule": "same_patient_cd235a_library"
+      },
+      {
+        "st_id": "0046__E-MTAB-13530__P24_T2",
+        "meta_evaluation_sc_id": "E-MTAB-13526_P24_T2",
+        "evaluation_sc_id": "E-MTAB-13526_P24_T1",
+        "target_rule": "same_patient_cd235a_library"
+      }
+    ],
+    "master_vs_chain": "master evaluation_sc_id equals the frozen registered_sc_id for all 39 ST; the chain keeps it for 33 ST and changes or voids it for the 11 E-MTAB-13530 tumour ST listed in target_changes",
+    "cancer_labels": "ST cancer_group from the master (LGG replaces the earlier Glioma label); reference cancer is mapped from its cohort to the master ST label, so the 2 GSE278456 references tagged GBM in delivered_reference_h5ad_meta.csv stay in the glioma pool"
+  },
+  "ga_rerun": false,
+  "output_entry": {
+    "ga": "results/ga_pairing/20261110_master_chain/report.html",
+    "selection": "results/ga_pairing/20261110_master_chain_selection/report.html"
+  },
+  "outputs": {
+    "results/ga_pairing/20261110_master_chain/A/pair_results.csv": {
+      "sha256": "c7f1a673ebf58248869fb77508e964c075069f051e6354f5cafc47b13a5ff398",
+      "bytes": 1055290
+    },
+    "results/ga_pairing/20261110_master_chain/A/topk_by_st.csv": {
+      "sha256": "87bc1a5e812ad2226e04834bcf04744760a1db102984f351d7261e91dc6f5293",
+      "bytes": 44918
+    },
+    "results/ga_pairing/20261110_master_chain/A/topk_summary.csv": {
+      "sha256": "e581a17f3d40de421ce7407a479750920db5b8b49ca14d5288bd081ee3afafe6",
+      "bytes": 6865
+    },
+    "results/ga_pairing/20261110_master_chain/B/pair_results.csv": {
+      "sha256": "9ee2b4dbe6b7794aa787ff04cf7e3009a3b272a92ef152f8508985ca311fd910",
+      "bytes": 1215592
+    },
+    "results/ga_pairing/20261110_master_chain/B/topk_by_st.csv": {
+      "sha256": "ef40541d1eecb0e7b6b8d1092d813e581676f5d147e908784acdc6adf09a4e8e",
+      "bytes": 44834
+    },
+    "results/ga_pairing/20261110_master_chain/B/topk_summary.csv": {
+      "sha256": "8595d4ed6e4a324d0c8a5de9ac4a835f35071aadc5727a1873a2590c48490779",
+      "bytes": 7199
+    },
+    "results/ga_pairing/20261110_master_chain/C/pair_results.csv": {
+      "sha256": "20c5d864f1de8dd26d9318b002d5e81fcc8093ab82cc9b2213df41cd96c2167a",
+      "bytes": 2849430
+    },
+    "results/ga_pairing/20261110_master_chain/C/topk_by_st.csv": {
+      "sha256": "ce501ecbbe310b1d85d415fdbacfc55698afbbd9ccff43f45be1377e7a06bcde",
+      "bytes": 44634
+    },
+    "results/ga_pairing/20261110_master_chain/C/topk_summary.csv": {
+      "sha256": "5c6570893824a0339087c797d80c0fc9707043f0c176d6098ba201e29b43052e",
+      "bytes": 7072
+    },
+    "results/ga_pairing/20261110_master_chain/master_source/cnwtb_paired_sc_st_slice_pairs.csv": {
+      "sha256": "48805ba3cf9a7203cc65fc0378eddd893d4fef7fdaec412b089fefc616254d88",
+      "bytes": 24435
+    },
+    "results/ga_pairing/20261110_master_chain/master_source/delivered_reference_h5ad_meta.csv": {
+      "sha256": "b6b3d6c721990cdb2937997ecc63794795212933580e73494026a6b17cfb2ba4",
+      "bytes": 474331
+    },
+    "results/ga_pairing/20261110_master_chain/master_source/master.json": {
+      "sha256": "df580f6781b9a0d7e0c55ccb1b360ec6266f95265625c1f723befd632ae1052d",
+      "bytes": 1218
+    },
+    "results/ga_pairing/20261110_master_chain/master_source/st_meta.csv": {
+      "sha256": "763729297e781b648af9d6f3c93c6302fa3de3c17eec54064d82b7487e413aaa",
+      "bytes": 15276
+    },
+    "results/ga_pairing/20261110_master_chain/report.html": {
+      "sha256": "752e782eea9faf1aed8233f48093a78156bd975a44418227f9e77452493f1330",
+      "bytes": 11913039
+    },
+    "results/ga_pairing/20261110_master_chain/report_data.json": {
+      "sha256": "34720ffde84c37b0b43e7680b2a5a5409fd65601f8fe8b2d1f1c12c5e4c33a86",
+      "bytes": 16349216
+    },
+    "results/ga_pairing/20261110_master_chain/topk_before_after.csv": {
+      "sha256": "81631b083e8014fa4a66805363d109f098e41c40cae63a2602684f48f77f2397",
+      "bytes": 2854
+    },
+    "results/ga_pairing/20261110_master_chain_selection/report.html": {
+      "sha256": "8b34515aafd97816aa2be21552c4aae3055331948386e14f65ec1b01043d2014",
+      "bytes": 90336
+    },
+    "results/ga_pairing/20261110_master_chain_selection/selection_by_st.csv": {
+      "sha256": "5b443b7ffedf039ca7f53ac3cbf0d3fa8fedcd5fe3e658e0139230d01fe9eebb",
+      "bytes": 3240
+    },
+    "results/ga_pairing/20261110_master_chain_selection/selection_pairs.csv": {
+      "sha256": "13feb8cc1785ae1204fecb95afea8aabf5ee67c6a1c57b5f131a0b5f3db1d376",
+      "bytes": 207239
+    }
+  },
+  "counts": {
+    "ga_median_within_all": {
+      "A": [
+        {
+          "method": "median",
+          "metric": "confidence",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 2,
+          "top1_rate": 0.105263157894737,
+          "top1_patient_equal": 0.125,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 3,
+          "top3_rate": 0.157894736842105,
+          "top3_patient_equal": 0.1875,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 7,
+          "top5_rate": 0.368421052631579,
+          "top5_patient_equal": 0.4375,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "certainty",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 2,
+          "top1_rate": 0.105263157894737,
+          "top1_patient_equal": 0.125,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 5,
+          "top3_rate": 0.263157894736842,
+          "top3_patient_equal": 0.3125,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 7,
+          "top5_rate": 0.368421052631579,
+          "top5_patient_equal": 0.4375,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "margin",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 1,
+          "top1_rate": 0.052631578947368,
+          "top1_patient_equal": 0.0625,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 4,
+          "top3_rate": 0.210526315789474,
+          "top3_patient_equal": 0.25,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 6,
+          "top5_rate": 0.31578947368421,
+          "top5_patient_equal": 0.375,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        }
+      ],
+      "B": [
+        {
+          "method": "median",
+          "metric": "confidence",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 2,
+          "top1_rate": 0.105263157894737,
+          "top1_patient_equal": 0.125,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 6,
+          "top3_rate": 0.31578947368421,
+          "top3_patient_equal": 0.34375,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 8,
+          "top5_rate": 0.421052631578947,
+          "top5_patient_equal": 0.4375,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "certainty",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 4,
+          "top1_rate": 0.210526315789474,
+          "top1_patient_equal": 0.25,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 9,
+          "top3_rate": 0.473684210526316,
+          "top3_patient_equal": 0.5,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 9,
+          "top5_rate": 0.473684210526316,
+          "top5_patient_equal": 0.5,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "margin",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 2,
+          "top1_rate": 0.105263157894737,
+          "top1_patient_equal": 0.125,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 5,
+          "top3_rate": 0.263157894736842,
+          "top3_patient_equal": 0.25,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 11,
+          "top5_rate": 0.578947368421053,
+          "top5_patient_equal": 0.625,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        }
+      ],
+      "C": [
+        {
+          "method": "median",
+          "metric": "confidence",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 5,
+          "top1_rate": 0.263157894736842,
+          "top1_patient_equal": 0.25,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 8,
+          "top3_rate": 0.421052631578947,
+          "top3_patient_equal": 0.4375,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 15,
+          "top5_rate": 0.789473684210526,
+          "top5_patient_equal": 0.8125,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "certainty",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 10,
+          "top1_rate": 0.526315789473684,
+          "top1_patient_equal": 0.5625,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 11,
+          "top3_rate": 0.578947368421053,
+          "top3_patient_equal": 0.625,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 19,
+          "top5_rate": 1.0,
+          "top5_patient_equal": 1.0,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        },
+        {
+          "method": "median",
+          "metric": "margin",
+          "view": "within",
+          "cancer": "all",
+          "n_st": 19,
+          "excluded_st": 5,
+          "patients": 16,
+          "top1_hits": 5,
+          "top1_rate": 0.263157894736842,
+          "top1_patient_equal": 0.25,
+          "top1_boundary_ties": 0,
+          "top1_enough_candidates_st": 19,
+          "top3_hits": 12,
+          "top3_rate": 0.631578947368421,
+          "top3_patient_equal": 0.65625,
+          "top3_boundary_ties": 0,
+          "top3_enough_candidates_st": 19,
+          "top5_hits": 17,
+          "top5_rate": 0.894736842105263,
+          "top5_patient_equal": 0.875,
+          "top5_boundary_ties": 0,
+          "top5_enough_candidates_st": 19
+        }
+      ]
+    },
+    "selection": {
+      "tumour_st": 24,
+      "evaluated_st": 19,
+      "same_patient_picked": 16
+    },
+    "selection_header": [
+      "st_id",
+      "cohort",
+      "sc_cohort",
+      "patient",
+      "candidates",
+      "kept",
+      "pick",
+      "score",
+      "same_patient",
+      "rank",
+      "rank_unfiltered",
+      "hit"
+    ]
+  },
+  "validation": [
+    "11 tests passed (22.23 s): tests/test_ga_revised_evaluation.py (2, the data test derives the tables from master_source), tests/test_ga_reference_selection.py (3, data test 24/19/16), tests/test_ga_reference_update.py, tests/reference_preparation/test_confidence_shared.py",
+    "A/B/C topk_summary rows with cancer == all are identical to results/ga_pairing/20261104_revised_evaluation (all 36 method x metric x view rows per setting); other rows differ only by the label Glioma -> LGG and excluded_st 20 -> 5 (the 15 evaluation_control ST are no longer in the evaluation set)",
+    "selection_by_st.csv equals the 20261105 file minus the CID4465 row; selection_pairs.csv equals the 20261105 file minus CID4465 pairs after sorting by st_id, sc_id (row order now follows the master)",
+    "master_source sha256 and sizes equal the 2026-11-09 read-only check (st_meta.csv 763729…, paired 48805b…, delivered b6b3d6…)",
+    "built-in browser: both pages load without console errors; GA page shows the master provenance line, 6 rules, 20 excluded references, the 11 target rows, 24 sample rows, cancers BRCA/KIRC/LGG/LUNG; selection page shows 24 tumour ST, 16/19, 19/19, 19/19 and the GA row 10/11/19"
+  ],
+  "not_verified": [
+    "the master itself: evaluation_sc_id, cancer_group and patient ids are taken as delivered; only their consistency with the frozen run was checked",
+    "no reconstruction was run with the selected references; this is a pairing evaluation, not downstream or scientific acceptance",
+    "the chain was not re-run against a changed master; if the collaborator edits the files the next run re-fetches and re-derives, and derive() raises when an ST or frozen reference is missing"
+  ],
+  "supersedes": "results/ga_pairing/20261104_revised_evaluation and results/ga_pairing/20261105_reference_selection as the current GA and selection results (their st_meta.csv / sc_meta.csv are left in place as frozen history; the receipts ga-revised-evaluation-receipt-20261104.json and ga-reference-selection-receipt-20261105.json describe them)",
+  "unchanged": "the collaborator files on the remote; results/ga_pairing/20261026_reference_v2; the label audit and public_evidence inputs; the selection HTML template (sha256 unchanged from the 20261105 receipt)"
+}

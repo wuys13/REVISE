@@ -1,0 +1,53 @@
+{
+  "out": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261016_cnwtb_ga_parallel4",
+  "imported_successes": 309,
+  "code_sha256": "f386eb4c57a49c42ef3fd94be161027c58d30b3520588148ed75ca0eeeb104d6",
+  "scientific_source_sha256": "a99cf9ffb4260c54c4323b4eaa473dd037a60faf245ee9501ada14ffdfb7c90b",
+  "job_id": "20261016-163413-5x1zfj",
+  "notebook": "jyf-h800",
+  "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+  "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "parent_job": "20261016-115701-k7d8js",
+  "previous_parallel_job": "20261016-163050-9bo4hy",
+  "validation": "8 passed; GA computation AST unchanged; imported metrics verified",
+  "collector_pid": 36390,
+  "local_output": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261016_cnwtb_ga_parallel4",
+  "base_commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "execution_status": "complete",
+  "updated_utc": "2026-10-16T08:39:17Z",
+  "verified_worker_pids": [
+    3588314,
+    3588317,
+    3588318,
+    3588319
+  ],
+  "snapshot_counts": {
+    "excluded": 6377,
+    "success": 1806
+  },
+  "tests": "8 passed: 5 pairing checks including 2 concurrency cases plus 3 existing confidence checks",
+  "report_validation": "Embedded data and three 49x167 CSV matrices each contain 309 successes; Viridis palette and JavaScript syntax verified; current user browser not inspected",
+  "scientific_equivalence": "AST comparison of GA computation body, unit_metrics, check_inputs, rank_scores and make_tables; config only differs in pair-specific output directory; remote scientific engine/config SHA matched local",
+  "input_preservation": "Source H5ADs unchanged; all registered input path/size/mtime identities verified; 309 successful metric files verified and hardlinked; hashes recorded in imported_results.json",
+  "collector_interval_seconds": 300,
+  "live_verified_utc": "2026-10-16T08:40:55Z",
+  "live_counts": {
+    "success": 379,
+    "pending": 1427,
+    "excluded": 6377
+  },
+  "new_parallel_successes": 70,
+  "completed_by_worker": {
+    "3588314": 20,
+    "3588317": 16,
+    "3588318": 15,
+    "3588319": 19
+  },
+  "worker_log_validation": "First four completed task logs checked: no closed-stream/logging errors",
+  "collector_repair": {
+    "utc": "2026-10-16T12:11:31Z",
+    "reason": "Repeated stale-session status failures; reconnect authenticated notebook session after read errors; scientific job unchanged"
+  },
+  "finished": "2026-10-16T22:19:58Z",
+  "full_result_verification": "All 1806 successful unit files reread; 49x167 matrices reproduce medians exactly; ST spot axes consistent; 309 imported file hashes unchanged; HTML counts match CSV; remote exited 0"
+}

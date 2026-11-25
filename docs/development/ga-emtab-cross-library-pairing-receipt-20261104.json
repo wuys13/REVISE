@@ -1,0 +1,35 @@
+{
+  "task": "Judge whether cross-library E-MTAB pairs (ST P17_T1-SC P17_T2, ST P19_T1-SC P19_T2, ST P24_T2-SC P24_T1) are real pairs and whether metadata records them",
+  "checked_at": "2026-11-04T23:45:19.754041+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "sources": {
+    "collaborator pairing table (saved 2026-10-18)": [
+      "results/cnwtb_pairing_audit/20261018/cnwtb_paired_sc_st_slice_pairs.csv",
+      "f2e352ac8583600f4592a650396546072181ee9a880eddda291786ece478adbe"
+    ],
+    "collaborator mapping table": [
+      "results/cnwtb_pairing_audit/20261018/cnwtb_sc_to_spatial_mapping.csv",
+      "1e107b8f8ed7aa65f62875687018f2545430dc512c62afc6945519cdc09474f9"
+    ],
+    "public SDRF fields (saved 2026-10-18)": [
+      "results/cnwtb_pairing_audit/20261018/public_evidence.json",
+      "0012208f701f2b9860924333bceee707da560db7e7468d71c8cab785f48d59be"
+    ],
+    "E-MTAB-13526 IDF (fetched 2026-11-04)": [
+      "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/526/E-MTAB-13526/Files/E-MTAB-13526.idf.txt",
+      "d55adf738728d8879e134e6fe5ecf7a8a68f6e9d95ef009210ef08884eddc8fd"
+    ],
+    "E-MTAB-13530 IDF (fetched 2026-11-04)": [
+      "https://www.ebi.ac.uk/biostudies/files/E-MTAB-13530/E-MTAB-13530.idf.txt",
+      "11feb89c6f78de1b17793302be7fb841f817dfb4f4c57b235c43686a88bf319e"
+    ]
+  },
+  "findings": {
+    "metadata": "pairing table registers only name-matched pairs, each marked is_direct_slice_match=True / direct_same_slice; mapping notes claim exact same-section alignment and list the other same-patient samples only as \"other sections\"; cross-library pairs are not registered",
+    "sdrf": "cross pairs share individual, original source name (TB20.0409, TB21.0008, TB21.0106), sex, disease and sampling site=tumor, exactly as the registered pairs do; SC records FACS, ST records no section-to-digest link; ages differ by up to 1-2 years across all samples (known submission noise)",
+    "protocol": "scRNA: fresh tumour pieces minced and digested into one suspension per tissue; CD235a- (all cells minus erythrocytes) and CD45+ (sorted immune) are two populations of that suspension. Visium: frozen OCT tissue, two consecutive 10 um sections. Neither library maps to a specific section."
+  },
+  "conclusion": "Cross-library pairs are real at the same-patient, same-tumour-specimen level, with the same evidential strength as the registered pairs; no pair is a same-section pair. Not registered in the collaborator metadata.",
+  "ga_ranks_not_used_as_evidence": true
+}

@@ -1,0 +1,204 @@
+{
+  "status": "complete_verified",
+  "job_id": "20261017-212150-6qnojn",
+  "notebook": "jyf-h800",
+  "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+  "out": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261017_ga_platform_off",
+  "local_output": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_platform_off",
+  "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "scientific_source_sha256": "a99cf9ffb4260c54c4323b4eaa473dd037a60faf245ee9501ada14ffdfb7c90b",
+  "planned": 1299,
+  "workers": 4,
+  "threads": 4,
+  "experiment": {
+    "platform_iterations": -1
+  },
+  "validation": "8 tests passed including observed indexing regression; source baseline 35 ST /19 patients reproduced; actual TACCO -1 observed; complete-run checks pending",
+  "collector_pid": 42652,
+  "collector_log": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_platform_off/collection.log",
+  "previous_job_id": "20261017-211620-kwizgj",
+  "startup_repair": "Metadata-approved GBM path relocation; historical size/mtime verified; no GA had started.",
+  "earlier_job_ids": [
+    "20261017-211411-dmi9nu",
+    "20261017-211620-kwizgj"
+  ],
+  "save_repair": "Keep pair_id column for baseline check; previous failed attempts retained; retries with identical scientific settings.",
+  "live_validation": {
+    "checked_at": 1792243422.1987066,
+    "job": "running",
+    "run": "running",
+    "counts": {
+      "pending": 1205,
+      "success": 94
+    },
+    "validated_saved_pairs": 94,
+    "active": [
+      {
+        "pair_id": "0013__E-MTAB-13530__D2_1--E-MTAB-13526_P22_B2",
+        "pid": 2885964,
+        "stage": "load_sc",
+        "updated_utc": "2026-10-17T13:23:42Z",
+        "threads": {
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "NUMBA_NUM_THREADS": "4"
+        }
+      },
+      {
+        "pair_id": "0013__E-MTAB-13530__D2_1--E-MTAB-13526_P20_B1",
+        "pid": 2885963,
+        "stage": "ga",
+        "updated_utc": "2026-10-17T13:23:34Z",
+        "threads": {
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "NUMBA_NUM_THREADS": "4"
+        }
+      },
+      {
+        "pair_id": "0013__E-MTAB-13530__D2_1--E-MTAB-13526_P22_B1",
+        "pid": 2885965,
+        "stage": "load_sc",
+        "updated_utc": "2026-10-17T13:23:40Z",
+        "threads": {
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "NUMBA_NUM_THREADS": "4"
+        }
+      },
+      {
+        "pair_id": "0013__E-MTAB-13530__D2_1--E-MTAB-13526_P20_B2",
+        "pid": 2885960,
+        "stage": "save",
+        "updated_utc": "2026-10-17T13:23:42Z",
+        "threads": {
+          "OMP_NUM_THREADS": "4",
+          "OPENBLAS_NUM_THREADS": "4",
+          "MKL_NUM_THREADS": "4",
+          "NUMBA_NUM_THREADS": "4"
+        }
+      }
+    ],
+    "code_sha256": "a8159b762d786a7ed14de9a14d4c3bbef5d15a0f185f4a231b3b101270af00de",
+    "failure_reasons": {}
+  },
+  "local_snapshot_validation": {
+    "snapshot_utc": "2026-10-17T13:22:16Z",
+    "successful_pairs": 17,
+    "csv_html_and_saved_medians_consistent": true,
+    "matrix_shape": [
+      39,
+      131
+    ],
+    "historical_source_metadata_and_pair_table_hashes_unchanged": true,
+    "visual_render_check": "not performed; payload and JavaScript syntax checked"
+  },
+  "remaining": "None for computational execution and saved-data validation; efficacy assessed in comparison.csv. Visual rendering not checked.",
+  "report": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_platform_off/report.html",
+  "final_validation": {
+    "verified_at": "2026-10-17T14:10:34Z",
+    "status": "complete",
+    "successful_pairs": 1299,
+    "snapshot_utc": "2026-10-17T14:09:04Z",
+    "all_unit_medians_csv_html_consistent": true,
+    "all_spot_axes_match_baseline": true,
+    "historical_source_hashes_unchanged": true,
+    "comparison_denominators": [
+      {
+        "view": "all",
+        "metric": "certainty",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "all",
+        "metric": "certainty",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "all",
+        "metric": "confidence",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "all",
+        "metric": "confidence",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "all",
+        "metric": "margin",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "all",
+        "metric": "margin",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "certainty",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "certainty",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "confidence",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "confidence",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "margin",
+        "version": "original",
+        "st_count": 35,
+        "patients": 19
+      },
+      {
+        "view": "within",
+        "metric": "margin",
+        "version": "platform_off",
+        "st_count": 35,
+        "patients": 19
+      }
+    ]
+  },
+  "final_remote_status": {
+    "job": "exited 0",
+    "run": "complete",
+    "success": 1299,
+    "failed": 0,
+    "pending": 0
+  }
+}

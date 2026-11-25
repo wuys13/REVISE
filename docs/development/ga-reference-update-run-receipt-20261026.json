@@ -1,0 +1,205 @@
+{
+  "status": "complete_verified",
+  "approval": {
+    "user_message": "继续执行",
+    "approved_at": "2026-10-26T13:21:08.880331+08:00",
+    "scope": "24 ST, 103 current references including 31 new Glioma; per-organ pools, 843 pairs per variant; A/B/C; reviewed limitations retained",
+    "audit_report": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/reference_annotation_audit/20261026_update/report.html",
+    "audit_receipt_sha256": "66e7b564fccbedee4367a8553de93e98c74a927104c8347a8906959839880d49"
+  },
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "source_deployment": {
+    "source_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-257202d82377",
+    "archive_sha256": "257202d82377e347c5de0bf720915a08736eb96b49f6d1b7db554a18a6b155b9",
+    "source_files": 162,
+    "manifest_sha256": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f"
+  },
+  "pilot_job": {
+    "job_id": "20261026-132411-dcoj3q",
+    "stage": "pilot",
+    "out": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/pilot-257202d82377",
+    "source_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-257202d82377",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5"
+  },
+  "planned_full_pairs_per_variant": 843,
+  "planned_full_pairs_all_variants": 2529,
+  "variants": {
+    "A": "default platform correction, RNA prior",
+    "B": "platform correction off, RNA prior",
+    "C": "platform correction off, uniform prior"
+  },
+  "spot_metrics": [
+    "confidence",
+    "certainty",
+    "margin"
+  ],
+  "sample_aggregation": [
+    "median",
+    "mean"
+  ],
+  "primary_aggregation": "median",
+  "ground_truth": "reviewed registered_sc_id only",
+  "test_result": {
+    "focused_passed": 9,
+    "legacy_deselected_for_missing_local_scientific_dependencies": 3,
+    "pilot_pairs_passed": 6,
+    "pilot_readback": {
+      "status": "passed",
+      "counts": {
+        "A": {
+          "planned": 2,
+          "success": 2,
+          "failed": 0
+        },
+        "B": {
+          "planned": 2,
+          "success": 2,
+          "failed": 0
+        },
+        "C": {
+          "planned": 2,
+          "success": 2,
+          "failed": 0
+        }
+      },
+      "unit_rows_read": 19194,
+      "ST_axes_checked_across_all_variants": 1,
+      "median_mean_recomputed": true,
+      "TopK_independently_recomputed": true,
+      "patient_equal_independently_recomputed": true,
+      "matrices_and_HTML_embedded_scores_match_CSV": true,
+      "B_C_actual_arguments_checked": true,
+      "browser_interaction_validation": "not_completed_due_local_file_browser_security_policy",
+      "outputs_sha256": {
+        "report.html": "0740c7f5802f67193929f033210622eefb5ed5da5e82e040c8f98645c61bcca2",
+        "report_data.json": "5f122170eee2ce7b0ec3071d352cb2c8066ab362fc1f3624655702ef7d4701e9",
+        "approved_inputs.json": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f"
+      }
+    }
+  },
+  "input_fingerprint": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f",
+  "output_entry": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261026_reference_v2/report.html",
+  "source_data_modified": false,
+  "historical_results_modified": false,
+  "pilot_validation": {
+    "status": "validated",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "unit_files_read_back": true,
+    "A_B_C_input_counts_types_equal_on_common_successful_pairs": true,
+    "B_C_actual_tacco_arguments_checked": true
+  },
+  "full_job": {
+    "job_id": "20261026-134011-fghdyb",
+    "stage": "full",
+    "out": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/full",
+    "source_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-776dcee48dfc",
+    "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5"
+  },
+  "full_deployment": {
+    "source_root": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261026_reference_v2/code-776dcee48dfc",
+    "archive_sha256": "776dcee48dfc083d2b83134837e651254b9cf28c7790b74113eea01c9f9c1d52",
+    "source_files": 162,
+    "manifest_sha256": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f"
+  },
+  "browser_validation": "Visual/browser interaction not completed: agent-browser unresponsive; in-app browser security policy denied file://. No workaround attempted. HTML syntax checked.",
+  "transfer_note": "One incremental snapshot failed SHA256 validation and was rejected before publication; collector resumed with smaller, strictly checked and paced read-only blocks. GA was not restarted.",
+  "completed_at": "2026-10-26T16:31:55.950019+08:00",
+  "remote_job_final_status": "exited 0",
+  "execution_counts": {
+    "A": {
+      "planned": 843,
+      "success": 843,
+      "failed": 0
+    },
+    "B": {
+      "planned": 843,
+      "success": 843,
+      "failed": 0
+    },
+    "C": {
+      "planned": 843,
+      "success": 843,
+      "failed": 0
+    }
+  },
+  "readback_validation": {
+    "status": "passed",
+    "counts": {
+      "A": {
+        "planned": 843,
+        "success": 843,
+        "failed": 0
+      },
+      "B": {
+        "planned": 843,
+        "success": 843,
+        "failed": 0
+      },
+      "C": {
+        "planned": 843,
+        "success": 843,
+        "failed": 0
+      }
+    },
+    "unit_rows_read": 7000089,
+    "ST_axes_checked_across_all_variants": 24,
+    "median_mean_recomputed": true,
+    "TopK_independently_recomputed": true,
+    "patient_equal_independently_recomputed": true,
+    "matrices_and_HTML_embedded_scores_match_CSV": true,
+    "HTML_TopK_counts_rates_match_CSV": true,
+    "B_C_actual_arguments_checked": true,
+    "A_B_C_base_algorithm_hashes_and_type_sets_equal_on_common_successful_pairs": 843,
+    "browser_interaction_validation": "not_completed_due_local_file_browser_security_policy",
+    "outputs_sha256": {
+      "report.html": "37a3964025a0346b73fb68c9779535ed8706c47e23dd72abad405db8229e0570",
+      "report_data.json": "6966f388161ad23f292ec41d6e6b6bde2cf2250ada470561bc4a400d79951df4",
+      "approved_inputs.json": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f"
+    }
+  },
+  "source_fingerprints_final": {
+    "inputs_checked": 142,
+    "tables_checked": 5,
+    "all_inputs_unchanged": true,
+    "all_delivery_tables_unchanged": true
+  },
+  "scientific_code_sha256": {
+    "A": "c7da26cf2d79166bc792b588c83fde5a6e17365ebdc3f75ccb33550a3d507de7",
+    "B": "c7da26cf2d79166bc792b588c83fde5a6e17365ebdc3f75ccb33550a3d507de7",
+    "C": "c7da26cf2d79166bc792b588c83fde5a6e17365ebdc3f75ccb33550a3d507de7"
+  },
+  "source_revision_role": "Baseline Git revision; executed snapshot includes uncommitted GA scripts identified by code and source-bundle hashes.",
+  "git_branch": "revise-2.0",
+  "all_unit_files_saved_locally": {
+    "A": 843,
+    "B": 843,
+    "C": 843
+  },
+  "outputs_sha256": {
+    "report.html": "37a3964025a0346b73fb68c9779535ed8706c47e23dd72abad405db8229e0570",
+    "report_data.json": "6966f388161ad23f292ec41d6e6b6bde2cf2250ada470561bc4a400d79951df4",
+    "readback_validation.json": "bac2a33329b8a0bf314db32baacc2abc53bdfec947dad409dd1a61bdf71c2819",
+    "validation.json": "9a0443a044caa6c521ab9632df2fa4067b9fc90b83c9b378801c3552ba2e2260",
+    "end_source_fingerprints.json": "3d65af9499d8ee0cb0aa3cd845be982b03eb2bf88c8146f235acf17a0753ab1e",
+    "approved_inputs.json": "cb974240d89f63b12b590d32c166bde652783586fefb446b736c2622ac43104f",
+    "topk_all_variants.csv": "7f35c99faffd6bfa1ae28e0c303474a27d4f3ee4d9d8d0a37202d33bbb60a243",
+    "A/run.json": "6ab0d9694f33bedf1d0b815f0563d14087bdd1f481d668e06d2070af1690873a",
+    "A/pair_results.csv": "476e1c28ae389b706bdffeeda7e8f35b55b85c4aa59a998165e0775349e4e8ae",
+    "A/topk_summary.csv": "c9e79ac1b53b6d271f23550be40e51cfb1015405fddcdf3c11be0f28934c550b",
+    "A/topk_by_st.csv": "6efb73f3132e6cdf804cbe5988be3b3e42c596c5eef17596e7c4f624c5313cf7",
+    "B/run.json": "d417fae87ed4c4cb9a6a39d06fbe3ce5c8b8399367936e60d71d3d2834c3b52c",
+    "B/pair_results.csv": "854afe25ce3131ec8e39a375ceb0d0081f72780cee8f4a1a840ebbb01d09be26",
+    "B/topk_summary.csv": "2e82abe868057afc7e3de9a7761dc587c6360210e66f8dd61e650e51f5012941",
+    "B/topk_by_st.csv": "fa8e3176a7df5f27587bd22d8764a1467dabc62dce0c435a3aa8c6447d2995aa",
+    "C/run.json": "a1667f9365bc8eb426c37b50057061a57b34d70e38b833b3e590a6dc581ec126",
+    "C/pair_results.csv": "287e44a466140f6265c4c3ae1fb9bc56511ba1b121bbfaa93d402939d0e68d10",
+    "C/topk_summary.csv": "61eca37e8c910fe2e09ea9c7cd62ae8d422b2bf01e904d4edb5495880937bcc7",
+    "C/topk_by_st.csv": "a182ff864ae6c7a56547304ea0795605fc29f2ba6caefd8495513f85409eadf8"
+  },
+  "validation_scope": "All saved spot metrics, both aggregation methods, complete candidate pools, registered-target TopK, patient weights, HTML scores/counters, actual B/C TACCO arguments, common base algorithm hashes/type sets and ST axes; input H5AD stat/axis fingerprints and delivery-table SHA256. No full expression hashing, genotype validation or biological reannotation accuracy measurement.",
+  "browser_interaction_validation": "Not completed: agent-browser was unresponsive, then in-app browser security policy denied file:// access; no bypass attempted. Final JavaScript syntax and embedded data checked."
+}

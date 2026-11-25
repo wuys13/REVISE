@@ -1,0 +1,63 @@
+{
+  "status": "complete_verified",
+  "job_id": "20261017-223049-0tfitz",
+  "notebook": "jyf-h800",
+  "notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+  "out": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/revise-2.0/results/ga_pairing/20261017_ga_uniform_prior",
+  "local_output": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_uniform_prior",
+  "interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "code_sha256": "b9df8d0bf310cc5be16155b815402010968f596e9dc0b17025f244d0fca3fad4",
+  "planned": 1299,
+  "workers": 4,
+  "threads": 4,
+  "experiment": {
+    "name": "uniform_prior",
+    "tacco_kwargs": {
+      "platform_iterations": -1,
+      "annotation_prior": "uniform_over_reference_types"
+    }
+  },
+  "control": "20261017_ga_platform_off: original RNA prior with scaling off",
+  "validation": "9 focused tests passed; full run verification pending",
+  "report": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_uniform_prior/report.html",
+  "collector_pid": 50249,
+  "collector_log": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/ga_pairing/20261017_ga_uniform_prior/collection.log",
+  "latest_remote_check": {
+    "success": 19,
+    "failed": 0,
+    "pending": 1280,
+    "job": "running",
+    "checked_at_utc": "2026-10-17T14:31:21Z"
+  },
+  "local_verification": {
+    "snapshot_utc": "2026-10-17T14:31:18Z",
+    "successes_validated": 16,
+    "uniform_prior_spot_axis_metrics_and_type_summaries_checked": true,
+    "html_csv_agree": true,
+    "historical_control_hashes_unchanged": true,
+    "visual_render_checked": false
+  },
+  "remaining": "No computational work remains; biological correctness not established.",
+  "final_validation": {
+    "verified_at": "2026-10-18T03:12:34Z",
+    "status": "complete",
+    "successful_pairs": 1299,
+    "snapshot_utc": "2026-10-18T03:12:16Z",
+    "all_unit_medians_csv_html_consistent": true,
+    "all_spot_axes_match_baseline": true,
+    "historical_control_hashes_unchanged": true,
+    "denominator_ST": 35,
+    "denominator_patients": 19,
+    "actual_uniform_priors_checked": true,
+    "type_allocation_rows": 10515,
+    "visual_render_check": "not performed"
+  },
+  "final_remote_status": {
+    "job": "exited 0",
+    "run": "complete",
+    "success": 1299,
+    "failed": 0,
+    "pending": 0
+  }
+}

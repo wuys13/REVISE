@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REVISE · GA 配对评测</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#183044;background:#f4f7fa;font-size:15px}*{box-sizing:border-box}body{margin:0}main{max-width:1500px;margin:auto;padding:36px}h1{font-size:32px;margin:8px 0 14px}h2{font-size:20px;margin:0 0 15px}p{line-height:1.7}.eyebrow{letter-spacing:.16em;font-size:12px;color:#476c85}.muted{color:#607689}.card{background:white;border:1px solid #dce5ec;border-radius:12px;padding:24px;margin:20px 0}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.kpi{background:white;border:1px solid #dce5ec;border-radius:10px;padding:18px}.kpi strong{display:block;font-size:28px;margin-top:6px}.controls{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:16px 0}label{font-size:13px;color:#526b7d}select{display:block;background:white;border:1px solid #aebfcd;border-radius:6px;padding:8px;margin-top:5px;max-width:500px;color:#183044}table{border-collapse:collapse;font-size:13px;width:100%}th,td{padding:10px;text-align:left;border-bottom:1px solid #e3eaf0;white-space:nowrap}th{background:#f7fafc}.scroll{overflow:auto;max-height:650px}.heat{width:auto}.heat th{position:sticky;top:0;z-index:2;vertical-align:bottom;padding:5px;font-size:10px;height:205px;writing-mode:vertical-rl;font-weight:normal}.heat th:first-child{writing-mode:horizontal-tb;min-width:280px}.heat td{padding:0;min-width:20px;height:22px;border:1px solid white}.heat td:first-child{position:sticky;left:0;background:#fff;z-index:1;font-size:11px;min-width:280px;padding:3px 8px}.heat td.pair-relation,.relation-key{outline:var(--relation-width,2px) var(--relation-style,solid) var(--relation-color);outline-offset:-3px}.heat td.pair-relation:not(.rel-other_patient){box-shadow:inset 0 0 0 4px #fff}.relation-key{display:inline-block;width:20px;height:20px;background:#f1f5f9;vertical-align:middle;margin-right:5px}.rel-same_patient_same_sample{--relation-color:#d55e00;--relation-width:3px}.rel-same_patient_same_state{--relation-color:#0072b2}.rel-same_patient_cross_state{--relation-color:#cc79a7;--relation-style:dashed}.rel-other_patient{--relation-width:0px;--relation-color:transparent}.relation-legend{margin-top:12px}.heat .block{border-left:2px solid #49697c}.legend{display:flex;gap:12px;align-items:center;font-size:12px;flex-wrap:wrap}.ramp{width:240px;height:14px;border-radius:3px}.blank{display:inline-block;background:#d6dde3;width:14px;height:14px}.note{border-left:3px solid #df9c39;padding-left:16px;color:#526575}.tag{font-size:12px;border-radius:4px;background:#e7f0f7;padding:3px 7px}.yes{color:#965c00;font-weight:600}a{color:#116da0}details{margin:14px 0}pre{white-space:pre-wrap;word-break:break-all;font-size:12px}.status{font-size:14px}.success{color:#14664f}.failed{color:#a43a33}@media(max-width:800px){main{padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.card{padding:16px}h1{font-size:25px}}
+</style>
+<main>
+<div class="eyebrow">REVISE / GLOBAL ANCHORING</div>
+<h1>SC 参考配对，是否更偏向同患者？</h1>
+<p class="muted">按 ST 独立比较候选参考。保留逐 spot 指标，支持后续重新聚合。</p>
+<p id="runstatus" class="status"></p><div id="kpis" class="kpis"></div>
+<div class="card" id="platform-comparison" hidden><h2 id="experiment-title">关闭平台缩放：与原始结果对照</h2><p id="experiment-description">唯一改动：GA 调用设置 <code>platform_iterations=-1</code>。下方汇总只比较双方候选完整的相同 ST；匹配定义不变，并列计半胜，患者等权。95%区间来自5000次患者重采样。进行中的分母会随完整 ST 增加，不能作为最终结论。</p><p id="platform-coverage" class="note"></p><div class="scroll"><table id="platform-summary"></table></div><p id="platform-finding"></p><details><summary>逐 ST 的匹配平均排名与分数差</summary><div class="scroll"><table id="platform-samples"></table></div></details><p><a href="comparison.csv">新旧汇总 CSV</a> · <a href="sample_comparison.csv">逐 ST 对照</a> · <a href="comparison_coverage.csv">统计分母与排除原因</a></p></div>
+<div class="card" id="metadata-update" hidden><h2>Metadata 更新与结果范围</h2><p id="metadata-notice"></p><p class="note" id="metadata-limitations"></p></div>
+<div class="card"><h2>ST × SC 指标矩阵</h2>
+<div class="controls"><label>指标<select id="metric"><option value="confidence">Confidence</option><option value="certainty">Certainty</option><option value="margin">Margin</option></select></label><label>候选范围<select id="scope"><option value="within">同队列</option><option value="all">全部同癌种／器官候选</option></select></label><label>癌种／器官<select id="cancer"><option value="all">全部</option></select></label></div>
+<p id="aggregation" class="muted"></p>
+<label id="platform-version-control" hidden>矩阵与候选排序版本<select id="platform-version"><option value="platform_off">关闭平台缩放</option><option value="original">原始结果</option></select></label>
+<div class="legend"><div><div class="ramp"></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div></div><span>低 → 高（Viridis）</span><span class="blank"></span><span>未计算／不可用；悬停查看原因</span></div>
+<div class="legend relation-legend" id="relation-legend"></div><p class="muted" style="font-size:12px">边框表示 metadata 登记的配对类型，底色表示指标值；灰底表示未计算或不可用。跨状态配对仍显示类型边框，但不参与评分。</p>
+<p class="muted" style="font-size:12px">行：ST；列：SC。按癌种／器官 → 队列 → 患者 → 样本排列，粗线分隔队列。横向滚动查看全部列。</p>
+<div class="scroll"><table class="heat" id="heat"></table></div></div>
+<div class="card"><h2>每份 ST 的候选排序</h2><label>ST 样本<select id="st"></select></label><p id="stinfo" class="muted"></p><div class="scroll"><table id="ranking"></table></div></div>
+<div class="card" id="type-audit" hidden><h2>均匀先验实验：所选 ST 的类型分配</h2><p class="note">均匀先验依然假设各类型应获得相近的整体权重。下表检查参考中少见类型是否获得较大权重；它不是错误率，因为 SC 和 ST 的真实组成可能不同。平均权重为 RNA 分配权重，不能直接当作细胞数量比例。</p><details><summary>展开类型组成与分配明细（按参考细胞占比升序）</summary><div class="scroll"><table id="type-table"></table></div></details><p><a href="type_allocation.csv">类型分配 CSV</a></p></div>
+<div class="card"><h2>患者等权汇总</h2><p class="muted">匹配定义为同患者且同状态。先平均同一 ST 的匹配参考，再平均同患者的切片，最后患者等权。仅纳入当前候选范围已全部完成，且同时具有匹配参考和其他参考的 ST；缺少正例或存在未完成／失败候选的 ST 不进入此分母。</p><div class="scroll"><table id="patients"></table></div><p id="finding"></p></div>
+<div class="card"><h2>覆盖情况与解释范围</h2><div class="scroll"><table id="reasons"></table></div><p class="note">Confidence 是最大细胞类型权重；Certainty = 1 − H(p)/log(K)；Margin 是最大与第二大类型权重之差。三者衡量分配集中程度，不等同于准确率。Visium spot 可以真实包含多类细胞；参考细胞数、类型数和基因集合未人为统一，因此不同参考的分数差可能同时反映这些因素。不同 ST 的绝对分数不用于统一质量排名。</p><p>Normal 和 Adjacent 合并为非肿瘤；跨癌种／器官及跨肿瘤状态配对不计算。全流程只运行到 GA，不产生完整 SVC。</p></div>
+<div class="card"><h2>文件与运行信息</h2><p><a href="summary/confidence.csv">Confidence CSV</a> · <a href="summary/certainty.csv">Certainty CSV</a> · <a href="summary/margin.csv">Margin CSV</a> · <a href="pair_results.csv">配对长表</a> · <a href="st_meta.csv">ST 注释</a> · <a href="sc_meta.csv">SC 注释</a></p><p>逐 spot 数据位于 <code>unit_metrics/&lt;pair_id&gt;.csv.gz</code>，每行保存 spot ID 和三项指标。HTML 的图表和数据已内嵌，可独立离线打开；CSV 链接需要保持目录结构。</p><details><summary>配置与来源</summary><pre id="provenance"></pre></details></div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const truth=x=>String(x).toLowerCase()==='true', fmt=x=>x==null||x===''?'—':Number(x).toFixed(4);
+const pct=x=>x==null?'—':(100*Number(x)).toFixed(1)+'%';
+const names={confidence:'Confidence',certainty:'Certainty',margin:'Margin'};
+const relations={same_patient_same_sample:'同患者同样本',same_patient_same_state:'同患者同状态',same_patient_cross_state:'同患者跨状态',other_patient:'其他患者／未识别为同患者'};
+const reasons={cross_cancer_or_organ:'跨癌种／器官',cross_tissue_state:'跨肿瘤状态',missing_SC:'SC 文件缺失',missing_ST:'ST 文件缺失',unknown_tissue_state:'组织状态未知',not_computed_in_source_run:'历史运行未计算此配对'};
+const statuses={success:'成功',failed:'失败',pending:'待计算',excluded:'排除'};
+const index=new Map(D.pairs.map(p=>[p.st_id+'\t'+p.sc_id,p])), scIndex=new Map(D.scs.map(s=>[s.sc_id,s]));
+const platformPairs=D.pairs, currentVersion=D.run.experiment?.name||'platform_off', isUniform=currentVersion==='uniform_prior';
+const versionNames={original:isUniform?'默认 RNA 先验（关闭缩放）':'原始结果',platform_off:'关闭平台缩放',uniform_prior:'均匀先验（关闭缩放）'};
+if(D.platform_comparison){$('platform-comparison').hidden=false;$('platform-version-control').hidden=false;document.querySelector('h1').textContent='关闭平台缩放，能否改善同患者参考排序？'}
+if(isUniform){document.querySelector('h1').textContent='均匀类型先验，能否改善同患者参考排序？';$('experiment-title').textContent='均匀先验与默认 RNA 先验对照';$('experiment-description').textContent='两组均关闭平台缩放，仅把类型先验从参考 RNA 占比改为参考已有类型等权。均匀先验是敏感性实验，不代表 ST 真实组成。仅比较双方候选完整的相同 ST；并列计半胜、患者等权，95%区间来自5000次患者重采样。主判断为 Confidence 的匹配胜出比例，整体分数降低不代表改善。';$('platform-version').options[0].value='uniform_prior';$('platform-version').options[0].textContent=versionNames.uniform_prior;$('platform-version').options[1].textContent=versionNames.original;}
+const heatColors=['#440154','#482475','#414487','#355f8d','#2a788e','#21918c','#22a884','#44bf70','#7ad151','#bddf26','#fde725'];
+function heatColor(v){const x=Math.max(0,Math.min(1,Number(v)))*(heatColors.length-1),i=Math.min(Math.floor(x),heatColors.length-2),t=x-i;const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),a=rgb(heatColors[i]),b=rgb(heatColors[i+1]);return `rgb(${a.map((c,j)=>Math.round(c+(b[j]-c)*t)).join(',')})`}
+document.querySelector('.ramp').style.background=`linear-gradient(90deg,${heatColors.join(',')})`;
+function el(tag,text,cls){let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function table(node,headers,rows){node.replaceChildren();let tr=el('tr');headers.forEach(x=>tr.append(el('th',x)));node.append(tr);rows.forEach(row=>{let tr=el('tr');row.forEach(x=>tr.append(el('td',x)));node.append(tr)})}
+function option(node,value,text){let n=el('option',text);n.value=value;node.append(n)}
+Object.entries(relations).forEach(([key,label])=>{let item=el('span');item.append(el('span',null,'relation-key rel-'+key));item.append(document.createTextNode(label+(key==='other_patient'?'（无边框）':'')));$('relation-legend').append(item)});
+if(D.run.metadata_update){
+ const u=D.run.metadata_update;$('metadata-update').hidden=false;
+ $('metadata-notice').textContent=u.description;$('metadata-limitations').textContent=u.limitations;
+}
+function render(){
+ const metric=$('metric').value, scope=$('scope').value,cancer=$('cancer').value;
+ if(D.platform_comparison){
+  const pc=D.platform_comparison,version=$('platform-version').value;
+  D.pairs=version==='original'?pc.original_pairs:platformPairs;index.clear();D.pairs.forEach(p=>index.set(p.st_id+'\t'+p.sc_id,p));D.patient=pc.summary.filter(p=>p.version===version);
+  const summary=pc.summary.filter(p=>p.view===scope&&p.metric===metric),namesV=versionNames;
+  table($('platform-summary'),['版本','ST / 患者','匹配胜出比例','95%区间','相对对照变化','变化95%区间','匹配第一名ST'],summary.map(p=>[namesV[p.version],p.st_count+' / '+p.patients,pct(p.concordance),pct(p.ci_low)+'–'+pct(p.ci_high),pct(p.delta_vs_original),pct(p.delta_ci_low)+'–'+pct(p.delta_ci_high),p.top1_st_count]));
+  const coverage=pc.coverage.filter(p=>p.view===scope);$('platform-coverage').textContent=`本次固定1299对；历史${pc.historical_coverage.pending||0}对未计算、${pc.historical_coverage.excluded||0}对排除，不新增计算。当前范围：源候选完整 ${coverage.filter(p=>p.source_complete).length} 份ST，双方可比较 ${coverage.filter(p=>p.eligible).length} 份ST。主分析原定35份ST／19位患者，实际分母见表。`;
+  const n=summary.find(p=>p.version===currentVersion);$('platform-finding').textContent=!n?'尚无双方候选完整的ST，不以零代替。':n.delta_ci_low>0?'当前完整集合中观察到较稳定的排序改善；运行未结束时仍属阶段结果。':n.delta_vs_original>0?'当前点估计提高，但区间未支持稳定改善。':'当前未观察到匹配胜出比例改善。整体Confidence降低本身不代表改善。';
+  const rows=pc.samples.filter(p=>p.view===scope&&p.metric===metric);const by=new Map(rows.map(p=>[p.st_id+'\t'+p.version,p]));
+  table($('platform-samples'),['ST','对照平均排名','实验平均排名','对照匹配分差','实验匹配分差'],D.sts.filter(s=>by.has(s.st_id+'\toriginal')).map(s=>{const a=by.get(s.st_id+'\toriginal'),b=by.get(s.st_id+'\t'+currentVersion);return[s.st_id,fmt(a.mean_matched_rank),fmt(b.mean_matched_rank),fmt(a.score_gap),fmt(b.score_gap)]}));
+ }
+ const sts=D.sts.filter(s=>cancer==='all'||s.cancer===cancer), scs=D.scs.filter(s=>cancer==='all'||s.cancer===cancer);
+ const old=$('st').value;$('st').replaceChildren();sts.forEach(s=>option($('st'),s.st_id,s.cancer+' / '+s.patient+' / '+s.st_id));if(sts.some(s=>s.st_id===old))$('st').value=old;
+ $('heat').replaceChildren();let head=el('tr');head.append(el('th','ST ↓ / SC →'));let prev='';
+ scs.forEach(s=>{let c=el('th',s.patient+' · '+s.sc_id);c.title=[s.cancer,s.cohort,s.patient,s.tissue,s.sc_id].join(' / ');let key=s.cancer+s.cohort;if(prev!==key)c.className='block';prev=key;head.append(c)});$('heat').append(head);
+ sts.forEach(s=>{let row=el('tr');row.append(el('td',s.cancer+' / '+s.patient+' / '+s.st_id));let prev='';scs.forEach(c=>{let p=index.get(s.st_id+'\t'+c.sc_id),v=p.status==='success'&&(scope==='all'||Number(p.phase)===1)?p[metric]:null;let cell=el('td');cell.style.background=v==null?'#d6dde3':heatColor(v);let key=c.cancer+c.cohort;if(key!==prev)cell.classList.add('block');prev=key;cell.classList.add('pair-relation','rel-'+p.relation);cell.title=`ST: ${s.st_id}\nSC: ${c.sc_id}\n${names[metric]}: ${fmt(v)}\n${relations[p.relation]||p.relation}\n${scope==='within'&&Number(p.phase)===2?'跨队列：本视图不纳入':statuses[p.status]+' '+(reasons[p.reason]||p.reason||'')}`;row.append(cell)});$('heat').append(row)});
+ renderRanking();
+ const rows=D.patient.filter(p=>p.view===scope);table($('patients'),['指标','患者数','ST 数','平均匹配排名',D.platform_comparison?'胜出比例（并列计半）':'超过其他参考比例','平均分数差','独占第一比例','并列第一比例'],rows.map(p=>[names[p.metric],p.patients,p.st_count,fmt(p.mean_matched_rank),pct(p.fraction_beating_other),fmt(p.mean_gap_to_other),pct(p.exclusive_top1),pct(p.tied_top1)]));
+ const primary=rows.find(p=>p.metric==='confidence');$('finding').textContent=primary?`当前范围：${primary.patients} 位患者、${primary.st_count} 份 ST 进入汇总。同患者参考的 Confidence 平均排名为 ${fmt(primary.mean_matched_rank)}，超过其他患者参考的比例为 ${pct(primary.fraction_beating_other)}。这些是配对关联结果，不构成准确率验证。`:'当前没有满足完整候选比较条件的患者汇总；不以零代替。';
+}
+function renderRanking(){let sid=$('st').value,s=D.sts.find(x=>x.st_id===sid),scope=$('scope').value,metric=$('metric').value;if(!s)return;
+ let pairs=D.pairs.filter(p=>p.st_id===sid&&scIndex.get(p.sc_id).cancer===s.cancer&&(scope==='all'||Number(p.phase)===1));
+ pairs.sort((a,b)=>(a.status==='success'?0:1)-(b.status==='success'?0:1)||(b[metric]??-1)-(a[metric]??-1)||a.sc_id.localeCompare(b.sc_id));
+ $('type-audit').hidden=!isUniform||$('platform-version').value!=='uniform_prior';if(isUniform){const candidateIds=new Set(pairs.filter(p=>p.status==='success').map(p=>p.sc_id));const allocations=(D.type_allocation||[]).filter(x=>x.st_id===sid&&candidateIds.has(x.sc_id)).sort((a,b)=>a.cell_fraction-b.cell_fraction);table($('type-table'),['SC','类型','参考细胞占比','参考RNA占比','均匀先验','ST平均权重','ST最高权重类型占比'],allocations.map(x=>[x.sc_id,x.cell_type,pct(x.cell_fraction),pct(x.rna_fraction),pct(x.uniform_prior),pct(x.mean_weight),pct(x.winner_fraction)]));}
+ $('stinfo').textContent=`${s.cohort} · ${s.patient} · ${s.tissue} · Visium / sST；${pairs.filter(p=>p.status==='success').length} 个有效候选。相同数值保留并列排名。${s.pairing_notes?' 登记说明：'+s.pairing_notes:''}${s.tissue_source?' 组织状态来源：'+s.tissue_source:''}`;
+ table($('ranking'),['排名','SC','队列 / 患者','匹配关系','Confidence','Certainty','Margin','类型 K','SC 细胞数','使用基因数','状态 / 原因'],pairs.map(p=>{let c=scIndex.get(p.sc_id);return[p[metric+'_rank_'+scope]??'—',p.sc_id,c.cohort+' / '+c.patient,relations[p.relation]||p.relation,...['confidence','certainty','margin'].map(m=>fmt(p[m])),p.n_classes||'—',p.reference_n_cells||'—',p.scoring_n_genes||'—',statuses[p.status]+' '+(reasons[p.reason]||p.reason||'')]}));
+}
+$('runstatus').textContent=`运行状态：${D.run.metadata_update?'Metadata 已更新；未新增 GA 计算':D.run.status} · 快照时间：${D.snapshot_utc||D.run.created} · 本报告聚合：${D.aggregation} · 刷新页面查看已同步快照`;
+[['ST',D.sts.length],['SC',D.scs.length],['成功配对',D.counts.success||0],['失败 / 待计算',(D.counts.failed||0)+' / '+(D.counts.pending||0)],['排除配对',D.counts.excluded||0]].forEach(([label,value])=>{let n=el('div',label,'kpi');n.append(el('strong',value));$('kpis').append(n)});
+[...new Set(D.sts.map(s=>s.cancer))].forEach(c=>option($('cancer'),c,c));
+$('aggregation').textContent=`每个 spot 等权；sample-level 使用 ${D.aggregation==='median'?'中位数':'均值'}。颜色范围固定为 0–1，数值越大表示类型分配越集中。`;
+let counts={};D.pairs.forEach(p=>{let key=statuses[p.status]+' / '+(reasons[p.reason]||p.reason||'无');counts[key]=(counts[key]||0)+1});table($('reasons'),['状态 / 原因','配对数量'],Object.entries(counts).sort((a,b)=>b[1]-a[1]));
+$('provenance').textContent=JSON.stringify(D.run,null,2);
+['metric','scope','cancer','platform-version'].forEach(id=>$(id).addEventListener('change',render));$('st').addEventListener('change',renderRanking);render();
+</script></html>

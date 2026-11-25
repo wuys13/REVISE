@@ -1,0 +1,195 @@
+{
+  "task": "Read-only verification of CNWTB paired SC/ST identity, paths, metadata and registered upstream lineage",
+  "checked_at": "2026-10-18T12:01:02.944282+08:00",
+  "commit": "da91527dc7fd1f183fb50b021ca33b4706dac330",
+  "branch": "revise-2.0",
+  "local_execution": "/Users/jiaoyifeng/PycharmProjects/revise-2.0",
+  "local_analysis_interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "remote_notebook": "jyf-h800",
+  "remote_notebook_id": "6403acda-c1be-4569-beaf-44da0285fad5",
+  "remote_host": "jyf-h800--44da0285fad5-b3czq33ept",
+  "remote_interpreter": "/inspire/hdd/project/sais-phenotype-fm/public/jiaoyifeng/REVISE/.venv/bin/python",
+  "remote_execution_directory": "/tmp",
+  "remote_transport": "qz-runner, authenticated existing notebook; successful sync scripts returned exit 0",
+  "input_fingerprints": {
+    "cnwtb_paired_sc_st_slice_pairs.csv": {
+      "size": 23774,
+      "mtime_ns": 1792210426000000000,
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_paired_sc_st_slice_pairs.csv",
+      "sha256": "f2e352ac8583600f4592a650396546072181ee9a880eddda291786ece478adbe"
+    },
+    "cnwtb_sc_to_spatial_mapping.csv": {
+      "size": 226023,
+      "mtime_ns": 1792210426000000000,
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/cnwtb_sc_to_spatial_mapping.csv",
+      "sha256": "1e107b8f8ed7aa65f62875687018f2545430dc512c62afc6945519cdc09474f9"
+    },
+    "delivered_reference_h5ad_meta.csv": {
+      "size": 1025591,
+      "mtime_ns": 1792210414000000000,
+      "realpath": "/inspire/hdd/project/sais-phenotype-fm/public/wuyushuai/data/REVISE_ref/delivered_reference_h5ad_meta.csv",
+      "sha256": "07c13f6e61607e839e18f284f8c2793b299ec8f7726649e9612824e9ee27ea0a"
+    }
+  },
+  "input_h5ad_fingerprints": "remote_evidence.json contains stat and obs/var SHA256 for 78 paired H5AD + 4 upstream H5AD; E-MTAB upstream metadata-axis comparison is in extra_evidence.json",
+  "n_unique_h5ad_checked": 83,
+  "n_paired_h5ad_checked": 78,
+  "n_upstream_h5ad_checked": 5,
+  "final_paired_csv_sha256": "f2e352ac8583600f4592a650396546072181ee9a880eddda291786ece478adbe",
+  "verification_scope": [
+    "All 39 CSV rows; path existence and H5AD metadata read",
+    "SC sample identities; ST sample identities or raw barcodes",
+    "SC source-subset cell and gene axes; no full expression comparison",
+    "ST finite spatial coordinates and common gene-name counts",
+    "GEO sample/series records, BioStudies SDRF/IDF, Zenodo metadata archive",
+    "Public RCC H5 barcode sequence equality; breast public annotation barcode scope comparison"
+  ],
+  "not_verified": [
+    "Exact same physical SC/ST section",
+    "Genotype-based donor identity",
+    "Full expression matrices and numerical preprocessing",
+    "CID4465 actual replacement source lineage",
+    "Reasons for breast spot-set differences",
+    "Authoritative corrections for public E-MTAB ages and ST HER2 composite labels"
+  ],
+  "summary": {
+    "n_pairs": 39,
+    "n_unique_sc": 39,
+    "n_unique_st": 39,
+    "cohorts": {
+      "GSE210038": 2,
+      "GSE278456": 2,
+      "E-MTAB-13526": 25,
+      "GSE189357": 6,
+      "GSE176078": 4
+    },
+    "all_pair_paths_open": true,
+    "all_counts_match": true,
+    "all_sc_internal_sample_ids_match": true,
+    "st_internal_sample_ids_match": 37,
+    "sc_source_axes_match": 38,
+    "issues": {
+      "ST_TISSUE_MISSING": 14,
+      "SLICE_LEVEL_WORDING_NOT_ESTABLISHED": 14,
+      "ST_INTERNAL_SAMPLE_ID_MISSING": 2,
+      "SC_SOURCE_PATH_MISSING_IN_PAIR_TABLE": 25,
+      "DIRECT_SAME_SLICE_UNSUPPORTED": 25,
+      "IMMUNE_ENRICHED_SC_REFERENCE": 16,
+      "UPSTREAM_AGE_CONFLICT": 17,
+      "ST_BARCODE_SCOPE_DIFFERS_FROM_PUBLIC_METADATA": 4,
+      "ST_HER2_FIELDS_INTERNALLY_CONFLICT": 2,
+      "GLOBAL_TABLE_PATIENT_ALIAS_INCONSISTENT": 1,
+      "SC_SOURCE_PATH_WRONG": 1
+    },
+    "emt_facs": {
+      "CD45+": 16,
+      "CD235a-": 9
+    },
+    "minimum_common_gene_names": 14811,
+    "breast_public_metadata": {
+      "CID4290": {
+        "public_metadata_spots": 2432,
+        "remote_h5ad_spots": 2714,
+        "public_subtypes": [
+          "ER"
+        ],
+        "public_patient_ids": [
+          "CID4290"
+        ],
+        "missing_barcodes": 6,
+        "count_comparison": "not_performed: nCount_RNA/nFeature_RNA absent in H5AD obs",
+        "unannotated_remote_spots": 288
+      },
+      "CID4465": {
+        "public_metadata_spots": 1211,
+        "remote_h5ad_spots": 1310,
+        "public_subtypes": [
+          "TNBC"
+        ],
+        "public_patient_ids": [
+          "CID4465"
+        ],
+        "missing_barcodes": 0,
+        "count_comparison": "not_performed: nCount_RNA/nFeature_RNA absent in H5AD obs",
+        "unannotated_remote_spots": 99
+      },
+      "CID44971": {
+        "public_metadata_spots": 1162,
+        "remote_h5ad_spots": 1322,
+        "public_subtypes": [
+          "TNBC"
+        ],
+        "public_patient_ids": [
+          "CID44971"
+        ],
+        "missing_barcodes": 2,
+        "count_comparison": "not_performed: nCount_RNA/nFeature_RNA absent in H5AD obs",
+        "unannotated_remote_spots": 162
+      },
+      "CID4535": {
+        "public_metadata_spots": 1127,
+        "remote_h5ad_spots": 1431,
+        "public_subtypes": [
+          "ER"
+        ],
+        "public_patient_ids": [
+          "CID4535"
+        ],
+        "missing_barcodes": 2,
+        "count_comparison": "not_performed: nCount_RNA/nFeature_RNA absent in H5AD obs",
+        "unannotated_remote_spots": 306
+      }
+    },
+    "rcc_raw_barcodes": [
+      {
+        "sample": "GSM6415705",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6415nnn/GSM6415705/suppl/GSM6415705_GLMF1_filtered_feature_bc_matrix.h5",
+        "n_barcodes": 3199,
+        "barcodes_sha256": "0ea4fe52919ce0a73141ec47cfb3bb3302e235b2b63d0e6a418798e5210027f6",
+        "barcode_first3": [
+          "AAACAATCTACTAGCA-1",
+          "AAACACCAATAACTGC-1",
+          "AAACAGAGCGACTCCT-1"
+        ],
+        "remote_h5ad_same_barcode_order": true
+      },
+      {
+        "sample": "GSM6415706",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6415nnn/GSM6415706/suppl/GSM6415706_GLMF2_filtered_feature_bc_matrix.h5",
+        "n_barcodes": 3880,
+        "barcodes_sha256": "398366888eb6e9f78fdb82a28da4084d0a5cfadc409a43c1faa3bc4174d66fb2",
+        "barcode_first3": [
+          "AAACAAGTATCTCCCA-1",
+          "AAACACCAATAACTGC-1",
+          "AAACAGAGCGACTCCT-1"
+        ],
+        "remote_h5ad_same_barcode_order": true
+      }
+    ],
+    "source_tables_unchanged": {
+      "cnwtb_paired_sc_st_slice_pairs.csv": true,
+      "cnwtb_sc_to_spatial_mapping.csv": true,
+      "delivered_reference_h5ad_meta.csv": true
+    }
+  },
+  "source_modifications": false,
+  "science_runs": false,
+  "new_commit": false,
+  "output_entry": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/audit_report.txt",
+  "row_results": "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/row_audit.csv",
+  "evidence_files": [
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/remote_evidence.json",
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/lineage_evidence.json",
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/extra_evidence.json",
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/public_evidence.json",
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/audit_summary.json",
+    "/Users/jiaoyifeng/PycharmProjects/revise-2.0/results/cnwtb_pairing_audit/20261018/row_audit.json"
+  ],
+  "repository_handoff": "Repository README, AGENTS.md and acceptance.md read. Relative ../../AGENTS.md, ../../README.md and ../../docs/collaboration.md are absent at this checkout. Existing unrelated untracked GA work preserved.",
+  "tool_notes": [
+    "CPU notebook has no target mount; jyf-h800 used with /tmp workdir",
+    "One read-only Excel XML extraction attempt failed on an empty cell, fixed and rerun; failed log preserved",
+    "Jina reader unavailable; primary public source HTTP and agent-reach Exa used",
+    "RCC full downloads timed out; subsequent HTTP range barcode-only reads succeeded. Partial downloads are not evidence."
+  ]
+}
