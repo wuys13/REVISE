@@ -62,6 +62,55 @@ def batch_config(tmp_path):
     return path
 
 
+def test_atlas_reference_is_consumed_and_bound_to_reconstruction(tmp_path, fake_solver, monkeypatch):
+    from revise.batch.reference_atlas import AtlasSelections
+    from revise.batch.runner import run_batch, verify_reconstruction_task
+    from revise.batch.config import resolve_sample
+    from revise.batch.sample import file_identity
+
+    root = tmp_path / 'data/COADREAD/spatial-01'
+    document = make_sample(root, cell_types=None)
+    document['inputs']['reference'] = {'atlas': {
+        'project_root': '../../../atlas-project',
+        'delivery_group': 'COADREAD',
+        'sample_id': 'external-reference',
+    }}
+    (root / 'batch.yaml').write_text(yaml.safe_dump(document))
+    manifest = tmp_path / 'samples.tsv'
+    manifest.write_text('sample_id\texternal-reference\n')
+    config = batch_config(tmp_path)
+    receipt = {
+        'release': {'version_id': 'signed-one'},
+        'manifest': file_identity(manifest),
+        'reference': file_identity(root / 'reference.h5ad'),
+        'sample': {'sample_id': 'external-reference', 'delivery_dir': 'COADREAD'},
+    }
+
+    def select(self, selector):
+        assert selector == {'project_root': str(tmp_path / 'atlas-project'),
+                            'delivery_group': 'COADREAD', 'sample_id': 'external-reference'}
+        return receipt
+
+    monkeypatch.setattr(AtlasSelections, 'select', select)
+    assert run_batch(config)['summary']['succeeded'] == 1
+    first = verify_reconstruction_task(resolve_sample(config, root))
+    assert first['inputs']['reference_atlas'] == receipt
+    assert first['inputs']['sources']['reference_manifest'] == receipt['manifest']
+    assert first['inputs']['sources']['reference'] == receipt['reference']
+    assert run_batch(config)['summary']['reused'] == 1
+
+    receipt['release'] = {'version_id': 'signed-two'}
+    assert run_batch(config)['summary']['succeeded'] == 1
+    second = verify_reconstruction_task(resolve_sample(config, root))
+    assert first['fingerprint'] != second['fingerprint']
+    assert len(fake_solver) == 2
+
+    manifest.write_text('changed after selection\n')
+    report = run_batch(config)
+    assert report['summary']['failed'] == 1
+    assert 'manifest changed after atlas selection' in report['tasks'][0]['error']
+
+
 @pytest.fixture
 def fake_solver(monkeypatch):
     from revise.batch import runner

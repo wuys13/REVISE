@@ -18,6 +18,7 @@ import traceback
 import yaml
 
 from .config import ResolvedSample, discover_samples, load_batch_config, resolve_sample
+from .reference_atlas import AtlasSelections
 from .sample import file_identity, read_sample
 from revise.utils.labels import normalize_cell_type_label
 
@@ -99,13 +100,18 @@ def _reconstruction_inputs(sample, document: dict) -> dict[str, dict[str, str]]:
         identities['pm_on_cell'] = file_identity(Path('/') / prior['path'])
     if sample.reference_config_path is not None:
         identities['reference_config'] = file_identity(sample.reference_config_path)
+    atlas = sample.metadata.get('reference_atlas')
+    if atlas is not None:
+        identities['reference_manifest'] = file_identity(Path(atlas['manifest']['path']))
+        if identities['reference'] != atlas['reference'] or identities['reference_manifest'] != atlas['manifest']:
+            raise ValueError('Selected atlas inputs changed; retry with stable inputs')
     return identities
 
 
 def _reconstruction_fingerprint(sample, document: dict, identities: dict, code: dict,
                                 *, cell_type: str | None = None) -> str:
     delivery_version = 1 if sample.modality == 'iST' and cell_type is not None else 2
-    return _digest({
+    fingerprint_fields = {
         'fingerprint_version': 3,
         'delivery_protocol_version': delivery_version,
         'sample': sample.sample_id,
@@ -115,7 +121,10 @@ def _reconstruction_fingerprint(sample, document: dict, identities: dict, code: 
         'cell_type': cell_type,
         'reference_preparation': sample.metadata.get('reference_preparation'),
         'code': code,
-    })
+    }
+    if 'reference_atlas' in sample.metadata:
+        fingerprint_fields['reference_atlas'] = sample.metadata['reference_atlas']
+    return _digest(fingerprint_fields)
 
 
 def _cell_types(document: dict) -> list[str | None]:
@@ -187,6 +196,7 @@ def application_document(sample, cell_type: str | None, output_root: Path) -> di
         doc['inputs']['st']['expression'] = st_declaration
     reference = doc['inputs']['reference']
     reference.pop('config', None)
+    reference.pop('atlas', None)
     reference['path'] = str(sample.reference_path).lstrip('/')
     reference['format'] = 'h5ad'
     prior = doc['inputs'].get('pm_on_cell')
@@ -726,6 +736,7 @@ def _run_samples(config_path: Path, root: Path, output: Path) -> dict:
               'output_root': str(output), 'tasks': [], 'summary': {}}
     _json(report_path, report)
     code = _code_identity()
+    atlas_selections = AtlasSelections()
     for path in paths:
         sample_id = path.relative_to(root).as_posix()
         destination = output / path.relative_to(root)
@@ -745,7 +756,7 @@ def _run_samples(config_path: Path, root: Path, output: Path) -> dict:
                     _json(sample_control / 'sample.json', {'sample_id': sample_id, 'status': 'inactive'})
                 continue
             labels = _cell_types(resolved.document)
-            sample = read_sample(resolved)
+            sample = read_sample(resolved, atlas_selections=atlas_selections)
         except Exception as exc:
             task = {'sample_id': sample_id, 'sample_dir': str(path), 'status': 'failed', 'error': f'{type(exc).__name__}: {exc}'}
             report['tasks'].append(task)

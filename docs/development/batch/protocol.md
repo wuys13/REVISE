@@ -44,7 +44,7 @@ The [batch YAML templates](../../../configs/batch/) demonstrate shared CRC refer
 | `modality` | Required hST, iST or sST; maps to the existing single-run route. |
 | `coordinates` | Required `unit: um \| pixel`; optional positive `microns_per_coordinate`. |
 | `enabled` | Boolean, defaults to true; lower levels may override it. |
-| `inputs.reference` | H5AD path and optional filter pair, or exclusive `config` pointing to a prepared reference YAML. |
+| `inputs.reference` | Direct H5AD path, prepared reference YAML via `config`, or a signed atlas sample via `atlas`. |
 | `inputs.pm_on_cell` | Optional existing single-run mapping input, with a path relative to its YAML. |
 | `algorithm`, `preprocessing` | Existing single-run solver and QC settings. |
 | `global_anchoring`, `local_refinement` | Existing GA/LR settings; iST `cell_types` is optional. Omitting it selects the whole-sample path; an explicit list remains the legacy per-type compatibility path. |
@@ -68,6 +68,38 @@ format or filters. Preparation is a separate explicit step; batch never runs
 candidate screening. The selected whole-file reference replaces legacy filters
 before input validation and fingerprinting. Config/report identities and selected
 file content participate in reuse checks. See the [two-step guide](../reconstruction-analysis/plans/reference-preparation.md).
+
+### Signed atlas reference input
+
+Declare the atlas project, delivery group and a compatible reference sample in
+the project or sample's `batch.yaml`.
+
+```yaml
+inputs:
+  reference:
+    atlas:
+      project_root: ../REVISE_sc_data
+      delivery_group: COADREAD
+      sample_id: CNP0004138_XFZ-02-POSTT
+```
+
+`project_root` resolves relative to the YAML declaring it. The atlas release
+registry supplies the current version. Use `version: V2` to lock a historical
+reference or provide `registry` (a path relative to the declaring YAML) to
+read an isolated release registry. Use either `version` or `registry`. The
+delivery group and exact sample come from the selected version's signed Meta.
+Choose a sample with the gene axis and label columns required by the spatial
+sample and its reconstruction route. Existing expression declarations and
+reference filter pairs can still be supplied alongside `atlas`.
+
+`batch_reconstruct.py --config batch.yaml` passes the selected H5AD to the
+reconstruction engine. The handoff records the version, signed Meta path and
+digest, selected Meta row, and H5AD path and digest under
+`inputs.reference_atlas`. Signature and input changes invalidate batch reuse.
+`CatalogBatchDispatcher` can use the same reader via `reference_atlas` in its
+own spec. This mode resolves the catalog's explicit `reference_sample_id` or
+the sample ID in its recorded `reference_h5ad`. The routing-only historical
+specs with `sc_ref_root` keep their original paths.
 
 ## Standard ST and reference files
 

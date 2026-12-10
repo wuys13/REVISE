@@ -11,6 +11,7 @@ import numpy as np
 from scipy import sparse
 
 from .config import ResolvedSample
+from .reference_atlas import AtlasSelections
 
 
 @dataclass
@@ -60,7 +61,7 @@ def _validate(adata, role: str) -> None:
             raise ValueError(f'{role}.X must be finite and nonnegative')
 
 
-def read_sample(resolved: ResolvedSample) -> BatchSample:
+def read_sample(resolved: ResolvedSample, *, atlas_selections: AtlasSelections | None = None) -> BatchSample:
     """Validate input eligibility; QC, filtering and reconstruction stay in the engine."""
     document = resolved.document
     modality = document.get('modality')
@@ -80,6 +81,7 @@ def read_sample(resolved: ResolvedSample) -> BatchSample:
     ref_spec = document.get('inputs', {}).get('reference', {})
     reference_config_path = None
     reference_preparation = None
+    reference_atlas = None
     if 'config' in ref_spec:
         if set(ref_spec) != {'config'}:
             raise ValueError('inputs.reference.config is exclusive with direct reference fields')
@@ -89,9 +91,12 @@ def read_sample(resolved: ResolvedSample) -> BatchSample:
         ref_path = Path(ref_path).resolve()
         if not isinstance(reference_preparation, dict):
             raise ValueError('Reference preparation evidence must be a mapping')
+    elif 'atlas' in ref_spec:
+        reference_atlas = (atlas_selections or AtlasSelections()).select(ref_spec['atlas'])
+        ref_path = Path(reference_atlas['reference']['path'])
     else:
         if not ref_spec.get('path'):
-            raise ValueError('inputs.reference.path or inputs.reference.config must be explicit')
+            raise ValueError('inputs.reference must specify a path, preparation config or atlas sample')
         if (set(ref_spec) - {'path', 'format', 'filter_column', 'filter_value', 'expression'}
                 or ref_spec.get('format', 'h5ad') != 'h5ad'):
             raise ValueError('reference must be standard H5AD with optional filter_column/filter_value')
@@ -104,6 +109,13 @@ def read_sample(resolved: ResolvedSample) -> BatchSample:
     if modality == 'iST' and (not isinstance(subtype, str) or not subtype.strip()):
         raise ValueError('local_refinement.subtype_column must be explicit for iST')
     sources = {'spatial': file_identity(st_path), 'reference': file_identity(ref_path)}
+    if reference_atlas is not None:
+        if sources['reference'] != reference_atlas['reference']:
+            raise ValueError('Reference H5AD changed after atlas selection; retry with stable inputs')
+        manifest = file_identity(Path(reference_atlas['manifest']['path']))
+        if manifest != reference_atlas['manifest']:
+            raise ValueError('Reference manifest changed after atlas selection; retry with stable inputs')
+        sources['reference_manifest'] = manifest
     if reference_config_path is not None:
         sources['reference_config'] = file_identity(reference_config_path)
     st = ad.read_h5ad(st_path, backed='r')
@@ -136,6 +148,8 @@ def read_sample(resolved: ResolvedSample) -> BatchSample:
     finally:
         st.file.close()
     current_sources = {'spatial': file_identity(st_path), 'reference': file_identity(ref_path)}
+    if reference_atlas is not None:
+        current_sources['reference_manifest'] = file_identity(Path(reference_atlas['manifest']['path']))
     if reference_config_path is not None:
         current_sources['reference_config'] = file_identity(reference_config_path)
     if sources != current_sources:
@@ -152,6 +166,8 @@ def read_sample(resolved: ResolvedSample) -> BatchSample:
     }
     if reference_preparation is not None:
         metadata['reference_preparation'] = reference_preparation
+    if reference_atlas is not None:
+        metadata['reference_atlas'] = reference_atlas
     return BatchSample(
         resolved.sample_id, modality, resolved.root, document, st_path, ref_path,
         metadata, reference_config_path=reference_config_path,

@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from .reference_atlas import normalize_atlas_selector
+
 
 ROOT_FIELDS = {'schema_version', 'input_root', 'output_root'}
 MAPPING_FIELDS = {'coordinates', 'inputs', 'algorithm', 'preprocessing', 'global_anchoring',
@@ -68,6 +70,11 @@ def _read(path: Path, *, project: bool) -> tuple[dict, dict]:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError('inputs.reference.config must be explicit')
             spec['config'] = str((path.parent / value).resolve())
+            continue
+        if role == 'reference' and 'atlas' in spec:
+            if set(spec) - {'atlas', 'expression', 'filter_column', 'filter_value'}:
+                raise ValueError('inputs.reference.atlas is exclusive with reference path, format and config')
+            spec['atlas'] = normalize_atlas_selector(spec['atlas'], path.parent)
             continue
         value = spec.get('path')
         if not isinstance(value, str) or not value.strip():
