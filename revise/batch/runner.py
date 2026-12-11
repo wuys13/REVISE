@@ -19,6 +19,7 @@ import yaml
 
 from .config import ResolvedSample, discover_samples, load_batch_config, resolve_sample
 from .reference_atlas import AtlasSelections
+from .reference_labels import write_reference_copy
 from .sample import file_identity, read_sample
 from revise.utils.labels import normalize_cell_type_label
 
@@ -124,6 +125,7 @@ def _reconstruction_fingerprint(sample, document: dict, identities: dict, code: 
     }
     if 'reference_atlas' in sample.metadata:
         fingerprint_fields['reference_atlas'] = sample.metadata['reference_atlas']
+        fingerprint_fields['reference_labels'] = sample.metadata['reference_labels']
     return _digest(fingerprint_fields)
 
 
@@ -473,6 +475,12 @@ def _run_task(sample, cell_type: str | None, code: dict, output_root: Path) -> d
         _json(state_path, state)
         _json(root / 'analysis' / 'analysis.json', {'status': 'not_run', 'reconstruction_fingerprint': fingerprint})
         _json(handoff_path, dict(result, schema_version=1, status='running'))
+        if 'reference_labels' in sample.metadata:
+            # The engine reads the labelled copy; fingerprints stay bound to the signed original.
+            labelled = write_reference_copy(sample.metadata['reference_labels'], cell_type=cell_type)
+            sample.metadata['reference_labels'] = labelled
+            document['inputs']['reference']['path'] = labelled['copy']['path'].lstrip('/')
+            config_path.write_text(yaml.safe_dump(document, sort_keys=False))
         execute_kwargs = (
             {'reference_config': sample.reference_config_path}
             if sample.reference_config_path is not None else {}

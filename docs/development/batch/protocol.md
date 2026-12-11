@@ -84,13 +84,43 @@ inputs:
 ```
 
 `project_root` resolves relative to the YAML declaring it. The atlas release
-registry supplies the current version. Use `version: V2` to lock a historical
-reference or provide `registry` (a path relative to the declaring YAML) to
-read an isolated release registry. Use either `version` or `registry`. The
-delivery group and exact sample come from the selected version's signed Meta.
+registry supplies the current version. To lock a signed release (R2 or later),
+set `version` to its full directory name, such as `20261210-unified-r2`, or
+provide `registry` (a path relative to the declaring YAML) to read an isolated
+release registry. Use either `version` or `registry`. The delivery group and
+exact sample come from the selected version's signed Meta.
+
+V2 predates this layout (it has no `SHA256SUMS`), so `atlas` cannot read it. To
+reproduce a V2 run, point `inputs.reference.path` at the H5AD under
+`REVISE_sc_data/3_outputs/3_releases/20261025-v2/`.
 Choose a sample with the gene axis and label columns required by the spatial
 sample and its reconstruction route. Existing expression declarations and
 reference filter pairs can still be supplied alongside `atlas`.
+
+Atlas releases leave some cells unlabelled. For every route, REVISE writes a
+labelled copy of an atlas reference to `<sample output>/.revise/reference_labelled.h5ad`
+before reconstruction and never changes the signed H5AD. `atlas.label_policy`
+selects the broad-label rule defined by the atlas in `tools/level1_policy.py`:
+`strict` (default, signed `Level 1` only) or `pipeline_first` (fill signed
+blanks from the annotation pipeline). Rules other than `strict` require
+`broad_column: Level 1`. Cells whose broad label stays blank are removed; blank
+subtypes are kept and follow the usual per-type eligibility. The run fails if no
+labelled cell remains, or if a requested broad type has none. The handoff
+records the policy, cell counts, original file identity and copy path under
+`inputs.reference_labels`. Direct `path` references are used as supplied, and
+sST/hST still require their label columns to be complete.
+
+```yaml
+inputs:
+  reference:
+    atlas:
+      project_root: ../REVISE_sc_data
+      delivery_group: LUAD
+      sample_id: E-MTAB-13526_P24_T1
+      label_policy: pipeline_first
+global_anchoring:
+  broad_column: Level 1
+```
 
 `batch_reconstruct.py --config batch.yaml` passes the selected H5AD to the
 reconstruction engine. The handoff records the version, signed Meta path and

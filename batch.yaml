@@ -15,9 +15,9 @@ preprocessing:
     min_transcript_counts: null
     min_cell_counts: 100
 global_anchoring:
-  broad_column: Level1
+  broad_column: Level 1
 local_refinement:
-  subtype_column: Level2
+  subtype_column: Level 2
   include_cell_types: null
   exclude_cell_types:
   - Tumor

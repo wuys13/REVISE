@@ -11,8 +11,9 @@ def normalize_atlas_selector(value: dict, base: Path) -> dict:
     required = {'project_root', 'delivery_group', 'sample_id'}
     if not isinstance(value, dict) or not required <= value.keys():
         raise ValueError('inputs.reference.atlas requires project_root, delivery_group and sample_id')
-    if value.keys() - required - {'version', 'registry'}:
-        raise ValueError('inputs.reference.atlas only accepts project_root, delivery_group, sample_id, version and registry')
+    if value.keys() - required - {'version', 'registry', 'label_policy'}:
+        raise ValueError('inputs.reference.atlas only accepts project_root, delivery_group, sample_id, version, '
+                         'registry and label_policy')
     if any(not isinstance(item, str) or not item.strip() for item in value.values()):
         raise ValueError('inputs.reference.atlas fields must be nonempty strings')
     if 'version' in value and 'registry' in value:

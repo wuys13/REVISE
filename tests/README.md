@@ -85,6 +85,7 @@ environment variables documented in their modules and CI jobs.
 | `application/test_ist_publication.py` | iST publication | Paired identity, mean/random assembly and transactional switching | Output-mode edits | Small synthetic carriers only |
 | `batch/test_config.py` | Hierarchical configuration | Inheritance, declaring-file paths, discovery and configuration snapshots | Batch input edits | YAML and directory fixtures |
 | `batch/test_sample.py` | Standard H5AD inputs | Read-only protocol validation and shared reference identity | Batch input edits | Backed H5AD fixtures; no conversion |
+| `batch/test_reference_labels.py` | Labelled atlas reference copy | Blank broad cells dropped per policy, blank subtypes kept, signed source untouched | Atlas reference or label rule edits | Synthetic AnnData; stand-in rule module |
 | `batch/test_runner.py` | Batch execution and handoff | Failure isolation, invalidation, path safety and pairing roles | Batch lifecycle edits | Solver stand-in; no scientific validation |
 | `batch/test_analysis.py` | Analysis adapters | Execution, reuse, prerequisites, failures and rollback | Analysis framework edits | Actual fixture adapters; no impact algorithms |
 | `batch/test_cli.py` | Batch entrypoints | Source help and installed script declarations | CLI/package edits | Declaration and launch behavior |

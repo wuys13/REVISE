@@ -12,6 +12,7 @@ from scipy import sparse
 
 from .config import ResolvedSample
 from .reference_atlas import AtlasSelections
+from .reference_labels import COPY_NAME, broad_labels, rules_path
 
 
 @dataclass
@@ -82,6 +83,7 @@ def read_sample(resolved: ResolvedSample, *, atlas_selections: AtlasSelections |
     reference_config_path = None
     reference_preparation = None
     reference_atlas = None
+    reference_labels = None
     if 'config' in ref_spec:
         if set(ref_spec) != {'config'}:
             raise ValueError('inputs.reference.config is exclusive with direct reference fields')
@@ -130,12 +132,23 @@ def read_sample(resolved: ResolvedSample, *, atlas_selections: AtlasSelections |
             for column in dict.fromkeys([broad] + ([subtype] if subtype else [])):
                 if column not in ref.obs:
                     raise ValueError(f'reference label column {column!r} must exist')
-                if (modality != 'iST'
+                if (modality != 'iST' and reference_atlas is None
                         and (ref.obs[column].isna().any()
                              or ref.obs[column].astype(str).str.strip().eq('').any())):
                     raise ValueError(
                         f'reference label column {column!r} must be non-null for {modality}'
                     )
+            if reference_atlas is not None:
+                # Atlas blanks are handled by a labelled copy written at execution time.
+                policy = ref_spec['atlas'].get('label_policy', 'strict')
+                rules = rules_path(ref_spec['atlas']['project_root'], broad, policy)
+                labels = broad_labels(ref.obs, rules=rules, policy=policy, broad_column=broad)
+                reference_labels = {
+                    'label_policy': policy, 'broad_column': broad, 'rules': None if rules is None else file_identity(rules),
+                    'source': sources['reference'], 'n_obs': int(ref.n_obs),
+                    'n_removed': int((labels == '').sum()),
+                    'copy_path': str(resolved.output_root / resolved.sample_id / '.revise' / COPY_NAME),
+                }
             column, value = ref_spec.get('filter_column'), ref_spec.get('filter_value')
             if (column is None) != (value is None):
                 raise ValueError('reference filter_column and filter_value must be supplied together')
@@ -168,6 +181,7 @@ def read_sample(resolved: ResolvedSample, *, atlas_selections: AtlasSelections |
         metadata['reference_preparation'] = reference_preparation
     if reference_atlas is not None:
         metadata['reference_atlas'] = reference_atlas
+        metadata['reference_labels'] = reference_labels
     return BatchSample(
         resolved.sample_id, modality, resolved.root, document, st_path, ref_path,
         metadata, reference_config_path=reference_config_path,
