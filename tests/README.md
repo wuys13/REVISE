@@ -71,6 +71,7 @@ environment variables documented in their modules and CI jobs.
 | `recon/test_provenance_identity.py` | `revise/utils/provenance.py` | Hashes, canonical identities, and deterministic paths | Provenance edits | Identity mechanics only |
 | `recon/test_run_manifest.py` | Framework/provenance run envelope | Unique run directories, locks, and terminal manifests | Run-lifecycle edits | Local filesystem only |
 | `recon/test_runtime_validation_errors.py` | Framework validation policies | Error typing and command failure semantics | Validation edits | Synthetic invalid requests |
+| `reference_preparation/test_profile_match.py` | `revise/reference_preparation/profile_match.py` | ST-to-SC reference matching: sex and on/off identity filter, log-CPM Pearson score, candidate ranking, AnnData pseudobulk | Reference-matching edits | Synthetic profiles and AnnData only; no biological accuracy claim |
 | `repository/test_documentation_contract.py` | README/docs/package metadata | Public claims match code and tests | Documentation/interface edits | Claim consistency only |
 | `repository/test_entrypoint_boundaries.py` | `reconstruct.py`, `reproduce/benchmark_main.*`, and `revise.benchmark` | The root owns the Application CLI and both frontends meet at the shared engine | Entrypoint or package-boundary changes | Entrypoint/path behavior only |
 | `repository/test_import_side_effects.py` | Package imports and optional analysis imports | Host environment stays unchanged; lazy optional imports | Import/dependency edits | Subprocess import behavior |
