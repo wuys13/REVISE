@@ -527,6 +527,15 @@ class ScSvcApplicationStrategy(RunnerBackedStrategy):
         sub_cell_type_col = ctx.columns["sub_cell_type_col"]
         resolutions = list(sc_cfg["resolutions"])
         select_res = sc_cfg.get("select_resolution")
+        # Optional repairs of Local Refinement; the defaults keep the original behaviour and call signature.
+        selection = str(sc_cfg.get("selection") or "align")
+        min_donors = int(sc_cfg.get("min_donors") or 0)
+        unrefined_types = str(sc_cfg.get("unrefined_types") or "skip")
+        refinement_kwargs = {}
+        if selection != "align":
+            refinement_kwargs["selection"] = selection
+        if min_donors > 0:
+            refinement_kwargs["min_donors"] = min_donors
 
         selected = _optional_concrete_cell_type(sc_cfg.get("select_ct"))
         if selected is None:
@@ -565,6 +574,29 @@ class ScSvcApplicationStrategy(RunnerBackedStrategy):
             ]
             valid_subtypes = subtype_values.loc[valid_label_mask(subtype_values)]
             subtype_count = int(valid_subtypes.nunique())
+            spatial_count = int((ctx.runner.st_adata.obs[cell_type_col] == cell_type).sum())
+            # The runner states how many spatial cells its refinement needs (the spatial graph takes six
+            # neighbours per cell); a runner that states nothing has no minimum.
+            minimum_cells = int(getattr(ctx.runner, "min_refinable_cells", 0) or 0)
+            if (
+                selected is None
+                and unrefined_types == "single_cluster"
+                and (subtype_count <= 1 or spatial_count < minimum_cells)
+                and spatial_count > 0
+                and int(reference_mask.sum()) > 0
+            ):
+                # The type cannot be refined, but it has donors: rebuild it as one cluster instead of leaving
+                # its cells out of the reconstruction.
+                sc_svc_spatial, sc_svc_expr = ctx.runner.single_cluster(cell_type, sub_cell_type_col)
+                confidence_sources["local_refinement"][str(len(processed))] = {
+                    "cell_type": cell_type,
+                    "spatial": dict(sc_svc_spatial.uns.get("revise_confidence", {})),
+                    "reference": {},
+                }
+                spatial_outputs.append(_namespace_clusters(sc_svc_spatial, cell_type))
+                expression_outputs.append(_namespace_clusters(sc_svc_expr, cell_type))
+                processed.append(cell_type)
+                continue
             if selected is None and subtype_count <= 1:
                 detail = {
                     "cell_type": cell_type,
@@ -581,11 +613,27 @@ class ScSvcApplicationStrategy(RunnerBackedStrategy):
                 )
                 continue
 
+            # The spatial graph of Local Refinement needs more than six cells of the type (squidpy
+            # spatial_neighbors, n_neighs=6); a smaller type is skipped and recorded instead of failing the sample.
+            if selected is None:
+                if spatial_count < minimum_cells:
+                    skipped.append({
+                        "cell_type": cell_type,
+                        "reason": "insufficient_spatial_cells",
+                        "spatial_cell_count": spatial_count,
+                        "valid_subtype_count": subtype_count,
+                    })
+                    ctx.logger.warning(
+                        "[sc-SVC] skip broad type %r: only %s spatial cells", cell_type, spatial_count
+                    )
+                    continue
+
             sc_svc_spatial, sc_svc_expr = ctx.runner.local_refinement(
                 cell_type,
                 sub_cell_type_col,
                 resolutions,
                 select_res=select_res,
+                **refinement_kwargs,
             )
             confidence_sources["local_refinement"][str(len(processed))] = {
                 "cell_type": cell_type,
@@ -645,6 +693,9 @@ class ScSvcApplicationStrategy(RunnerBackedStrategy):
         }
         ctx.artifacts["selected_cell_type"] = selected
         ctx.artifacts["label_assignments"] = label_assignments
+        records = getattr(ctx.runner, "refinement_records", None)
+        if records:
+            ctx.artifacts["local_refinement_records"] = dict(records)
 
     def finalize_svc(self, ctx) -> SVC:
         outputs = dict(ctx.artifacts.get("outputs", {}))
@@ -661,6 +712,10 @@ class ScSvcApplicationStrategy(RunnerBackedStrategy):
                 ),
                 "skipped_cell_types": list(
                     ctx.artifacts.get("skipped_cell_types", ())
+                ),
+                **(
+                    {"local_refinement_records": ctx.artifacts["local_refinement_records"]}
+                    if "local_refinement_records" in ctx.artifacts else {}
                 ),
             },
         )
@@ -699,6 +754,7 @@ class ScSvcSuperResolutionApplicationStrategy(RunnerBackedStrategy):
             local_refinement_strength=float(
                 cfg["local_refinement"]["strength"]
             ),
+            sst_out_of_spot=bool(cfg["sc"].get("sst_out_of_spot", False)),
             **_ot_runner_kwargs(cfg),
         )
         conf.pm_on_cell = getattr(ctx, "pm_on_cell", None)

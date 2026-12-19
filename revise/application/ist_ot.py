@@ -19,7 +19,9 @@ _DEFAULT_OPTIONS = {
     "spatial_weight": 0.2,
     "max_cost_entries": 2_000_000,
     "gene_block_size": 256,
+    "oversize_groups": "error",
 }
+OVERSIZE_GROUPS = ("error", "split")
 
 
 @dataclass(frozen=True)
@@ -27,14 +29,18 @@ class OTOptions:
     spatial_weight: float
     max_cost_entries: int
     gene_block_size: int
+    oversize_groups: str = "error"
 
     def metadata(self) -> dict[str, float | int | str]:
-        return {
+        result = {
             "method": "tacco",
             "spatial_weight": self.spatial_weight,
             "max_cost_entries": self.max_cost_entries,
             "gene_block_size": self.gene_block_size,
         }
+        if self.oversize_groups != "error":
+            result["oversize_groups"] = self.oversize_groups
+        return result
 
 
 def compile_ot_options(options: dict[str, Any] | None) -> OTOptions:
@@ -66,7 +72,39 @@ def compile_ot_options(options: dict[str, Any] | None) -> OTOptions:
         ):
             raise ValueError(f"ot_options.{key} must be a positive integer")
         integers[key] = int(value)
-    return OTOptions(spatial_weight, integers["max_cost_entries"], integers["gene_block_size"])
+    oversize = values["oversize_groups"]
+    if oversize not in OVERSIZE_GROUPS:
+        raise ValueError("ot_options.oversize_groups must be error or split")
+    return OTOptions(spatial_weight, integers["max_cost_entries"], integers["gene_block_size"], oversize)
+
+
+def spatial_blocks(
+    source_count: int,
+    candidate_count: int,
+    *,
+    options: OTOptions,
+    seed: int,
+    group_label: str,
+) -> list[np.ndarray]:
+    """Rows of one group to solve together.
+
+    One block with every row unless the cost matrix exceeds ``max_cost_entries`` and
+    ``oversize_groups`` is ``split``: the rows are then dealt at random into the fewest
+    equal blocks that fit, and every block is transported to the whole candidate pool.
+    """
+    everything = [np.arange(int(source_count))]
+    entries = int(source_count) * int(candidate_count)
+    if options.oversize_groups != "split" or entries <= options.max_cost_entries:
+        return everything
+    rows_per_block = options.max_cost_entries // int(candidate_count)
+    if rows_per_block < 1:
+        raise ValueError(
+            f"OT group {group_label} has {candidate_count} candidates, more than "
+            f"max_cost_entries={options.max_cost_entries} allows for a single spatial row"
+        )
+    blocks = -(-int(source_count) // rows_per_block)
+    order = np.random.default_rng(seed).permutation(int(source_count))
+    return [np.sort(block) for block in np.array_split(order, blocks)]
 
 
 def typed_labels(adata: AnnData, column: str, source: str) -> list[tuple[type, Any]]:

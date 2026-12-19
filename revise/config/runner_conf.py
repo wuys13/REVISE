@@ -318,6 +318,8 @@ class ApplicationScSuperResolutionConf(BaseConf):
     svc_completeness: bool
     sr_assignment_seed: int
     local_refinement_strength: float
+    # out-of-spot gap cells from uns['revise_out_of_spot_cells'] (off: today's in-spot-only output)
+    sst_out_of_spot: bool = False
 
     @property
     def result_dir(self):

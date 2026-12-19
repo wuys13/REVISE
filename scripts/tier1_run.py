@@ -81,7 +81,8 @@ def run_one(entry: dict, work: Path, python: str, threads: int, scan_st: dict, s
     out, log = Path(entry['output']), work / 'logs' / f"{entry['sample_id']}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     handoff = out / 'reconstruction.json'
-    record = dict(sample_id=entry['sample_id'], modality=entry['modality'], started=time.strftime('%Y-%m-%d %H:%M:%S'))
+    record = dict(sample_id=entry['sample_id'], modality=entry['modality'], threads=int(threads),
+                  started=time.strftime('%Y-%m-%d %H:%M:%S'))
     if handoff.exists() and json.loads(handoff.read_text()).get('status') == 'succeeded':
         record.update(skipped='already succeeded', returncode=0)
     else:
@@ -120,7 +121,10 @@ def main():
     ap.add_argument('--python', required=True)
     ap.add_argument('--select', default='pilot', help='pilot, all, a modality (iST/hST/sST), or comma-separated sample ids')
     ap.add_argument('--workers', type=int, default=3)
-    ap.add_argument('--cores', type=int, default=72)
+    ap.add_argument('--cores', type=int, default=72, help='cores available; only checked against workers x threads')
+    ap.add_argument('--threads', type=int, default=8,
+                    help='BLAS / OpenMP / numba threads per slice. Fixed (user decision 2026-12-17: 8), because the engine '
+                         'output depends on it: sST P17-B2 in-spot SVC differs by up to 165 between 8 and 12 threads')
     ap.add_argument('--largest-first', action='store_true')
     ap.add_argument('--code-dir', default='code', help="code tree under <work>: 'code' (a3449ba) or 'code_patched' (a3449ba + tier1_code_patch.diff)")
     ap.add_argument('--max-obs', type=int, default=None, help='only slices with at most this many input rows')
@@ -143,7 +147,11 @@ def main():
     if args.min_obs is not None:
         chosen = [s for s in chosen if scan[s['sample_id']]['n_obs'] > args.min_obs]
     chosen.sort(key=lambda s: scan[s['sample_id']].get('n_obs', 0), reverse=args.largest_first)
-    threads = max(1, args.cores // max(1, args.workers))
+    threads = int(args.threads)
+    if threads < 1:
+        raise SystemExit('--threads must be at least 1')
+    if threads * max(1, args.workers) > args.cores:
+        print(f'warning: {args.workers} workers x {threads} threads exceed --cores {args.cores}', flush=True)
     print('running', len(chosen), 'slices with', args.workers, 'workers,', threads, 'threads each', flush=True)
     status_path = args.work / 'prep' / args.status_name
     with ThreadPoolExecutor(args.workers) as pool:

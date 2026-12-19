@@ -167,6 +167,11 @@ class GraphClusterKernel(BaseKernel):
         adata_raw.obs = adata.obs.copy()
         return adata_raw, merge_df, best_res
 
+# The spatial graph takes six neighbours per cell (squidpy default), so `run` needs at least seven cells.
+# Callers read the minimum from the function that will actually run.
+GraphClusterKernel.run.min_cells = 7
+
+
 def get_spatial_score(adata, res):
 
     nn_graph_space = adata.obsp["spatial_connectivities"]

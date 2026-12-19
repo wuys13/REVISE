@@ -278,4 +278,32 @@ analysis:
 
 `output.ist_mapping` 新增 `within_cluster` / `outside_cluster`；`output.ist_ot` 与 Application 共用配置与默认值，输出位置仍由 batch 管理。详情见[OT assembly notes](../reconstruction-analysis/plans/ot-assembly.md)。模式与参数进入 fingerprint，不能复用其他模式结果。
 
+### Local Refinement 修复选项（iST sc-SVC，cluster 模式）
+
+以下键都是可选的；不写时行为、输出和 fingerprint 与此前完全一致。写了任何一个都会进入 effective request 和 fingerprint。
+
+| 键 | 取值 | 作用 |
+|---|---|---|
+| `local_refinement.selection` | `align`（默认）\| `align_gain` | `align` 按纯度选分辨率，平分取最高；`align_gain` 用纯度减去簇标签置换（20 次，种子取 `execution.seed`）下的期望，要求高于全部置换且增益 ≥ 0.01，平分取最低分辨率；没有任何分辨率通过时该类型保持单簇。 |
+| `local_refinement.min_donors` | 非负整数，默认 0 | 参考注释后，硬归属供体数少于该值的空间簇并入均值表达谱最接近（Bhattacharyya 系数最大）的有支持簇；整个类型都不够时合成一个簇。细胞不再因簇内无供体而被丢弃。 |
+| `local_refinement.unrefined_types` | `skip`（默认）\| `single_cluster` | 参考亚型不超过 1 个、或空间细胞少于聚类下限的类型：`skip` 整类不进入输出；`single_cluster` 以单簇进入，该类型全部参考细胞作为供体。 |
+| `output.ist_ot.oversize_groups` | `error`（默认）\| `split` | 某个 OT 组的代价矩阵超过 `max_cost_entries` 时：`error` 整个样本失败；`split` 把该组空间细胞随机等分为能放下的最少块数，每块对同一供体池分别求解（`uns` 记录 `ot_group_blocks`）。 |
+
+每个类型的选择记录（各分辨率的得分与置换基线、所选分辨率、合并去向、簇的细胞数与供体数）写入 `uns['revise_reconstruction']['local_refinement_records']`。
+
+### 后验估计器（iST sc-SVC，`output.ist_ot.estimator: posterior`）
+
+不写 `estimator` 或写 `ot` 时仍走 TACCO OT，行为、输出和 fingerprint 不变。写 `posterior` 后其余四个键可选，缺省取下表默认值，全部进入 effective request（`method: posterior`）和 fingerprint；`soft_rescue` 不能与它同用，这四个键也不能脱离 `estimator: posterior` 单独出现。实现见 `revise/application/ist_posterior.py` 与 `ist_soft.py`。
+
+每个粗类型独立处理：同类型的全部参考细胞都是候选供体（不再按空间簇划分供体池）；每个细胞的供体权重 `w_ij ∝ exp(−n_ij·(1−BC_ij)/T)`，`BC` 是 panel 比例的 Bhattacharyya 系数；输出的全部参考基因 = `w @ 供体表达`；随后 panel 基因按细胞自身计数做 Gamma–Poisson 更新，因子 `(x+k)/(e+k)`。
+
+| 键 | 取值 | 作用 |
+|---|---|---|
+| `temperature` | `auto`（默认）\| 正数 | `auto`：逐类型把 panel 基因分折留出，取校准斜率 ≥ 1 的最尖的 `T`；达不到时取最宽一档并记录。不看标签和评价指标。 |
+| `strength` | `auto`（默认）\| `auto_gene` \| `auto_type` \| 非负数 \| `null` | 更新强度 `k`：按细胞计数二项稀释（两半），用负二项预测对数似然选；`auto` 在逐基因与逐类型之间交叉拟合（2 折）选择，稀释后细胞数 < 500 的类型合用一个值。`null` 不做更新。 |
+| `efficiency` | `type`（默认）\| `global` \| `measured` | 先验均值 `e` 中的检出效率：`type` 逐类型逐基因，类型均值跟随参考；`global` 全切片一个；`measured` 类型均值跟随实测。 |
+| `depth` | `harmonic`（默认）\| `query` \| `none` | 证据量 `n_ij`：`harmonic` = `4·N_i·M_j/(N_i+M_j)`（细胞与供体的抽样噪声都计入），`query` = `4·N_i`，`none` = 1。 |
+
+每个类型的温度曲线（留出误差、类型内相关、斜率）、所选 `T`、强度选择与自身份额中位数写入 `uns['revise_reconstruction']['posterior_types']`；每个细胞的有效供体数与自身计数份额写入 `obs['revise_ist_effective_donors']`、`obs['revise_ist_own_share']`。
+
 自动发现的 ST 可以声明 `inputs.st.expression: {identity: measured_expression, scale: untransformed_nonnegative}`，该 `st` 块不能设置路径。直接 reference 的 `expression` 字段同理。`inputs.reference.config` 保持与直接字段互斥；实际选中文件可用显式 `uns.revise_expression` 声明其来源。未提供来源仍为 unknown，不从非负数值猜测处理历史。

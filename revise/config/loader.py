@@ -83,9 +83,17 @@ BENCHMARK_KEYS = {
 }
 SC_KEYS = {
     "select_ct",
+    # tier-1 patch: the application layer forwards these two keys (application/config.py); accept them.
+    "include_cell_types",
+    "exclude_cell_types",
     "resolutions",
     "select_resolution",
+    "selection",
+    "min_donors",
+    "unrefined_types",
     "svc_completeness",
+    # application algorithm.sst_out_of_spot (sc-SVC sr): publish gap nuclei as a separate output
+    "sst_out_of_spot",
     "sr_graph_agg_enabled",
     "sr_graph_agg_low_conf_only",
     "sr_graph_agg_low_conf_quantile",
@@ -523,6 +531,8 @@ def _validate_resolved_config(merged: Dict[str, Any]) -> None:
     sc_cfg = _ensure_mapping(merged.get("sc", {}), "resolved.sc")
     if sc_cfg.get("svc_completeness") is not True:
         raise ConfigError("sc.svc_completeness must be exactly true")
+    if not isinstance(sc_cfg.get("sst_out_of_spot", False), bool):
+        raise ConfigError("sc.sst_out_of_spot must be a boolean")
     runtime = merged["runtime"]
     if runtime.get("mode") == "application" and runtime.get("task") == "sc_svc":
         solvers = {str(merged["ot"][phase]["solver"]) for phase in ("ga", "lr")}

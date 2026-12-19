@@ -29,12 +29,12 @@ PAPER_SOURCE = '论文CRC队列'
 # (default 2,000,000, i.e. 16 MB). Tier-1 slices have clusters far beyond that, so the guard is raised to 1.6 GB per cluster.
 IST_OT = {'max_cost_entries': 200_000_000}
 PROFILES = {
-    # repo batch.yaml: the standard iST configuration of the paper CRC cohort
+    # repo batch.yaml: whole-sample iST reconstruction of the paper CRC cohort
     'ist_crc': dict(
         modality='iST', algorithm={'ot_method': 'tacco'},
         preprocessing={'spatial': {'min_transcript_counts': 60, 'min_cell_counts': 100},
                        'reference': {'min_transcript_counts': None, 'min_cell_counts': 100}},
-        local_refinement={'include_cell_types': None, 'exclude_cell_types': ['Tumor', 'Intestinal Epithelial'],
+        local_refinement={'include_cell_types': None, 'exclude_cell_types': None,
                           'mapping': 'within_cluster', 'alpha': 0.2, 'resolutions': [0.6, 0.7, 0.8]},
         output={'ist_mapping': 'within_cluster', 'ist_ot': IST_OT}),
     # same, without the CRC-specific exclusion and without the transcript-count filter (column absent / small panels)
@@ -264,6 +264,37 @@ def fine_decision(rec: dict) -> str:
     return 'leiden' if rec['cells'] >= FINE_MIN_CELLS else 'single'
 
 
+def reference_leiden_labels(sub, name):
+    """Use the registered reference ladder, returning the first usable split."""
+    import anndata as ad
+    import numpy as np
+    import pandas as pd
+    import scanpy as sc
+    from scipy import sparse
+
+    work = ad.AnnData(sub.X.copy(), obs=pd.DataFrame(index=sub.obs_names), var=pd.DataFrame(index=sub.var_names))
+    sample = work.X[:2000]
+    sample = sample.data if sparse.issparse(sample) else np.asarray(sample)
+    if len(sample) and np.all(np.mod(sample, 1) == 0):
+        sc.pp.normalize_total(work, target_sum=1e4)
+        sc.pp.log1p(work)
+    elif len(sample) and sample.max() > 50:
+        sc.pp.log1p(work)
+    if work.n_vars > 2000:
+        sc.pp.highly_variable_genes(work, n_top_genes=2000, flavor='seurat')
+        work = work[:, work.var.highly_variable].copy()
+    n_comps = min(30, work.n_vars - 1, work.n_obs - 1)
+    sc.pp.pca(work, n_comps=n_comps, random_state=0)
+    sc.pp.neighbors(work, n_neighbors=min(15, work.n_obs - 1), random_state=0)
+    for resolution in LEIDEN_RESOLUTIONS:
+        sc.tl.leiden(work, resolution=resolution, random_state=0, flavor='igraph', n_iterations=2,
+                     directed=False, key_added='c')
+        count = work.obs['c'].nunique()
+        if count >= 2:
+            break
+    return (name + '__leiden_' + work.obs['c'].astype(str)).to_numpy(), float(resolution), int(count)
+
+
 def reference_plan(entries: list, scan_result: dict) -> dict:
     """Per reference: whether a prepared copy is needed and which label columns each modality will use."""
     plans = {}
@@ -282,9 +313,7 @@ def reference_plan(entries: list, scan_result: dict) -> dict:
 
 def refs(manifest: Path, scan_path: Path, work: Path) -> None:
     import anndata as ad
-    import numpy as np
     import pandas as pd
-    import scanpy as sc
 
     entries = json.loads(Path(manifest).read_text())
     plans = reference_plan(entries, json.loads(Path(scan_path).read_text()))
@@ -292,28 +321,6 @@ def refs(manifest: Path, scan_path: Path, work: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     report_path = out_dir / 'reference_labels.json'
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
-
-    def leiden_labels(sub, name):
-        """Leiden clusters of one broad type on its own cells; at least two clusters when the ladder allows."""
-        work_ad = ad.AnnData(sub.X.copy(), obs=pd.DataFrame(index=sub.obs_names), var=pd.DataFrame(index=sub.var_names))
-        sample = work_ad.X[:2000]
-        sample = sample.data if hasattr(sample, 'data') and not isinstance(sample, np.ndarray) else np.asarray(sample)
-        if len(sample) and np.all(np.mod(sample, 1) == 0):
-            sc.pp.normalize_total(work_ad, target_sum=1e4)
-            sc.pp.log1p(work_ad)
-        elif len(sample) and sample.max() > 50:
-            sc.pp.log1p(work_ad)
-        if work_ad.n_vars > 2000:
-            sc.pp.highly_variable_genes(work_ad, n_top_genes=2000, flavor='seurat')
-            work_ad = work_ad[:, work_ad.var.highly_variable].copy()
-        n_comps = int(min(30, work_ad.n_vars - 1, work_ad.n_obs - 1))
-        sc.pp.pca(work_ad, n_comps=n_comps, random_state=0)
-        sc.pp.neighbors(work_ad, n_neighbors=min(15, work_ad.n_obs - 1), random_state=0)
-        for resolution in LEIDEN_RESOLUTIONS:
-            sc.tl.leiden(work_ad, resolution=resolution, random_state=0, flavor='igraph', n_iterations=2, directed=False, key_added='c')
-            if work_ad.obs['c'].nunique() >= 2:
-                break
-        return (name + '__leiden_' + work_ad.obs['c'].astype(str)).to_numpy(), float(resolution), int(work_ad.obs['c'].nunique())
 
     for path, plan in plans.items():
         target = out_dir / f"{plan['key']}.h5ad"
@@ -344,7 +351,7 @@ def refs(manifest: Path, scan_path: Path, work: Path) -> None:
                     drop[m] = blank.to_numpy()                      # unlabelled cells of an author-labelled type leave the copy
                     rec.update(subtypes=int(author[m][~blank].nunique()), dropped_unlabelled=int(blank.sum()))
                 elif decision == 'leiden':
-                    labels, resolution, k = leiden_labels(adata[m], str(t))
+                    labels, resolution, k = reference_leiden_labels(adata[m], str(t))
                     fine[m] = labels
                     rec.update(subtypes=k, resolution=resolution)
                     if k < 2:
@@ -428,14 +435,11 @@ def stage(manifest: Path, scan_path: Path, work: Path) -> None:
                         global_anchoring={'broad_column': ref['broad']}, execution={'seed': 42}, analysis={}, **profile)
         if e['modality'] == 'iST':
             document['local_refinement']['subtype_column'] = ref['fine']
-            if profile['local_refinement'].get('exclude_cell_types'):
-                # The exclusion is applied to the spatial cells only when they carry the broad column themselves
-                # (revise/application/preprocess.py prepare_sc_svc_pair). The paper CRC Xenium files do, under the original
-                # name, so the original column is used; with a renamed column the excluded types would stay in the ST and be
-                # forced onto other types by Global Anchoring.
+            if e['profile'] == 'ist_crc':
+                # Keep the broad label shared by the CRC spatial input and reference.
                 document['global_anchoring']['broad_column'] = e['broad']
-            if e['profile'] == 'ist_crc' and not facts.get('has_transcript_counts'):
-                document['preprocessing']['spatial']['min_transcript_counts'] = None
+                if not facts.get('has_transcript_counts'):
+                    document['preprocessing']['spatial']['min_transcript_counts'] = None
         (project / 'batch.yaml').write_text(json.dumps(document, ensure_ascii=False, indent=1))    # JSON is valid YAML
         staged.append(dict(sample_id=e['sample_id'], modality=e['modality'], project=str(project), config=str(project / 'batch.yaml'),
                            output=str(work / 'outputs' / e['modality'] / e['sample_id'] / e['sample_id']), st_source=st_source,

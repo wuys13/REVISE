@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -14,11 +15,19 @@ from .config import ApplicationConfig
 from .delivery import is_sample_delivery, prepare_raw, sample_document
 
 
+def _with_out_of_spot(config, paths: dict[str, Path]) -> dict[str, Path]:
+    """sST gap cells (algorithm.sst_out_of_spot) go next to the in-spot SVC as <stem>_out_of_spot.h5ad."""
+    if getattr(config, "sst_out_of_spot", False):
+        svc = paths["svc"]
+        paths["out_of_spot"] = svc.with_name(f"{svc.stem}_out_of_spot.h5ad")
+    return paths
+
+
 def output_paths(config: ApplicationConfig) -> dict[str, Path]:
     if is_sample_delivery(config):
         filename = f"{config.output_name}.h5ad" if config.output_name else "SVC.h5ad"
-        return {"svc": config.output_dir / filename, "raw": config.output_dir / "raw.h5ad",
-                "sample_config": config.output_dir / "sample.yaml"}
+        return _with_out_of_spot(config, {"svc": config.output_dir / filename, "raw": config.output_dir / "raw.h5ad",
+                                          "sample_config": config.output_dir / "sample.yaml"})
     if config.mode == "cluster" and getattr(config, "ist_mapping", "paired") != "paired":
         filename = f"{config.output_name}.h5ad" if config.output_name else "SVC.h5ad"
         return {"svc": config.output_dir / filename}
@@ -29,7 +38,7 @@ def output_paths(config: ApplicationConfig) -> dict[str, Path]:
             "expression": config.output_dir / f"{prefix}expr.h5ad",
         }
     filename = f"{config.output_name}.h5ad" if config.output_name else "svc.h5ad"
-    return {"svc": config.output_dir / filename}
+    return _with_out_of_spot(config, {"svc": config.output_dir / filename})
 
 
 def application_metadata(
@@ -44,6 +53,11 @@ def application_metadata(
             "alpha": config.local_refinement_alpha,
             "resolutions": list(config.local_refinement_resolutions or ()),
         }
+        # Optional repairs enter the request (and its hash) only when they are set.
+        for key in ("selection", "min_donors", "unrefined_types"):
+            value = getattr(config, f"local_refinement_{key}", None)
+            if value is not None:
+                local_refinement[key] = value
     elif config.mode == "sr":
         local_refinement = {
             "strength": config.local_refinement_strength,
@@ -64,6 +78,8 @@ def application_metadata(
     algorithm = {"ot_method": config.ot_method}
     if config.mode == "sr":
         algorithm["sr_cell_count_method"] = config.sr_cell_count_method
+        if getattr(config, "sst_out_of_spot", False):  # absent when off: today's request hash is unchanged
+            algorithm["sst_out_of_spot"] = True
     effective_request = {
         "svc_type": config.svc_type,
         "mode": config.mode,
@@ -102,7 +118,8 @@ def application_metadata(
     if config.mode == "cluster" and getattr(config, "ist_mapping", "paired") != "paired":
         effective_request["output"]["ist_mapping"] = config.ist_mapping
     if config.ist_ot is not None:
-        effective_request["output"]["ist_ot"] = dict(config.ist_ot, method="tacco")
+        effective_request["output"]["ist_ot"] = dict(
+            config.ist_ot, method="posterior" if config.ist_ot.get("estimator") == "posterior" else "tacco")
     for name, declaration in (("st_expression", config.st_expression),
                               ("reference_expression", config.reference_expression)):
         if declaration is not None:
@@ -136,6 +153,8 @@ def _published_artifacts(config: ApplicationConfig, svc) -> list[tuple[str, Any]
         )
     else:
         required = (("svc", svc.provenance.get("primary_output_key")),)
+        if getattr(config, "sst_out_of_spot", False):
+            required += (("out_of_spot", "sc_svc_out_of_spot"),)
 
     missing = [str(key) for _, key in required if key not in outputs]
     if missing:
@@ -252,6 +271,11 @@ def publish_outputs(config: ApplicationConfig, paths: Mapping[str, Path], ctx, *
                                  if key == "skipped_cell_types" else value)
     if "confidence_sources" in getattr(ctx, "artifacts", {}):
         metadata["confidence_sources"] = ctx.artifacts["confidence_sources"]
+    if "local_refinement_records" in getattr(ctx, "artifacts", {}):
+        # Nested records with empty values: kept as JSON text, which AnnData can always store in uns.
+        metadata["local_refinement_records"] = json.dumps(
+            ctx.artifacts["local_refinement_records"], ensure_ascii=False, sort_keys=True
+        )
     temporary: list[tuple[Path, Path]] = []
     try:
         for role, adata in artifacts:

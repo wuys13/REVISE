@@ -19,9 +19,7 @@ global_anchoring:
 local_refinement:
   subtype_column: Level2
   include_cell_types: null
-  exclude_cell_types:
-  - Tumor
-  - Intestinal Epithelial
+  exclude_cell_types: null
   mapping: within_cluster
   alpha: 0.2
   resolutions:

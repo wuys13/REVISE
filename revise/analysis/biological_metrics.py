@@ -131,16 +131,20 @@ def _moran_i_for_matrix(x, connectivity: sparse.spmatrix) -> np.ndarray:
     w = connectivity.tocsr().astype(float)
     n_obs = w.shape[0]
     s0 = float(w.sum())
-    x_arr = _to_numpy_matrix(x)
-    if n_obs == 0 or s0 == 0 or x_arr.shape[0] != n_obs:
-        return np.full(x_arr.shape[1], np.nan)
-
-    centered = x_arr - np.nanmean(x_arr, axis=0, keepdims=True)
-    denom = np.nansum(centered * centered, axis=0)
-    weighted = w @ centered
-    numer = np.nansum(centered * weighted, axis=0)
-    values = (n_obs / s0) * numer / denom
-    values[~np.isfinite(values)] = np.nan
+    if n_obs == 0 or s0 == 0 or x.shape[0] != n_obs:
+        return np.full(x.shape[1], np.nan)
+    # Stream gene columns while every calculation still includes the full observation axis.
+    chunk_size = max(1, min(x.shape[1], 2**23 // n_obs))
+    values = np.full(x.shape[1], np.nan)
+    matrix = x.tocsc() if sparse.issparse(x) and chunk_size < x.shape[1] else x
+    for start in range(0, x.shape[1], chunk_size):
+        stop = min(start + chunk_size, x.shape[1])
+        x_arr = _to_numpy_matrix(matrix[:, start:stop])
+        centered = x_arr - np.nanmean(x_arr, axis=0, keepdims=True)
+        denom = np.nansum(centered * centered, axis=0)
+        numer = np.nansum(centered * (w @ centered), axis=0)
+        values[start:stop] = (n_obs / s0) * np.divide(
+            numer, denom, out=np.full_like(numer, np.nan), where=denom > 0)
     return values
 
 
@@ -475,12 +479,12 @@ def make_cell_type_mean_baseline(
 
     target = adata[:, genes].copy()
     ref_sub = ref[:, genes].copy()
-    ref_x = _to_numpy_matrix(ref_sub.X)
+    ref_x = ref_sub.X
     ref_labels = ref_sub.obs[ref_label_col].astype(str).to_numpy()
     target_labels = target.obs[label_col].astype(str).to_numpy()
-    global_mean = ref_x.mean(axis=0)
+    global_mean = np.asarray(ref_x.mean(axis=0)).ravel()
     means = {
-        label: ref_x[ref_labels == label].mean(axis=0)
+        label: np.asarray(ref_x[ref_labels == label].mean(axis=0)).ravel()
         for label in pd.unique(ref_labels)
         if np.any(ref_labels == label)
     }

@@ -82,7 +82,11 @@ class ApplicationConfig:
     st_expression: dict[str, str] | None = None
     reference_expression: dict[str, str] | None = None
     include_cell_types: tuple[str, ...] | None = None
+    local_refinement_selection: str | None = None
+    local_refinement_min_donors: int | None = None
+    local_refinement_unrefined_types: str | None = None
     exclude_cell_types: tuple[str, ...] | None = None
+    sst_out_of_spot: bool = False
 
     @property
     def source_path(self) -> str:
@@ -140,6 +144,12 @@ def _compile_engine_config(
         algorithm["graph"] = {"alpha": config.local_refinement_alpha}
     if config.local_refinement_resolutions is not None:
         algorithm.setdefault("sc", {})["resolutions"] = list(config.local_refinement_resolutions)
+    if config.local_refinement_selection is not None:
+        algorithm.setdefault("sc", {})["selection"] = config.local_refinement_selection
+    if config.local_refinement_min_donors is not None:
+        algorithm.setdefault("sc", {})["min_donors"] = config.local_refinement_min_donors
+    if config.local_refinement_unrefined_types is not None:
+        algorithm.setdefault("sc", {})["unrefined_types"] = config.local_refinement_unrefined_types
     if config.local_refinement_graph_method is not None:
         algorithm["graph"] = {
             "method": config.local_refinement_graph_method,
@@ -153,6 +163,8 @@ def _compile_engine_config(
             "ga": {"solver": config.ot_method},
             "lr": {"solver": config.ot_method},
         }
+    if getattr(config, "sst_out_of_spot", False):
+        algorithm.setdefault("sc", {})["sst_out_of_spot"] = True
     return runtime, io, algorithm
 
 
@@ -547,7 +559,7 @@ def compile_application_config(
         raise ApplicationConfigError("algorithm.base_config is not public; the engine config is internally managed")
     _reject_unknown(
         algorithm,
-        {"ot_method", "sr_cell_count_method"},
+        {"ot_method", "sr_cell_count_method", "sst_out_of_spot"},
         "algorithm",
     )
     raw_ot_method = algorithm.get("ot_method")
@@ -576,6 +588,11 @@ def compile_application_config(
                 "algorithm.sr_cell_count_method must be one of: "
                 "transcript_heuristic, cyto_linear_v1"
             )
+    sst_out_of_spot = algorithm.get("sst_out_of_spot", False)
+    if not isinstance(sst_out_of_spot, bool):
+        raise ApplicationConfigError("algorithm.sst_out_of_spot must be true or false")
+    if sst_out_of_spot and not (svc_type == "sc-SVC" and mode == "sr"):
+        raise ApplicationConfigError("algorithm.sst_out_of_spot is only valid for sc-SVC sr mode")
 
     inputs = _mapping(document["inputs"], "inputs")
     _reject_unknown(inputs, {"st", "reference", "pm_on_cell"}, "inputs")
@@ -678,6 +695,7 @@ def compile_application_config(
     graph_method = graph_alpha = graph_n_neighbors = None
     graph_exp_neighbors = graph_spatial_neighbors = None
     lr_include = lr_exclude = lr_mapping = None
+    lr_selection = lr_min_donors = lr_unrefined = None
     if mode == "cluster":
         _reject_unknown(
             refinement,
@@ -691,9 +709,24 @@ def compile_application_config(
                 "ist_mapping",
                 "alpha",
                 "resolutions",
+                "selection",
+                "min_donors",
+                "unrefined_types",
             },
             "local_refinement",
         )
+        if "selection" in refinement:
+            lr_selection = _string(refinement["selection"], "local_refinement.selection")
+            if lr_selection not in {"align", "align_gain"}:
+                raise ApplicationConfigError("local_refinement.selection must be align or align_gain")
+        if "min_donors" in refinement:
+            lr_min_donors = refinement["min_donors"]
+            if isinstance(lr_min_donors, bool) or not isinstance(lr_min_donors, int) or lr_min_donors < 0:
+                raise ApplicationConfigError("local_refinement.min_donors must be a non-negative integer")
+        if "unrefined_types" in refinement:
+            lr_unrefined = _string(refinement["unrefined_types"], "local_refinement.unrefined_types")
+            if lr_unrefined not in {"skip", "single_cluster"}:
+                raise ApplicationConfigError("local_refinement.unrefined_types must be skip or single_cluster")
         subtype = _string(_required(refinement, "subtype_column", "local_refinement"), "local_refinement.subtype_column")
         if refinement.get("select_cell_type") is not None:
             select = _concrete_cell_type(
@@ -781,7 +814,17 @@ def compile_application_config(
         if mode != "cluster" or ist_mapping not in {"within_cluster", "outside_cluster"}:
             raise ApplicationConfigError("output.ist_ot requires within_cluster or outside_cluster")
         options = _mapping(output.get("ist_ot", {}), "output.ist_ot")
-        _reject_unknown(options, {"spatial_weight", "max_cost_entries", "gene_block_size", "soft_rescue"}, "output.ist_ot")
+        _reject_unknown(options, {"spatial_weight", "max_cost_entries", "gene_block_size", "soft_rescue", "oversize_groups",
+                                  "estimator", "temperature", "strength", "efficiency", "depth"}, "output.ist_ot")
+        estimator = options.get("estimator", "ot")
+        if estimator not in ("ot", "posterior"):
+            raise ApplicationConfigError("output.ist_ot.estimator must be ot or posterior")
+        posterior_keys = sorted(set(options) & {"temperature", "strength", "efficiency", "depth"})
+        if estimator != "posterior" and posterior_keys:
+            raise ApplicationConfigError(
+                f"output.ist_ot.{posterior_keys[0]} requires output.ist_ot.estimator: posterior")
+        if estimator == "posterior" and options.get("soft_rescue"):
+            raise ApplicationConfigError("output.ist_ot.soft_rescue is not used by the posterior estimator")
         weight = _number(options.get("spatial_weight", 0.2), "output.ist_ot.spatial_weight")
         if weight > 1:
             raise ApplicationConfigError("output.ist_ot.spatial_weight must be between 0 and 1")
@@ -792,11 +835,23 @@ def compile_application_config(
             if options["soft_rescue"] and (ist_mapping != "within_cluster" or ot_method != "tacco"):
                 raise ApplicationConfigError("soft_rescue requires TACCO and within_cluster")
             ist_ot["soft_rescue"] = options["soft_rescue"]
+        if "oversize_groups" in options:
+            if options["oversize_groups"] not in ("error", "split"):
+                raise ApplicationConfigError("output.ist_ot.oversize_groups must be error or split")
+            ist_ot["oversize_groups"] = options["oversize_groups"]
         for name, default in (("max_cost_entries", 2_000_000), ("gene_block_size", 256)):
             value = _count(options.get(name, default), f"output.ist_ot.{name}")
             if value < 1:
                 raise ApplicationConfigError(f"output.ist_ot.{name} must be positive")
             ist_ot[name] = value
+        if estimator == "posterior":
+            from .ist_posterior import compile_posterior_options
+
+            try:
+                posterior = compile_posterior_options({key: options[key] for key in posterior_keys})
+            except ValueError as error:
+                raise ApplicationConfigError(f"output.ist_ot: {error}") from error
+            ist_ot.update(posterior, estimator="posterior")
     if mode == "cluster" and select is None and ist_mapping == "paired":
         raise ApplicationConfigError(
             "output.ist_mapping=paired is unavailable for full-sample sc-SVC; "
@@ -866,6 +921,7 @@ def compile_application_config(
         local_refinement_graph_spatial_neighbors=graph_spatial_neighbors,
         ot_method=ot_method,
         sr_cell_count_method=sr_cell_count_method,
+        sst_out_of_spot=sst_out_of_spot,
         pm_on_cell_path=pm_path,
         output_root=output_root,
         output_dir=output_dir,
@@ -880,6 +936,9 @@ def compile_application_config(
         reference_expression=reference_expression,
         include_cell_types=effective_include,
         exclude_cell_types=effective_exclude,
+        local_refinement_selection=lr_selection,
+        local_refinement_min_donors=lr_min_donors,
+        local_refinement_unrefined_types=lr_unrefined,
     )
 
 

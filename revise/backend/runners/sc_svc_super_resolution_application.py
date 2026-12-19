@@ -17,6 +17,12 @@ from revise.backend.ops.sr_allocation import (
     spot_global_assignment,
     subset_virtual_assignment,
 )
+from revise.backend.ops.out_of_spot import (
+    OUT_OF_SPOT_KEY,
+    nearest_spots,
+    out_of_spot_expression,
+    read_out_of_spot_cells,
+)
 from revise.backend.ops.topology import get_adjacency_graph
 from revise.utils.spot_sr_input import CELL_LOCATIONS_KEY
 
@@ -141,7 +147,79 @@ class ScSVCSuperResolution(ApplicationSVC):
         svc_obs["true_cell_type"] = "Unknown"
         return svc_obs
 
-    # TODO: out of spot imputation
+    def _out_of_spot_output(self, svc_adata, sc_ref_all):
+        """Gap nuclei of uns['revise_out_of_spot_cells'] -> a separate AnnData (see revise.backend.ops.out_of_spot)."""
+        payload = self.st_adata.uns.get(OUT_OF_SPOT_KEY)
+        if payload is None:
+            raise KeyError(
+                "algorithm.sst_out_of_spot is true but the spatial input has no "
+                f"uns['{OUT_OF_SPOT_KEY}']"
+            )
+        gap = read_out_of_spot_cells(
+            payload,
+            types=list(sc_ref_all.index),
+            reserved_ids=svc_adata.obs_names,
+        )
+        spot_names = self.st_adata.obs_names.astype(str).to_numpy()
+        spot_xy = np.asarray(self.st_adata.obsm["spatial"], dtype=np.float64)[:, :2]
+        svc_x = np.asarray(svc_adata.X, dtype=np.float64)
+        # The reference fallback is a CP10k type mean; bring it to the in-spot cell scale.
+        fallback = sc_ref_all.astype(np.float64)
+        library = float(np.median(svc_x.sum(axis=1))) if svc_x.size else 0.0
+        totals = fallback.sum(axis=1).replace(0, np.nan)
+        fallback = fallback.div(totals, axis=0).fillna(0.0) * library
+        values, used_fallback = out_of_spot_expression(
+            gap.cells,
+            svc_x,
+            svc_adata.obs["spot_name"].to_numpy(),
+            svc_adata.obs["cell_type"].to_numpy(),
+            spot_names,
+            spot_xy,
+            fallback,
+            bandwidth=gap.bandwidth,
+            max_distance=gap.max_distance,
+            mode=gap.expression,
+        )
+        nearest, distance = nearest_spots(gap.cells, spot_names, spot_xy)
+        obs = pd.DataFrame(
+            {
+                "cell_type": gap.cells["cell_type"].to_numpy(),
+                "x": gap.cells["x"].to_numpy(),
+                "y": gap.cells["y"].to_numpy(),
+                "in_spot": False,
+                "nearest_spot": nearest,
+                "nearest_spot_distance": distance,
+                "expression_source": np.where(
+                    used_fallback,
+                    "reference_type_mean",
+                    "nearby_spot_type_profiles" if gap.expression == "weighted" else "nearest_spot_type_profile",
+                ),
+            },
+            index=pd.Index(gap.cells["cell_id"].to_numpy(), name="cell_id"),
+        )
+        adata = sc.AnnData(values, obs=obs)
+        adata.var_names = svc_adata.var_names
+        adata.obsm["spatial"] = obs[["x", "y"]].to_numpy(dtype=float, copy=True)
+        adata.uns["sst_out_of_spot"] = {
+            "schema_version": 1,
+            "n_cells": int(len(obs)),
+            "reference_fallback_cells": int(used_fallback.sum()),
+            "bandwidth": gap.bandwidth,
+            "max_distance": gap.max_distance,
+            "label_source": gap.source,
+            "expression": (
+                "gaussian_weighted_same_type_in_spot_profiles"
+                if gap.expression == "weighted"
+                else "nearest_same_type_in_spot_profile"
+            ),
+        }
+        self.logger.info(
+            "Out-of-spot cells: %d (reference fallback %d)",
+            len(obs),
+            int(used_fallback.sum()),
+        )
+        return adata
+
     def local_refinement(self, *args, **kwargs):
         """Reconstruct single-cell expression profiles from spot-level data.
 
@@ -395,4 +473,6 @@ class ScSVCSuperResolution(ApplicationSVC):
         svc_adata.obsm["spatial"] = svc_obs[["x", "y"]].to_numpy(dtype=float, copy=True)
         svc_adata.uns["sst_parent_gene_correction"] = parent_gene_correction
         self.svc["sc_svc_dec"] = svc_adata
+        if getattr(self.config, "sst_out_of_spot", False):
+            self.svc["sc_svc_out_of_spot"] = self._out_of_spot_output(svc_adata, sc_ref_all)
         return refinement_applied

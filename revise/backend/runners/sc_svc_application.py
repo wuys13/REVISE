@@ -1,3 +1,5 @@
+import numpy as np
+import pandas as pd
 import scanpy as sc
 
 from revise.application.preprocess import valid_label_mask
@@ -27,6 +29,11 @@ class ScSVC(ApplicationSVC):
     filtering cells and genes based on transcript counts and preparing
     data for downstream annotation and reconstruction.
     """
+    @property
+    def min_refinable_cells(self):
+        """Spatial cells a type needs for refinement, as stated by the clustering function in use."""
+        return int(getattr(self.graph_cluster.run, "min_cells", 0) or 0)
+
     def __init__(self, st_adata, sc_ref_adata, config, logger):
         super().__init__(st_adata, sc_ref_adata, config, None, logger)
         self._adata_validate()
@@ -34,8 +41,11 @@ class ScSVC(ApplicationSVC):
         self.graph_cluster = GraphCluster(self.config, self.logger)
         self.local_annotate_method = LocalAnchoring(self.config, self.logger)
         self.cluster_col = "SVC_cluster"
+        # One record per refined type: how the clusters were chosen and what was merged.
+        self.refinement_records = {}
 
-    def local_refinement(self, select_ct, sub_cell_type_col, resolutions, select_res=None):
+    def local_refinement(self, select_ct, sub_cell_type_col, resolutions, select_res=None,
+                         selection="align", min_donors=0):
 
         cell_type_col = self.config.cell_type_col
         ct_adata_sp = self.st_adata[
@@ -68,27 +78,92 @@ class ScSVC(ApplicationSVC):
         annotate_kwargs = dict(self.config.__dict__)
         annotate_kwargs["cell_type_col"] = sub_cell_type_col
         ct_adata_sp = self.local_annotate_method.run(ct_adata_sp, ct_adata_sc, **annotate_kwargs)
+        from revise.backend.ops.refinement_support import (
+            RESOLUTION_SELECTIONS, merge_unsupported_clusters, select_by_align_gain,
+        )
+        if selection not in RESOLUTION_SELECTIONS:
+            raise ValueError(f"selection must be one of {RESOLUTION_SELECTIONS}, not {selection!r}")
         sc_SVC_adata, _merge_df, best_res = self.graph_cluster.run(
             ct_adata_sp,
             resolutions,
             sub_cell_type_col,
         )
+        if selection == "align_gain":
+            best_res, _merge_df = select_by_align_gain(
+                sc_SVC_adata, sub_cell_type_col, resolutions, seed=int(self.config.rec_random_state)
+            )
         if select_res is None:
             self.logger.info(f"User does not input select_res, use best_res {best_res} based on spatial alignment score")
             select_res = best_res
         else:
             self.logger.info(f"Use resolution {select_res} from user input")
 
-        sc_SVC_adata.obs[self.cluster_col] = sc_SVC_adata.obs[f'leiden_{select_res}'].astype('category')
-        sp_cluster_num = int(
-            sc_SVC_adata.obs[f"leiden_{select_res}"].nunique()
-        )
-        self.logger.info(f"resolution {select_res} got cluster number {sp_cluster_num}")
+        if select_res is None:
+            # align_gain found no resolution that beats a random split: the type stays one cluster.
+            sc_SVC_adata.obs[self.cluster_col] = pd.Categorical(["0"] * sc_SVC_adata.n_obs)
+            sp_cluster_num = 1
+            self.logger.info("no resolution gains over a random split; the type stays one cluster")
+        else:
+            sc_SVC_adata.obs[self.cluster_col] = sc_SVC_adata.obs[f'leiden_{select_res}'].astype('category')
+            sp_cluster_num = int(
+                sc_SVC_adata.obs[f"leiden_{select_res}"].nunique()
+            )
+            self.logger.info(f"resolution {select_res} got cluster number {sp_cluster_num}")
 
         annotate_kwargs = dict(self.config.__dict__)
         annotate_kwargs["cell_type_col"] = self.cluster_col
         ct_adata_sc = self.local_annotate_method.run(ct_adata_sc, sc_SVC_adata, **annotate_kwargs)
+        merged = {}
+        if min_donors > 0:
+            sc_SVC_adata, ct_adata_sc, merged = merge_unsupported_clusters(
+                sc_SVC_adata, ct_adata_sc, self.cluster_col, int(min_donors)
+            )
+            if merged:
+                self.logger.info(
+                    f"merged {len(merged)} of {sp_cluster_num} clusters with fewer than {min_donors} donors"
+                )
+        if selection != "align" or min_donors > 0:
+            donors = ct_adata_sc.obs[self.cluster_col].astype(str).value_counts()
+            cells = sc_SVC_adata.obs[self.cluster_col].astype(str).value_counts()
+            self.refinement_records[str(select_ct)] = {
+                "selection": selection,
+                "resolution": None if select_res is None else float(select_res),
+                "clusters_selected": sp_cluster_num,
+                "clusters": int(cells.size),
+                "min_donors": int(min_donors),
+                "merged": {str(key): str(value) for key, value in merged.items()},
+                "cells": {str(key): int(value) for key, value in cells.items()},
+                "donors": {str(key): int(donors.get(key, 0)) for key in cells.index},
+                "scores": {
+                    str(column): [None if pd.isna(v) else float(v) for v in _merge_df[column]]
+                    for column in _merge_df.columns
+                } if hasattr(_merge_df, "columns") else {},
+            }
         return sc_SVC_adata, ct_adata_sc
+
+    def single_cluster(self, select_ct, sub_cell_type_col):
+        """Carriers of a type that cannot be refined: one cluster, every reference cell of the type a donor."""
+        cell_type_col = self.config.cell_type_col
+        spatial = self.st_adata[self.st_adata.obs[cell_type_col] == select_ct].copy()
+        reference = self.sc_ref_adata[self.sc_ref_adata.obs[cell_type_col] == select_ct].copy()
+        if spatial.n_obs == 0 or reference.n_obs == 0:
+            raise ValueError(f"Cell type {select_ct!r} needs spatial and reference cells")
+        subtypes = (
+            reference.obs.loc[valid_label_mask(reference.obs[sub_cell_type_col]), sub_cell_type_col]
+            if sub_cell_type_col in reference.obs else pd.Series(dtype=object)
+        )
+        # The one valid subtype of the reference, when there is exactly one; otherwise the type has none.
+        subtype = subtypes.iloc[0] if subtypes.nunique() == 1 else None
+        spatial.obs[sub_cell_type_col] = pd.Categorical([subtype] * spatial.n_obs)
+        for adata in (spatial, reference):
+            adata.obs[self.cluster_col] = pd.Categorical(["0"] * adata.n_obs)
+        reference.obsm[self.cluster_col] = pd.DataFrame({"0": np.ones(reference.n_obs)}, index=reference.obs_names)
+        self.refinement_records[str(select_ct)] = {
+            "selection": "single_cluster", "resolution": None, "clusters_selected": 1, "clusters": 1,
+            "min_donors": 0, "merged": {}, "cells": {"0": int(spatial.n_obs)}, "donors": {"0": int(reference.n_obs)},
+            "scores": {},
+        }
+        return spatial, reference
 
 
 class ScSVCAnalysis:

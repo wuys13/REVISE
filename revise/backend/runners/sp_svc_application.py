@@ -223,6 +223,11 @@ class SpSVC(ApplicationSVC):
             if svc_recon_adata_cell_type.shape[0] <= 50:
                 self.logger.info(f"cell type: {cell_type}, has too few spots, skip OT smoothing")
                 cell_type_adata_list.append(svc_recon_adata_cell_type)
+            elif svc_recon_adata_cell_type.X.sum() == 0:
+                # A group without a reference type (the unknown label) keeps no gene after trimming:
+                # there is nothing to smooth and the expression graph cannot be built.
+                self.logger.info(f"cell type: {cell_type}, has no counts after trimming, skip OT smoothing")
+                cell_type_adata_list.append(svc_recon_adata_cell_type)
             else:
                 adjacent_matrix = get_adjacency_graph(
                     svc_recon_adata_cell_type,

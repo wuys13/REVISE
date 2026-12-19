@@ -134,6 +134,14 @@ def main():
         doc["input_root"] = str(input_root)
         doc["output_root"] = str(output_root)
         assert doc["output"]["ist_mapping"] == "within_cluster" and doc["algorithm"]["ot_method"] == "tacco"
+        crc_xenium = name.startswith("Xenium__10x-CRC__")
+        if crc_xenium:
+            # Earlier staged configs excluded these two types. Clear that
+            # historical profile in the config written for whole-sample runs.
+            refinement = doc["local_refinement"]
+            excluded = refinement.get("exclude_cell_types") or []
+            if {label.strip().casefold() for label in excluded} == {"tumor", "intestinal epithelial"}:
+                refinement["exclude_cell_types"] = None
         use_panel = panel_route(manifest[name])
         if use_panel:
             doc["algorithm"]["svc_type"] = "sp-SVC"
@@ -149,15 +157,14 @@ def main():
                                      interpreter=sys.executable, config_sha256=hashlib.sha256(config.read_bytes()).hexdigest())
         save(run/"status.json", report)
         try:
-            if name.startswith("Xenium__10x-CRC__"):
-                assert set(doc["local_refinement"]["exclude_cell_types"]) == {"Tumor","Intestinal Epithelial"}
+            if crc_xenium:
                 with ExitStack() as stack:
                     assert doc["global_anchoring"]["broad_column"] in backed(st,stack).obs
                     assert doc["global_anchoring"]["broad_column"] in backed(ref,stack).obs
             with log.open("a") as stream:
                 command = [sys.executable, "-m", "revise.batch.cli", "--config", str(config)]
                 engine = run / ("sp_code" if use_panel else "code")
-                env = dict(os.environ, PYTHONPATH=str(engine))
+                env = dict(os.environ, PYTHONPATH=str(engine), NUMPY_MADVISE_HUGEPAGE='0')
                 with subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, cwd=engine, env=env) as process:
                     _, status, usage = os.wait4(process.pid, 0)
                     process.returncode = os.waitstatus_to_exitcode(status)

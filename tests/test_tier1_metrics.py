@@ -1,6 +1,7 @@
 """Tests of scripts/tier1_metrics.py on small synthetic slices (no real data, no remote machine)."""
 from __future__ import annotations
 
+from contextlib import ExitStack
 import importlib.util
 import sys
 from pathlib import Path
@@ -8,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
-from anndata import AnnData
+from anndata import AnnData, read_h5ad
 from scipy import sparse
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/tier1_metrics.py'
@@ -457,3 +458,490 @@ def test_aggregate_orients_minmaxes_and_tests_against_raw():
     assert table.loc[('Raw', 'A3_cLISI'), 'n_samples'] == 0                                   # hollow symbol in the figure
     assert np.isnan(table.loc[('Raw', 'overall'), 'wilcoxon_p_vs_Raw'])
     assert set(by_platform['kind']) == {'metric', 'layer', 'overall', 'reported'}
+
+
+def test_full_slice_neighborhood_matches_seeded_squidpy():
+    squidpy = pytest.importorskip('squidpy')
+    rng = np.random.default_rng(42)
+    graph = tm.knn_graph(rng.normal(size=(80, 2)))
+    categories = pd.Categorical(np.repeat(['a', 'b', 'c', 'd', 'e'], 16))
+    adata = AnnData(obs=pd.DataFrame({'subtype': categories}, index=[str(i) for i in range(len(categories))]))
+    adata.obsp['spatial_connectivities'] = graph
+    expected_z, expected_contacts = squidpy.gr.nhood_enrichment(
+        adata, cluster_key='subtype', n_perms=100, seed=19, n_jobs=1, copy=True, show_progress_bar=False)
+    z, contacts = tm.full_slice_neighborhood_enrichment(graph, categories, n_perms=100, seed=19)
+    np.testing.assert_array_equal(contacts, expected_contacts)
+    np.testing.assert_allclose(z, expected_z, rtol=1e-12, atol=1e-12)
+    np.testing.assert_array_equal(np.abs(z) > 2, np.abs(expected_z) > 2)
+
+
+def test_full_slice_neighborhood_handles_many_subtypes():
+    n_types = 300
+    graph = sparse.eye(n_types, format='csr')
+    categories = pd.Categorical(np.arange(n_types))
+    z, contacts = tm.full_slice_neighborhood_enrichment(graph, categories, n_perms=5, seed=19)
+    np.testing.assert_array_equal(contacts, np.eye(n_types))
+    assert np.isnan(z).all()
+
+
+def test_full_slice_keeps_every_observation_and_local_results(tmp_path):
+    raw, mu = make_slice(side=10)
+    svc = with_expression(raw, mu, keep_level2=True)
+    excluded = svc.obs_names[-1]
+    table = tm.compute_slice_metrics(
+        raw, svc, sample_id='full', modality='iST', platform='Xenium', method='REVISE',
+        full_slice=True, detail=tmp_path, block_trigger=5,
+        units_from=svc.obs_names[:-1], marker_map=MARKERS, aucell_backend='rank',
+        n_perms_nhood=9, n_perms_moran=9,
+    ).set_index('metric')
+    details = pd.read_csv(tmp_path / 'units.csv', keep_default_na=False).set_index('unit_id')
+    assert list(details.index) == list(svc.obs_names)
+    assert details.loc[excluded, 'exclusion_reason'] == 'outside matched unit set'
+    assert not details.loc[excluded, 'included']
+    assert table.loc['A2_ASW', 'n_units'] == svc.n_obs - 1
+    assert float(table.loc['A2_ASW', 'value']) == pytest.approx(
+        pd.to_numeric(details.loc[details['included'], 'silhouette_label']).mean())
+    assert float(table.loc['B4_PAS', 'value']) == pytest.approx(
+        pd.to_numeric(details.loc[details['included'], 'pas_flag']).mean())
+
+
+def test_reused_silhouette_distances_match_both_levels_across_chunks():
+    rng = np.random.default_rng(21)
+    n = 4201  # More than 128 MiB of distances, so a final partial chunk is exercised.
+    embedding = rng.standard_normal((n, 7)).astype(np.float32)
+    embedding[-1] = embedding[-2]
+    labels = np.arange(n) % 4
+    subtypes = np.arange(n) % 20
+    subtypes[-1] = 20
+    with tm.config_context(working_memory=128):
+        expected = [tm.silhouette_samples(embedding.astype(float), group) for group in (labels, subtypes)]
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, subtypes), expected)
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels)[0], expected[0])
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, labels)[1], expected[0])
+
+
+def test_threaded_silhouettes_match_the_single_stream_bit_for_bit(monkeypatch, capsys):
+    rng = np.random.default_rng(22)
+    n = 9001  # Five row chunks at 128 MiB, the last one partial.
+    embedding = rng.standard_normal((n, 50)).astype(np.float32)
+    embedding[-1] = embedding[-2]
+    labels = rng.integers(0, 5, n)
+    subtypes = labels * 3 + rng.integers(0, 3, n)
+    subtypes[-1] = 99  # singleton cluster
+    with tm.config_context(working_memory=128):
+        expected = [tm.silhouette_samples(embedding.astype(float), group) for group in (labels, subtypes)]
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, subtypes, threads=3), expected)
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, threads=3)[0], expected[0])
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, labels, threads=3)[1], expected[0])
+    # The memory layout selects the BLAS call, so each layout is compared with its own single stream.
+    for layout in (np.asfortranarray(embedding), embedding[:300], np.asfortranarray(embedding[:300])):
+        size = len(layout)
+        with tm.config_context(working_memory=128):
+            single = tm.silhouette_samples(layout.astype(float), labels[:size])
+        np.testing.assert_array_equal(tm.exact_silhouettes(layout, labels[:size], threads=3)[0], single)
+    # A chunk that does not repeat exactly sends the whole calculation back to the single stream.
+    monkeypatch.setattr(tm, '_threaded_silhouettes', lambda *args: False)
+    np.testing.assert_array_equal(tm.exact_silhouettes(embedding, labels, subtypes, threads=3), expected)
+    assert 'using the single stream' in capsys.readouterr().out
+
+
+def test_threaded_program_shuffles_keep_the_seeded_counts():
+    rng = np.random.default_rng(23)
+    n = 900
+    coords = rng.random((n, 2))
+    labels = rng.integers(0, 3, n).astype(str)
+    scores = rng.random((n, 4))   # with 99 shuffles the smallest possible q is 0.01 x 4
+    scores[:, 0] = coords[:, 0] + rng.normal(0, .05, n)   # one program with a spatial pattern
+    scores[:, 1] = 1.0                                    # constant program: Moran undefined
+    graph = tm.knn_graph(coords)
+    expected = tm.significant_programs(scores, labels, graph, n_perms=99, seed=5)
+    for threads in (2, 5):
+        result = tm.significant_programs(scores, labels, graph, n_perms=99, seed=5, threads=threads)
+        assert result[0] == expected[0]
+        np.testing.assert_array_equal(result[1], expected[1])
+        np.testing.assert_array_equal(result[2], expected[2])
+    assert expected[2][0] < .05 and expected[2][1] == 1
+
+
+def test_exact_threads_preserve_full_slice_csvs(tmp_path):
+    raw, mu = make_slice(side=10)
+    svc = with_expression(raw, mu, keep_level2=True)
+    options = dict(sample_id='full', modality='iST', platform='Xenium', method='REVISE',
+                   full_slice=True, units_from=svc.obs_names[:-1], marker_map=MARKERS,
+                   aucell_backend='rank', n_perms_nhood=9, n_perms_moran=9, gene_sets=GENE_SETS)
+    folders = {name: tmp_path / name for name in ('control', 'threaded', 'threaded_reuse')}
+    expected = tm.compute_slice_metrics(raw, svc, detail=folders['control'], **options)
+    assert expected.set_index('metric').loc['C3_hallmark_programs', 'status'] == 'ok'
+    for name, extra in (('threaded', {}), ('threaded_reuse', {'reuse_silhouette_distances': True})):
+        result = tm.compute_slice_metrics(raw, svc, detail=folders[name], exact_threads=4, **extra, **options)
+        pd.testing.assert_frame_equal(expected, result)
+        files = sorted(path.name for path in folders['control'].glob('*.csv'))
+        assert 'pathway_statistics.csv' in files
+        assert files == sorted(path.name for path in folders[name].glob('*.csv'))
+        for file in files:
+            assert (folders['control'] / file).read_bytes() == (folders[name] / file).read_bytes()
+
+
+def test_reused_silhouette_distances_preserve_full_slice_csvs(tmp_path):
+    raw, mu = make_slice(side=10)
+    svc = with_expression(raw, mu, keep_level2=True)
+    options = dict(sample_id='full', modality='iST', platform='Xenium', method='REVISE',
+                   full_slice=True, units_from=svc.obs_names[:-1], marker_map=MARKERS,
+                   aucell_backend='rank', n_perms_nhood=9, n_perms_moran=9)
+    control, candidate = tmp_path / 'control', tmp_path / 'candidate'
+    expected = tm.compute_slice_metrics(raw, svc, detail=control, **options)
+    result = tm.compute_slice_metrics(raw, svc, detail=candidate, reuse_silhouette_distances=True, **options)
+    pd.testing.assert_frame_equal(expected, result)
+    assert result.set_index('metric').loc['A2_ASW_Level2', 'status'] == 'ok'
+    files = sorted(path.name for path in control.glob('*.csv'))
+    assert files == sorted(path.name for path in candidate.glob('*.csv'))
+    for name in files:
+        assert (control / name).read_bytes() == (candidate / name).read_bytes()
+
+
+def test_region_enrichment_recovers_separated_subtypes():
+    labels = np.repeat('T', 60)
+    subtypes = np.repeat(['T|first', 'T|second'], 30)
+    regions = np.repeat(['tumor', 'normal'], 30)
+    result, detail = tm.c1_region_specific_subtypes(labels, subtypes, regions, seed=0, n_perms=199)
+    assert result.value == 1
+    assert detail.loc[detail['count'] == 30, 'q_value'].lt(.05).all()
+
+
+def test_position_sidecar_preserves_zero_padded_ids(tmp_path):
+    path = tmp_path / 'positions.csv'
+    path.write_text('# seed=42\ncell_id,x,y\n00001,10,20\n')
+    positions = tm.read_positions(path)
+    assert positions.index.tolist() == ['00001']
+    assert positions.loc['00001', 'x'] == 10
+
+
+def test_cellphonedb_counts_only_spatially_supported_groups(tmp_path, monkeypatch):
+    from revise.analysis.advanced import cell_communication
+
+    def mock_cellphonedb(adata, **settings):
+        assert settings['iterations'] == 1000
+        table = pd.DataFrame({'id_cp_interaction': ['one', 'two'], 'A|A': [.01, .5],
+                              'A|B': [.01, .01], 'B|B': [.04, .01]})
+        return {'pvalues': table}, adata
+
+    monkeypatch.setattr(cell_communication, 'run_cellphonedb_v5', mock_cellphonedb)
+    labels = np.array(['A', 'A', 'B', 'B'])
+    graph = sparse.csr_matrix(np.array([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]))
+    result, pairs, control = tm.c4_ligand_receptor(
+        AnnData(np.zeros((4, 2))), labels, graph, tmp_path / 'cellphonedb.zip', tmp_path, 42, n_perms=19,
+    )
+    assert result.value == 3
+    assert pairs.set_index('group_pair').loc['A|B', 'edges'] == 0
+    assert len(control) == 19
+    assert (tmp_path / 'interaction_pvalues.csv').exists()
+
+
+def test_full_slice_with_backed_dataframe_coordinates(tmp_path):
+    import anndata
+
+    raw, mu = make_slice(side=10)
+    svc = with_expression(raw, mu, keep_level2=True)
+    svc.obsm['spatial'] = pd.DataFrame(svc.obsm['spatial'], index=svc.obs_names, columns=['x', 'y'])
+    path = tmp_path / 'svc.h5ad'
+    svc.write_h5ad(path)
+    source = anndata.read_h5ad(path, backed='r')
+    try:
+        table = tm.compute_slice_metrics(
+            raw, source, sample_id='backed', modality='hST', platform='test', method='REVISE',
+            full_slice=True, detail=tmp_path, n_perms_nhood=9, n_perms_moran=9,
+        ).set_index('metric')
+        assert table.loc['B4_PAS', 'n_units'] == svc.n_obs
+        units = pd.read_csv(tmp_path / 'units.csv')
+        assert units['unit_id'].tolist() == svc.obs_names.tolist()
+    finally:
+        source.file.close()
+
+
+def test_deferred_c4_reuses_full_unit_selection_without_overwriting_units(tmp_path, monkeypatch):
+    raw, mu = make_slice(side=10)
+    method = with_expression(raw, mu, keep_level2=True)
+    selected = raw.obs_names[::2]
+    kwargs = dict(sample_id='sample', modality='iST', platform='Xenium', method='REVISE',
+                  full_slice=True, units_from=selected, detail=tmp_path, cellphonedb=tmp_path / 'db.zip')
+    calls = []
+
+    def score(block, labels, graph, *args, **options):
+        calls.append((block.obs_names.to_list(), graph.shape, options.get('native_only')))
+        return tm.ok(4, block.n_obs)
+
+    monkeypatch.setattr(tm, 'score_c4', score)
+    core = tm.compute_slice_metrics(raw, method, defer_c4=True, **kwargs)
+    assert not calls
+    c4 = core.loc[core['metric'] == tm.C4_METRIC].iloc[0]
+    assert (c4['status'], c4['n_units']) == ('pending', len(selected))
+    units = (tmp_path / 'units.csv').read_bytes()
+    result = tm.compute_slice_metrics(raw, method, c4_only=True, **kwargs)
+    assert calls == [(list(selected), (len(selected), len(selected)), True)]
+    assert result[['metric', 'status', 'value']].iloc[0].to_list() == [tm.C4_METRIC, 'ok', 4]
+    assert (tmp_path / 'units.csv').read_bytes() == units
+
+
+def test_pending_c4_holds_biological_and_overall_scores():
+    rows = [
+        {'sample_id': 'test', 'platform': 'Xenium', 'modality': 'iST', 'method': 'REVISE',
+         'n_units': 20, 'note': '', 'metric': name, 'value': value, 'status': status}
+        for name, value, status in (
+            ('A1_ARI', .6, 'ok'), ('B4_PAS', .2, 'ok'), ('C3_hallmark_programs', 6, 'ok'),
+            (tm.C4_METRIC, np.nan, 'pending'),
+        )
+    ]
+    _, result = tm.aggregate_scores(pd.DataFrame(rows))
+    assert result[['A_score', 'B_score']].notna().all().all()
+    assert result[['C_score', 'overall']].isna().all().all()
+
+
+def test_shared_scoring_cache_reuses_raw_features_and_reference_markers(tmp_path, monkeypatch):
+    raw, expression = make_slice(side=10)
+    methods = {'Raw': None, 'REVISE': with_expression(raw, expression), 'type-mean': None}
+    raw_path = tmp_path / 'raw.h5ad'
+    raw.write_h5ad(raw_path)
+    monkeypatch.setattr(tm, 'N_HVG', 40)
+    calls = []
+    rank_markers = tm.reference_markers
+
+    def tracked_markers(reference, label, genes, **kwargs):
+        calls.append(tuple(genes))
+        return rank_markers(reference, label, genes, **kwargs)
+
+    monkeypatch.setattr(tm, 'reference_markers', tracked_markers)
+    for method, adata in methods.items():
+        with ExitStack() as resources:
+            backed = read_h5ad(raw_path, backed='r')
+            resources.callback(backed.file.close)
+            options = dict(sample_id='test', modality='hST', platform='test', method=method,
+                           reference=backed, reference_label_col='revise_Level1', full_slice=True,
+                           n_perms_nhood=5, n_perms_moran=5)
+            control = tmp_path / 'control' / method
+            expected = tm.compute_slice_metrics(raw, adata, detail=control, **options)
+            cache = tm._SliceScoringCache(tmp_path / 'cache', raw_path, raw_path, resources)
+            candidate = tmp_path / 'candidate' / method
+            result = tm.compute_slice_metrics(backed, adata, detail=candidate, shared_cache=cache, **options)
+        pd.testing.assert_frame_equal(result, expected)
+        assert (candidate / 'units.csv').read_bytes() == (control / 'units.csv').read_bytes()
+
+    assert len(calls) == len(methods) + 1
+    assert len(set(calls)) == 1
+    assert len(list((tmp_path / 'cache').glob('normalized-raw-*.h5ad'))) == 1
+    assert len(list((tmp_path / 'cache').glob('raw-features-*.json'))) == 1
+
+
+# ---------------------------------------------------------------- A1 protocol: one Leiden resolution per slice, chosen on REVISE
+def test_revise_resolution_is_selected_once_and_reused_by_every_method(tmp_path):
+    raw, mu = make_slice(side=16)
+    rng = np.random.default_rng(3)
+    revise = with_expression(raw, mu * rng.lognormal(0, 0.05, mu.shape), keep_level2=True)
+    noisy = with_expression(raw, rng.poisson(0.2 * mu + 2.0))
+    common = dict(sample_id='S1', modality='iST', platform='Xenium', marker_map=MARKERS, n_perms_nhood=9,
+                  n_perms_moran=9, aucell_backend='rank')
+    record_path = tmp_path / 'resolution.json'
+    rev = tm.compute_slice_metrics(raw, revise, method='REVISE', cluster_resolution='select',
+                                   resolution_out=record_path, **common)
+    record = __import__('json').loads(record_path.read_text())
+    assert record['sample_id'] == 'S1' and record['method'] == 'REVISE'
+    assert record['resolution'] in tm.RESOLUTION_GRID
+    r = record['resolution']
+    assert f'resolution={r:g} selected on REVISE' in notes(rev)['A1_ARI']
+    other = tm.compute_slice_metrics(raw, noisy, method='noisy', cluster_resolution=r, **common)
+    assert f'resolution={r:g} selected on REVISE' in notes(other)['A1_ARI']
+    assert values(other)['A1_ARI'] < values(rev)['A1_ARI']
+    # the legacy k-matched protocol is still reported, but not scored
+    for table in (rev, other):
+        assert table.set_index('metric').loc['A1_ARI_kmatched', 'status'] == 'ok'
+    assert not tm.METRICS['A1_ARI_kmatched'].scored and not tm.METRICS['A1_NMI_kmatched'].scored
+
+
+def test_revise_resolution_grid_has_a_fine_low_end_and_is_sorted():
+    grid = tm.RESOLUTION_GRID
+    assert list(grid) == sorted(set(grid)) and len(grid) == 25
+    assert grid[:5] == (0.01, 0.02, 0.03, 0.05, 0.07) and grid[5] == 0.1 and grid[-1] == 2.0
+
+
+def test_revise_resolution_grid_prefers_the_label_matching_partition():
+    rng = np.random.default_rng(0)
+    labels = np.repeat(np.arange(4), 150).astype(str)
+    centres = rng.normal(0, 10, (4, 8))
+    emb = centres[labels.astype(int)] + rng.normal(0, 1, (600, 8))
+    resolution, grid = tm.revise_reference_resolution(emb, labels, seed=0)
+    best = grid.set_index('resolution').loc[resolution]
+    assert best['ARI_plus_NMI'] == grid['ARI_plus_NMI'].max()
+    assert best['ARI'] > 0.9
+
+
+def test_resolution_can_be_selected_on_raw_from_a_short_grid(tmp_path):
+    """The Raw-selected protocol: Raw scans the given resolutions, the other methods are clustered at its choice."""
+    import json
+    raw, mu = make_slice(side=16)
+    rng = np.random.default_rng(3)
+    revise = with_expression(raw, mu * rng.lognormal(0, 0.05, mu.shape), keep_level2=True)
+    common = dict(sample_id='S1', modality='iST', platform='Xenium', marker_map=MARKERS, n_perms_nhood=9,
+                  n_perms_moran=9, aucell_backend='rank', full_slice=True, cluster_only=True)
+    grid = (0.8, 0.3, 0.5, 0.3)                                        # given unsorted and with a repeat
+    record_path = tmp_path / 'resolution.json'
+    selector = tm.compute_slice_metrics(raw, None, method='Raw', cluster_resolution='select', resolution_grid=grid,
+                                        resolution_out=record_path, detail=tmp_path / 'raw', **common)
+    record = json.loads(record_path.read_text())
+    assert record['method'] == 'Raw' and record['grid'] == [0.3, 0.5, 0.8]
+    assert record['selection'] == 'max ARI+NMI on Raw' and record['resolution'] in (0.3, 0.5, 0.8)
+    scan = pd.read_csv(tmp_path / 'raw' / 'resolution_grid.csv')
+    assert list(scan['resolution']) == [0.3, 0.5, 0.8]
+    chosen = scan.set_index('resolution').loc[record['resolution']]
+    assert chosen['ARI_plus_NMI'] == scan['ARI_plus_NMI'].max()
+    assert record['resolution'] == scan.loc[scan['ARI_plus_NMI'] == scan['ARI_plus_NMI'].max(), 'resolution'].min()
+    assert np.isclose(values(selector)['A1_ARI'], chosen['ARI']) and np.isclose(values(selector)['A1_NMI'], chosen['NMI'])
+    r = record['resolution']
+    assert f'resolution={r:g} selected on Raw' in notes(selector)['A1_ARI']
+    reader = tm.compute_slice_metrics(raw, revise, method='REVISE', cluster_resolution=r, resolution_selector='Raw',
+                                      detail=tmp_path / 'revise', **common)
+    assert f'resolution={r:g} selected on Raw' in notes(reader)['A1_ARI']
+    assert not (tmp_path / 'revise' / 'resolution_grid.csv').exists()
+    # REVISE's own scan gives the same A1 at that resolution: one clustering per method and resolution
+    own = tm.compute_slice_metrics(raw, revise, method='REVISE', cluster_resolution='select', resolution_grid=(r,),
+                                   resolution_out=tmp_path / 'own.json', detail=tmp_path / 'own', **common)
+    assert np.isclose(values(own)['A1_ARI'], values(reader)['A1_ARI'])
+
+
+def test_resolution_ties_go_to_the_lower_resolution(monkeypatch):
+    monkeypatch.setattr(tm, '_protocol_graph', lambda emb, seed=0: (None, np.zeros(len(emb), dtype=int), {}))
+    monkeypatch.setattr(tm, '_protocol_leiden', lambda graph, resolution, seed=0: np.array(['a', 'a', 'b', 'b']))
+    labels = np.array(['x', 'x', 'y', 'y'])
+    resolution, grid = tm.revise_reference_resolution(np.zeros((4, 2)), labels, 0, tm.normalized_resolution_grid((0.8, 0.5, 0.3)))
+    assert resolution == 0.3 and grid['ARI_plus_NMI'].nunique() == 1
+    with pytest.raises(ValueError, match='positive finite'):
+        tm.normalized_resolution_grid((0.3, 0.0))
+    assert tm.normalized_resolution_grid(None) == tm.RESOLUTION_GRID
+
+
+def test_cli_selector_decides_which_method_selects_the_resolution(tmp_path):
+    import argparse, json
+    path = tmp_path / 'r.json'
+    args = argparse.Namespace(resolution_file=str(path), method='Raw-cell', sample_id='S1', cluster_only=True,
+                              resolution_selector='Raw-cell', resolution_grid=[0.3, 0.5, 0.8])
+    assert tm.cluster_resolution_arg(args) == 'select'                 # the selector scans, also without a file
+    args.method = 'REVISE'
+    with pytest.raises(SystemExit, match='score Raw-cell on this slice first'):
+        tm.cluster_resolution_arg(args)
+    record = {'sample_id': 'S1', 'resolution': 0.5, 'graph': tm.PROTOCOL_GRAPH, 'method': 'Raw-cell', 'grid': [0.3, 0.5, 0.8]}
+    path.write_text(json.dumps(record))
+    assert tm.cluster_resolution_arg(args) == 0.5
+    args.resolution_grid = [0.8, 0.5, 0.3]                             # the same grid in another order
+    assert tm.cluster_resolution_arg(args) == 0.5
+    path.write_text(json.dumps(dict(record, method='REVISE')))
+    with pytest.raises(SystemExit, match='was selected on REVISE, not on Raw-cell'):
+        tm.cluster_resolution_arg(args)
+    path.write_text(json.dumps(dict(record, grid=list(tm.RESOLUTION_GRID))))
+    with pytest.raises(SystemExit, match='not from --resolution-grid'):
+        tm.cluster_resolution_arg(args)
+    # without the new options a REVISE-selected record is read as before
+    old = argparse.Namespace(resolution_file=str(path), method='Raw', sample_id='S1', cluster_only=True)
+    path.write_text(json.dumps(dict(record, method='REVISE', grid=list(tm.RESOLUTION_GRID))))
+    assert tm.cluster_resolution_arg(old) == 0.5
+
+
+def test_cli_requires_the_revise_resolution_before_other_methods(tmp_path):
+    import argparse
+    args = argparse.Namespace(resolution_file=str(tmp_path / 'missing.json'), method='Raw', sample_id='S1')
+    with pytest.raises(SystemExit, match='score REVISE on this slice first'):
+        tm.cluster_resolution_arg(args)
+    (tmp_path / 'r.json').write_text('{"sample_id": "S2", "resolution": 0.5}')
+    args.resolution_file = str(tmp_path / 'r.json')
+    with pytest.raises(SystemExit, match='belongs to S2'):
+        tm.cluster_resolution_arg(args)
+    args.sample_id = 'S2'
+    assert tm.cluster_resolution_arg(args) == 0.5
+    args.method = 'REVISE'
+    assert tm.cluster_resolution_arg(args) == 'select'
+    args.resolution_file = None
+    assert tm.cluster_resolution_arg(args) is None
+
+
+def test_protocol_graph_collapses_identical_profiles():
+    rng = np.random.default_rng(1)
+    labels = np.repeat(np.arange(4), 400).astype(str)
+    centres = rng.normal(0, 10, (4, 8))
+    # 40 groups of 40 identical profiles: every unit's 15 neighbours are its own copies -> 40 components
+    groups = centres[labels.astype(int)] + np.repeat(rng.normal(0, 1, (40, 8)), 40, axis=0)
+    plain = tm._leiden_graph(groups)
+    from scipy.sparse.csgraph import connected_components
+    assert connected_components(plain.obsp['connectivities'], directed=False)[0] == 40
+    assert len(np.unique(tm._leiden(plain, 0.01))) == 40              # a fixed resolution cannot merge them
+    clusters, info = tm.leiden_at(groups, 0.01)
+    assert info['distinct_embeddings'] == 40 and len(np.unique(clusters)) == 4
+    resolution, grid = tm.revise_reference_resolution(groups, labels)
+    assert (grid['distinct_embeddings'] == 40).all()
+    assert grid.set_index('resolution').loc[resolution, 'ARI'] > 0.9
+    # the k-matched sensitivity clustering keeps the plain graph
+    assert connected_components(tm._leiden_graph(groups).obsp['connectivities'], directed=False)[0] == 40
+
+
+def test_protocol_graph_is_the_plain_graph_without_duplicates():
+    rng = np.random.default_rng(4)
+    emb = rng.normal(0, 1, (300, 6)) + np.repeat(rng.normal(0, 1.5, (3, 6)), 100, axis=0)   # one component
+    clusters, info = tm.leiden_at(emb, 0.5)
+    assert info == {'distinct_embeddings': 300, 'graph_components': 1}
+    assert (clusters == tm._leiden(tm._leiden_graph(emb), 0.5)).all()
+
+
+def test_protocol_graph_joins_separate_islands():
+    rng = np.random.default_rng(5)
+    emb = np.concatenate([rng.normal(0, 1, (60, 4)) + shift for shift in (0, 200, 400)])
+    tmp, _, info = tm._protocol_graph(emb)
+    from scipy.sparse.csgraph import connected_components
+    assert info['graph_components'] == 3
+    assert connected_components(tmp.obsp['connectivities'], directed=False)[0] == 1
+
+
+def test_protocol_graph_with_few_distinct_profiles():
+    emb = np.repeat(np.eye(3), 50, axis=0)
+    clusters, info = tm.leiden_at(emb, 1.0)
+    assert info['distinct_embeddings'] == 3 and len(np.unique(clusters)) == 3
+
+
+def test_minimum_spanning_edges_match_scipy():
+    from scipy.sparse.csgraph import minimum_spanning_tree
+    from scipy.spatial.distance import cdist
+    points = np.random.default_rng(2).normal(size=(30, 3))
+    ours = sum(np.linalg.norm(points[a] - points[b]) for a, b in tm._minimum_spanning_edges(points))
+    assert len(tm._minimum_spanning_edges(points)) == 29
+    assert np.isclose(ours, minimum_spanning_tree(cdist(points, points)).sum())
+
+
+def test_cluster_only_reproduces_a1_and_b3_to_b5_of_the_full_score(tmp_path):
+    raw, mu = make_slice(side=16)
+    rng = np.random.default_rng(3)
+    revise = with_expression(raw, mu * rng.lognormal(0, 0.05, mu.shape), keep_level2=True)
+    noisy = with_expression(raw, rng.poisson(0.2 * mu + 2.0))
+    common = dict(sample_id='S1', modality='iST', platform='Xenium', marker_map=MARKERS, n_perms_nhood=9,
+                  n_perms_moran=9, aucell_backend='rank', full_slice=True)
+    full = tm.compute_slice_metrics(raw, revise, method='REVISE', cluster_resolution='select',
+                                    detail=tmp_path / 'full', resolution_out=tmp_path / 'r_full.json', **common)
+    only = tm.compute_slice_metrics(raw, revise, method='REVISE', cluster_resolution='select', cluster_only=True,
+                                    detail=tmp_path / 'only', resolution_out=tmp_path / 'r_only.json', **common)
+    assert list(only['metric']) == list(tm.CLUSTER_METRICS)
+    pd.testing.assert_frame_equal(only.reset_index(drop=True),
+                                  full.set_index('metric').loc[list(tm.CLUSTER_METRICS)].reset_index()[only.columns])
+    record = __import__('json').loads((tmp_path / 'r_only.json').read_text())
+    assert record['graph'] == tm.PROTOCOL_GRAPH and record['level1_types'] >= 2 and record['clusters'] >= 1
+    r = record['resolution']
+    other_full = tm.compute_slice_metrics(raw, noisy, method='noisy', cluster_resolution=r, detail=tmp_path / 'of', **common)
+    other_only = tm.compute_slice_metrics(raw, noisy, method='noisy', cluster_resolution=r, cluster_only=True,
+                                          detail=tmp_path / 'oo', **common)
+    pd.testing.assert_frame_equal(other_only.reset_index(drop=True),
+                                  other_full.set_index('metric').loc[list(tm.CLUSTER_METRICS)].reset_index()[other_only.columns])
+    with pytest.raises(ValueError, match='cluster-only mode needs'):
+        tm.compute_slice_metrics(raw, noisy, method='noisy', cluster_resolution=r, cluster_only=True, **common)
+
+
+def test_cluster_only_rejects_a_resolution_selected_on_the_plain_graph(tmp_path):
+    import argparse, json
+    (tmp_path / 'r.json').write_text(json.dumps({'sample_id': 'S1', 'resolution': 0.3}))
+    args = argparse.Namespace(resolution_file=str(tmp_path / 'r.json'), method='Raw', sample_id='S1', cluster_only=True)
+    with pytest.raises(SystemExit, match='connected protocol graph'):
+        tm.cluster_resolution_arg(args)
+    (tmp_path / 'r.json').write_text(json.dumps({'sample_id': 'S1', 'resolution': 0.3, 'graph': tm.PROTOCOL_GRAPH}))
+    assert tm.cluster_resolution_arg(args) == 0.3

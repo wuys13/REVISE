@@ -15,6 +15,7 @@ from .ist_ot import (
     overlap_gene_positions,
     smooth_spatial_overlap,
     solve_group,
+    spatial_blocks,
     typed_labels,
     validate_matrix,
 )
@@ -104,7 +105,7 @@ def _cluster_profiles(expression, expression_keys, overlap_positions):
     return clusters, overlap_result, full_result, np.asarray(masses, dtype=np.float64)
 
 
-def _assemble_ot(spatial, expression, *, mapping, broad_column, ot_options):
+def _assemble_ot(spatial, expression, *, mapping, broad_column, ot_options, seed=0):
     settings = dict(ot_options or {})
     rescue = settings.pop("soft_rescue", False)
     if not isinstance(rescue, bool) or (rescue and mapping != "within_cluster"):
@@ -201,7 +202,8 @@ def _assemble_ot(spatial, expression, *, mapping, broad_column, ot_options):
     spatial_sizes = []
     candidate_sizes = []
     timings = []
-    for group in group_keys:
+    block_counts = []
+    for position, group in enumerate(group_keys):
         if mapping == "within_cluster":
             spatial_indices = np.asarray(
                 [i for i, key in enumerate(spatial_keys) if key == group]
@@ -232,16 +234,24 @@ def _assemble_ot(spatial, expression, *, mapping, broad_column, ot_options):
             candidate_overlap_dense = overlap_profiles[candidate_indices]
             candidate_full = full_profiles[candidate_indices]
             target_mass = cluster_masses[candidate_indices]
-        elapsed = solve_group(
-            smoothed[spatial_indices],
-            candidate_overlap_dense,
-            candidate_full,
-            target_mass,
-            options=options,
-            group_label=display_label(group),
-            output=output,
-            output_rows=spatial_indices,
+        blocks = spatial_blocks(
+            spatial_indices.size, candidate_indices.size, options=options,
+            seed=[int(seed or 0), position], group_label=display_label(group),
         )
+        elapsed = 0.0
+        for block in blocks:
+            rows = spatial_indices if len(blocks) == 1 else spatial_indices[block]
+            elapsed += solve_group(
+                smoothed[rows],
+                candidate_overlap_dense,
+                candidate_full,
+                target_mass,
+                options=options,
+                group_label=display_label(group),
+                output=output,
+                output_rows=rows,
+            )
+        block_counts.append(len(blocks))
         labels.append(display_label(group))
         spatial_sizes.append(int(spatial_indices.size))
         candidate_sizes.append(int(candidate_indices.size))
@@ -263,6 +273,8 @@ def _assemble_ot(spatial, expression, *, mapping, broad_column, ot_options):
             if mapping == "outside_cluster" else "donor_overlap_expression_total"
         ),
     }
+    if options.oversize_groups != "error":
+        metadata["ot_group_blocks"] = block_counts
     if mapping == "outside_cluster":
         metadata["ot_broad_column"] = broad_column
     if rescue:
@@ -289,13 +301,24 @@ def assemble_ist(
 ):
     """Assign cluster means or sampled donors to the spatial observation axis."""
     obs = spatial.obs.copy(deep=True)
-    if mapping in {"within_cluster", "outside_cluster"}:
+    if mapping in {"within_cluster", "outside_cluster"} and (ot_options or {}).get("estimator") == "posterior":
+        from .ist_posterior import DEFAULTS, assemble_posterior
+
+        output_x, metadata, columns = assemble_posterior(
+            spatial, expression, broad_column=broad_column, seed=seed,
+            options={key: ot_options[key] for key in DEFAULTS if key in ot_options},
+        )
+        metadata = {"ist_mapping": mapping, **metadata}
+        for name, values in columns.items():
+            obs[name] = values
+    elif mapping in {"within_cluster", "outside_cluster"}:
         output_x, metadata, retained = _assemble_ot(
             spatial,
             expression,
             mapping=mapping,
             broad_column=broad_column,
             ot_options=ot_options,
+            seed=seed,
         )
         if "soft_rescue" in metadata:
             if len(retained) != spatial.n_obs:

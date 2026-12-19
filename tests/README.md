@@ -30,6 +30,7 @@ environment variables documented in their modules and CI jobs.
 | `analysis/test_trajectory.py` | `revise/analysis/advanced/trajectory.py` | OmicVerse Palantir call sequence and pseudotime result | Trajectory edits | Fake provider only |
 | `analysis/test_unsupervised.py` | `revise/analysis/basic/unsupervised.py` | sp-SVC preprocessing, Leiden sweep, and metrics delegation | Clustering-analysis edits | Deterministic small fixture only |
 | `application/test_cli_fallback.py` | `reconstruct.py` | Removed Application flags are rejected by the root parser | Application CLI edits | Argument parsing only |
+| `application/test_sst_out_of_spot.py` | Application config / publication | `algorithm.sst_out_of_spot` default off keeps request hash and paths; on adds `<svc>_out_of_spot.h5ad`; gap expression = weighted same-type spot profiles with reference fallback | sST out-of-spot edits | Synthetic; no real-slice accuracy |
 | `application/test_preflight_selection.py` | `revise/io/` | Reference selection input contracts | Application input edits | Synthetic AnnData only |
 | `application/test_preprocess.py` | `revise/application.preprocess` | Application filtering and route-owned pair preparation | Application preprocessing edits | Synthetic AnnData only |
 | `application/test_publication.py` | `revise.application.publication` | Output roles, object identity, and H5AD publication | Application publication edits | Synthetic AnnData only |
@@ -46,6 +47,7 @@ environment variables documented in their modules and CI jobs.
 | `backend/test_sc_graph_guidance.py` | sc-SVC graph route | Argmax cohort routing and ordinary GraphCluster invariance to soft-Q changes | Graph-route edits | Synthetic Graph and public-route proof only |
 | `backend/test_sc_imputation_guidance.py` | sc-SVC imputation route | Guidance-free imputation, solver routing, and panel/dropout behavior | Imputation-route edits | Synthetic imputation proof |
 | `backend/test_sc_sr_guidance.py` | sc-SVC SR route | Mandatory allocation invariance, projected virtual Q, and conditioned local OT | SR-route edits | Synthetic SR proof |
+| `backend/test_sc_sr_out_of_spot.py` | sc-SVC SR route | Gap cells published only with `sst_out_of_spot`, in-spot output unchanged, payload required | SR-route edits | Synthetic SR proof; not the image model that labels gap nuclei |
 | `backend/test_scientific_contracts.py` | Backend kernels/ops and analysis formulas | Cross-cutting scientific invariants | Scientific implementation edits | Formula/array contracts only |
 | `backend/test_solver_routing.py` | `revise/backend/ops/` and route callers | Solver dispatch and caller coverage | OT edits | Mocked/synthetic solver boundaries |
 | `backend/test_spot_sr_assignment.py` | `revise/backend/kernels/spot_sr.py` | PM-on-cell and random cell-type allocation | Spot-SR edits | Assignment, not localization truth |

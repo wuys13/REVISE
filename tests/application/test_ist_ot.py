@@ -389,3 +389,50 @@ def test_soft_candidates_are_type_scoped_and_reject_unassigned_rows():
     )
     candidates = soft_candidates(spatial, expression, "Fibroblast", namespace=True)
     assert candidates == {'["Fibroblast","1"]': ["d0"], '["Fibroblast","2"]': []}
+
+
+def test_oversize_groups_are_split_only_when_asked(monkeypatch):
+    from revise.application.ist_ot import compile_ot_options, spatial_blocks
+
+    plain = compile_ot_options({"max_cost_entries": 12})
+    assert "oversize_groups" not in plain.metadata()
+    assert [b.tolist() for b in spatial_blocks(10, 3, options=plain, seed=0, group_label="g")] == [list(range(10))]
+    split = compile_ot_options({"max_cost_entries": 12, "oversize_groups": "split"})
+    assert split.metadata()["oversize_groups"] == "split"
+    blocks = spatial_blocks(10, 3, options=split, seed=0, group_label="g")
+    assert len(blocks) == 3 and max(map(len, blocks)) * 3 <= 12
+    assert sorted(np.concatenate(blocks).tolist()) == list(range(10))
+    assert [b.tolist() for b in blocks] == [b.tolist() for b in spatial_blocks(10, 3, options=split, seed=0, group_label="g")]
+    assert len(spatial_blocks(4, 3, options=split, seed=0, group_label="g")) == 1          # fits: untouched
+    with pytest.raises(ValueError, match="single spatial row"):
+        spatial_blocks(10, 13, options=split, seed=0, group_label="g")
+    with pytest.raises(ValueError, match="oversize_groups"):
+        compile_ot_options({"oversize_groups": "drop"})
+
+    rng = np.random.default_rng(0)
+    genes = [f"g{i}" for i in range(6)]
+    spatial = AnnData(X=rng.poisson(5, (40, 6)).astype(float) + 1,
+                      obs=pd.DataFrame({"SVC_cluster": ["a"] * 30 + ["b"] * 10, "parent": "T"},
+                                       index=[f"s{i}" for i in range(40)]), var=pd.DataFrame(index=genes))
+    spatial.obsm["spatial"] = rng.normal(size=(40, 2))
+    expression = AnnData(X=sparse.csr_matrix(rng.poisson(5, (12, 7)).astype(float) + 1),
+                         obs=pd.DataFrame({"SVC_cluster": ["a"] * 8 + ["b"] * 4, "parent": "T"},
+                                          index=[f"d{i}" for i in range(12)]), var=pd.DataFrame(index=genes + ["extra"]))
+    _install_spatial_graph(monkeypatch, np.eye(40))
+    with pytest.raises(ValueError, match="exceeding max_cost_entries=80"):
+        assemble_ist(spatial, expression, mapping="within_cluster", seed=42, ot_options={"max_cost_entries": 80})
+    result = assemble_ist(spatial, expression, mapping="within_cluster", seed=42,
+                          ot_options={"max_cost_entries": 80, "oversize_groups": "split"})
+    meta = result.uns["revise_reconstruction"]
+    assert list(meta["ot_group_blocks"]) == [3, 1] and list(meta["ot_group_spatial_sizes"]) == [30, 10]
+    assert result.obs_names.equals(spatial.obs_names) and np.isfinite(result.X).all() and (result.X > 0).all()
+    whole = assemble_ist(spatial, expression, mapping="within_cluster", seed=42,
+                         ot_options={"max_cost_entries": 400, "oversize_groups": "split"})
+    assert list(whole.uns["revise_reconstruction"]["ot_group_blocks"]) == [1, 1]
+    default = assemble_ist(spatial, expression, mapping="within_cluster", seed=42, ot_options={"max_cost_entries": 400})
+    np.testing.assert_array_equal(whole.X, default.X)                                      # nothing to split: same values
+    assert "ot_group_blocks" not in default.uns["revise_reconstruction"]
+    np.testing.assert_array_equal(result.X[30:], default.X[30:])                           # the small group is unchanged
+    # every split row is still a mixture of donors of its own cluster
+    donors = expression.X[:8].toarray()
+    assert (result.X[:30].min(0) >= donors.min(0) - 1e-9).all() and (result.X[:30].max(0) <= donors.max(0) + 1e-9).all()

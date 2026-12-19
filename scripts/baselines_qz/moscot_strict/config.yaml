@@ -1,0 +1,47 @@
+schema_version: 1
+paths:
+  root_dir: . # Command launch directory, not this YAML's directory.
+inputs:
+  st:
+    path: raw_data/Sim2Real-ST/imputation/part1/selected_xenium.h5ad
+    format: h5ad
+  reference:
+    path: raw_data/Sim2Real-ST/imputation/part1/real_sc_ref.h5ad
+    format: h5ad
+    # Optional REVISE-compatible selection:
+    # filter_column: Patient
+    # filter_value: P2CRC
+preprocessing:
+  spatial:
+    min_transcript_counts: 60
+    min_counts: null
+    min_cell_counts: 30
+  reference:
+    min_transcript_counts: null
+    min_genes: null
+    min_cell_counts: 30
+    # Additional baseline QC fields reproducing current benchmark filtering:
+    cell_type_column: Level1
+    min_cells_per_type: 2
+output:
+  dir: results/baselines/part1/moscot
+  name: reconstructed
+execution:
+  seed: 42
+method:
+  celltype_column: null  # strict: ST labels are not read
+  norm_target_sum: 10000
+  output_dtype: float16
+  n_pcs: 30
+  target_gene_batch_size: 256
+  solve:
+    alpha: 0.5
+    epsilon: 0.01
+    tau_a: 1.0
+    tau_b: 1.0
+    scale_cost: mean
+    threshold: 0.01
+    max_iterations: 30
+    rank: 32
+    batch_size: 512
+    jit: false

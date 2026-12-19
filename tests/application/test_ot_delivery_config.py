@@ -110,3 +110,73 @@ def test_soft_rescue_requires_explicit_tacco_within_cluster(tmp_path):
     doc['output']['ist_mapping'] = 'outside_cluster'
     with pytest.raises(ApplicationConfigError, match='soft_rescue'):
         compile_doc(tmp_path, doc)
+
+
+def test_local_refinement_repair_options(tmp_path):
+    doc = _document('sc-SVC', 'cluster')
+    plain = compile_doc(tmp_path, doc)
+    request = application_metadata(plain, paths=output_paths(plain))
+    assert not {'selection', 'min_donors', 'unrefined_types'} & set(request['effective_request']['local_refinement'])
+    doc['local_refinement'].update(selection='align_gain', min_donors=20, unrefined_types='single_cluster')
+    config = compile_doc(tmp_path, doc)
+    assert (config.local_refinement_selection, config.local_refinement_min_donors,
+            config.local_refinement_unrefined_types) == ('align_gain', 20, 'single_cluster')
+    changed = application_metadata(config, paths=output_paths(config))
+    assert changed['effective_request']['local_refinement']['min_donors'] == 20
+    assert changed['effective_request_hash'] != request['effective_request_hash']
+    from revise.application.config import _compile_engine_config
+    engine = [part['sc'] for part in _compile_engine_config(config) if 'sc' in part]
+    assert len(engine) == 1 and {key: engine[0][key] for key in ('selection', 'min_donors', 'unrefined_types')} == {
+        'selection': 'align_gain', 'min_donors': 20, 'unrefined_types': 'single_cluster'}
+    assert not {'selection', 'min_donors', 'unrefined_types'} & set(
+        next(part['sc'] for part in _compile_engine_config(plain) if 'sc' in part))
+    for key, value in (('selection', 'best'), ('min_donors', -1), ('min_donors', True), ('min_donors', 1.5),
+                       ('unrefined_types', 'drop')):
+        bad = _document('sc-SVC', 'cluster')
+        bad['local_refinement'][key] = value
+        with pytest.raises(ApplicationConfigError, match=key):
+            compile_doc(tmp_path, bad)
+    spatial = _document('sp-SVC', None)
+    spatial['local_refinement']['min_donors'] = 5
+    with pytest.raises(ApplicationConfigError, match='min_donors'):
+        compile_doc(tmp_path, spatial)
+
+
+def test_oversize_groups_option(tmp_path):
+    doc = _document('sc-SVC', 'cluster')
+    doc['output'].update(ist_mapping='within_cluster', ist_ot={'oversize_groups': 'split'})
+    config = compile_doc(tmp_path, doc)
+    assert config.ist_ot['oversize_groups'] == 'split'
+    doc['output']['ist_ot'] = {}
+    plain = compile_doc(tmp_path, doc)
+    assert 'oversize_groups' not in plain.ist_ot
+    assert (application_metadata(config, paths=output_paths(config))['effective_request_hash']
+            != application_metadata(plain, paths=output_paths(plain))['effective_request_hash'])
+    doc['output']['ist_ot'] = {'oversize_groups': 'drop'}
+    with pytest.raises(ApplicationConfigError, match='oversize_groups'):
+        compile_doc(tmp_path, doc)
+
+
+def test_posterior_estimator_settings(tmp_path):
+    doc = _document('sc-SVC', 'cluster')
+    doc['output'].update(ist_mapping='within_cluster', ist_ot={'estimator': 'posterior'})
+    cfg = compile_doc(tmp_path, doc)
+    assert cfg.ist_ot == {'spatial_weight': .2, 'max_cost_entries': 2_000_000, 'gene_block_size': 256,
+                          'estimator': 'posterior', 'temperature': 'auto', 'strength': 'auto', 'efficiency': 'type',
+                          'depth': 'harmonic'}
+    meta = application_metadata(cfg, paths=output_paths(cfg))
+    assert meta['effective_request']['output']['ist_ot']['method'] == 'posterior'
+    doc['output']['ist_ot'] = {'estimator': 'posterior', 'temperature': 8, 'strength': None, 'efficiency': 'global'}
+    cfg = compile_doc(tmp_path, doc)
+    assert (cfg.ist_ot['temperature'], cfg.ist_ot['strength'], cfg.ist_ot['efficiency']) == (8.0, None, 'global')
+
+
+@pytest.mark.parametrize('options', [{'estimator': 'bayes'}, {'temperature': 'auto'}, {'estimator': 'ot', 'strength': 1},
+                                   {'estimator': 'posterior', 'temperature': 0},
+                                   {'estimator': 'posterior', 'efficiency': 'cell'}, {'estimator': 'posterior', 'depth': 'cell'},
+                                   {'estimator': 'posterior', 'soft_rescue': True}])
+def test_invalid_posterior_options(tmp_path, options):
+    doc = _document('sc-SVC', 'cluster')
+    doc['output'].update(ist_mapping='within_cluster', ist_ot=options)
+    with pytest.raises(ApplicationConfigError):
+        compile_doc(tmp_path, doc)
